@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "id": "0193a1b2-0000-7000-8000-00000000a001",
+      "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+      "kind": "photo_walkthrough",
+      "title": { "en": "Fixture Hall walkthrough", "tr": "Fixture Hall turu" },
+      "status": "published",
+      "version": 2,
+      "stopCount": 2,
+      "publishedAt": "2026-11-27T12:00:00.000Z",
+      "isFixture": true
+    },
+    {
+      "id": "0193a1b2-0000-7000-8000-00000000a002",
+      "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+      "kind": "panorama_360",
+      "title": { "en": "Sample 360° tour", "tr": "Örnek 360° tur" },
+      "status": "published",
+      "version": 1,
+      "stopCount": 0,
+      "publishedAt": null,
+      "isFixture": false
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "id": "0193a1b2-0000-7000-8000-00000000a001",
+  "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+  "placeName": "Demo fixture · Fixture Hall (FX-01)",
+  "kind": "photo_walkthrough",
+  "title": {
+    "en": "Fixture Hall walkthrough",
+    "tr": "Fixture Hall turu"
+  },
+  "status": "published",
+  "version": 2,
+  "startNodeId": "0193a1b2-0000-7000-8000-00000000b001",
+  "capturePermission": "Demo fixture, written, 2026-11-27",
+  "publishedAt": "2026-11-27T12:00:00.000Z",
+  "isFixture": true,
+  "nodes": [
+    {
+      "id": "0193a1b2-0000-7000-8000-00000000b002",
+      "sortIndex": 1,
+      "caption": {
+        "en": "Lobby",
+        "tr": "Lobi"
+      },
+      "checkpoint": null,
+      "floorLabel": null,
+      "projection": "equirectangular",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "horizontalFovDeg": 360,
+      "northOffsetDeg": null,
+      "media": {
+        "mediaId": "0193a1b2-0000-7000-8000-00000000d002",
+        "url": "https://cdn.example.test/pano.jpg?sig=x",
+        "thumbnailUrl": null,
+        "width": 4096,
+        "height": 2048,
+        "expiresAt": "2026-11-27T12:15:00.000Z"
+      },
+      "hotspots": [
+        {
+          "id": "0193a1b2-0000-7000-8000-00000000e003",
+          "kind": "info",
+          "anchor": {
+            "kind": "spherical",
+            "yawDeg": -45.5,
+            "pitchDeg": 10
+          },
+          "label": {
+            "en": "Information desk",
+            "tr": "Danışma masası"
+          },
+          "observation": null
+        },
+        {
+          "id": "0193a1b2-0000-7000-8000-00000000e004",
+          "kind": "observation",
+          "anchor": {
+            "kind": "spherical",
+            "yawDeg": 90,
+            "pitchDeg": 0
+          },
+          "label": null,
+          "observation": {
+            "id": "0193a1b2-0000-7000-8000-0000000000a3",
+            "featureType": "elevator",
+            "attributes": {
+              "status": "operational"
+            },
+            "checkpointId": null,
+            "verificationLevel": "community_corroborated",
+            "publicationState": "published",
+            "observedAt": "2026-11-27T10:10:00.000Z",
+            "publishedAt": "2026-11-27T11:10:00.000Z",
+            "isFixture": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": "0193a1b2-0000-7000-8000-00000000f002",
+          "toNodeId": "0193a1b2-0000-7000-8000-00000000b001",
+          "label": {
+            "en": "Back to the entrance",
+            "tr": "Girişe dön"
+          },
+          "anchor": {
+            "kind": "spherical",
+            "yawDeg": 180,
+            "pitchDeg": -5
+          },
+          "checkpointConnectionId": "0193a1b2-0000-7000-8000-00000000c0c1",
+          "connectionMode": "door"
+        }
+      ],
+      "summary": {
+        "stopNumber": 2,
+        "stopCount": 2,
+        "observationHotspotCount": 1,
+        "infoHotspotCount": 1,
+        "exitCount": 1
+      }
+    },
+    {
+      "id": "0193a1b2-0000-7000-8000-00000000b001",
+      "sortIndex": 0,
+      "caption": {
+        "en": "Main entrance",
+        "tr": "Ana giriş"
+      },
+      "checkpoint": {
+        "id": "0193a1b2-0000-7000-8000-0000000000c1",
+        "type": "entrance",
+        "name": "Main entrance"
+      },
+      "floorLabel": "Ground floor",
+      "projection": "flat",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "horizontalFovDeg": null,
+      "northOffsetDeg": null,
+      "media": {
+        "mediaId": "0193a1b2-0000-7000-8000-00000000d001",
+        "url": "/v1/media/0193a1b2-0000-7000-8000-00000000d001/content?v=display&exp=1795776000&sig=abc123",
+        "thumbnailUrl": "/v1/media/0193a1b2-0000-7000-8000-00000000d001/content?v=thumb&exp=1795776000&sig=def456",
+        "width": 2048,
+        "height": 1536,
+        "expiresAt": "2026-11-27T12:15:00.000Z"
+      },
+      "hotspots": [
+        {
+          "id": "0193a1b2-0000-7000-8000-00000000e001",
+          "kind": "observation",
+          "anchor": {
+            "kind": "image",
+            "x": 0.25,
+            "y": 0.75
+          },
+          "label": null,
+          "observation": {
+            "id": "0193a1b2-0000-7000-8000-0000000000a1",
+            "featureType": "stairs",
+            "attributes": {
+              "visibleStepCount": 3,
+              "allStepsVisible": true,
+              "handrailLeft": "present",
+              "handrailRight": "not_visible"
+            },
+            "checkpointId": "0193a1b2-0000-7000-8000-0000000000c1",
+            "verificationLevel": "contributor_confirmed",
+            "publicationState": "published",
+            "observedAt": "2026-11-27T10:00:00.000Z",
+            "publishedAt": "2026-11-27T11:00:00.000Z",
+            "isFixture": true
+          }
+        },
+        {
+          "id": "0193a1b2-0000-7000-8000-00000000e002",
+          "kind": "observation",
+          "anchor": {
+            "kind": "image",
+            "x": 0.6,
+            "y": 0.4
+          },
+          "label": {
+            "en": "Front door",
+            "tr": "Ön kapı"
+          },
+          "observation": {
+            "id": "0193a1b2-0000-7000-8000-0000000000a2",
+            "featureType": "door",
+            "attributes": {
+              "doorOperation": "manual_swing"
+            },
+            "checkpointId": null,
+            "verificationLevel": "none",
+            "publicationState": "published",
+            "observedAt": "2026-11-27T10:05:00.000Z",
+            "publishedAt": null,
+            "isFixture": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": "0193a1b2-0000-7000-8000-00000000f001",
+          "toNodeId": "0193a1b2-0000-7000-8000-00000000b002",
+          "label": {
+            "en": "To the lobby",
+            "tr": "Lobiye"
+          },
+          "anchor": {
+            "kind": "image",
+            "x": 0.5,
+            "y": 0.55
+          },
+          "checkpointConnectionId": null,
+          "connectionMode": null
+        }
+      ],
+      "summary": {
+        "stopNumber": 1,
+        "stopCount": 2,
+        "observationHotspotCount": 2,
+        "infoHotspotCount": 0,
+        "exitCount": 1
+      }
+    }
+  ]
+}
