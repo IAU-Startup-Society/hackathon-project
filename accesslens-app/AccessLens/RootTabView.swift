@@ -1,5 +1,6 @@
 import DesignSystem
 import ExploreFeature
+import Foundation
 import SwiftUI
 
 /// Three tabs for the hackathon build: Explore · Lens · Me (ADR-016, 04 §2).
@@ -9,13 +10,18 @@ struct RootTabView: View {
     let configuration: AppConfiguration
     let dataSource: AppDependencies.DataSource
     @State private var selection: Tab = .explore
+    /// Place page requested from another tab (capture "View place" → Explore, P05-T02).
+    @State private var placeToOpen: UUID?
 
     var body: some View {
         TabView(selection: $selection) {
-            ExploreTab(dataSource: dataSource, onManageProfiles: { selection = .me })
+            ExploreTab(dataSource: dataSource, onManageProfiles: { selection = .me }, openPlace: $placeToOpen)
                 .tabItem { Label("Explore", systemImage: "map") }
                 .tag(Tab.explore)
-            LensTab()
+            LensTab(onViewPlace: { id in
+                selection = .explore
+                placeToOpen = id
+            })
                 .tabItem { Label("Lens", systemImage: "camera.viewfinder") }
                 .tag(Tab.lens)
             MeView(configuration: configuration, dataSource: dataSource)

@@ -133,6 +133,13 @@ public final class CaptureFlowModel {
 
     public var hasFixtureFindings: Bool { publishable.contains { $0.isFixture } }
 
+    /// The place to open from the Done screen ("View place", P05-T02): set only once something was actually
+    /// published there — saved-privately or all-skipped results are not on the place page.
+    public var publishedPlaceID: UUID? {
+        guard case .published(let result) = outcome, !result.published.isEmpty else { return nil }
+        return place?.id
+    }
+
     /// Evidence keyframes behind the publishable findings (candidates to become public photos).
     public var evidenceFrames: [ScanFrame] {
         let ids = Set(publishable.compactMap(\.evidenceFrameId))

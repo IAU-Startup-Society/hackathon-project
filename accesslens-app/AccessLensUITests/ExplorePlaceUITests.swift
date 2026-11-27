@@ -65,6 +65,69 @@ final class ExplorePlaceUITests: XCTestCase {
         try audit(app)
     }
 
+    /// P05-T02 cross-links on fixtures: place page → tour entry (extra-sections slot) → viewer → hotspot → observation
+    /// card with feature, what was seen, tier, observed date and the Demo fixture label.
+    func testPlaceToTourToHotspotObservationCard() throws {
+        let app = XCUIApplication()
+        app.launchArguments += [
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "-ALUseFixtureServices", "YES", "-ALSeedProfiles", "YES",
+        ]
+        app.launch()
+
+        let listButton = app.segmentedControls["explore.mode"].buttons["List"]
+        XCTAssertTrue(listButton.waitForExistence(timeout: 10))
+        listButton.tap()
+        let row = app.buttons["explore.row-\(Self.fixturePlaceID)"]
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        row.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["place.status"].waitForExistence(timeout: 10))
+
+        // The tour entry sits in the place page's extra-sections slot, under the personal result.
+        let tourEntry = app.buttons["tourEntry-00000000-0000-7000-8000-0000000004f1"]
+        for _ in 0..<6 where !(tourEntry.exists && tourEntry.isHittable) { app.swipeUp() }
+        XCTAssertTrue(tourEntry.isHittable, "tour entry on the place page")
+        try audit(app) // place page lower half: tour entry, "What's here" with the verification note
+
+        tourEntry.tap()
+        let title = app.staticTexts["tourStopTitle"]
+        XCTAssertTrue(title.waitForExistence(timeout: 15))
+        XCTAssertEqual(title.label, "Stop 1 of 3 · Sample entrance")
+
+        // Door hotspot (contributor confirmed) → observation card.
+        let door = app.descendants(matching: .any)["tourHotspot-00000000-0000-7000-8000-0000000005b1"].firstMatch
+        XCTAssertTrue(door.waitForExistence(timeout: 5))
+        let hittable = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: door)
+        XCTAssertEqual(XCTWaiter().wait(for: [hittable], timeout: 5), .completed)
+        door.tap()
+        let cardTitle = app.staticTexts["hotspotCardTitle"]
+        if !cardTitle.waitForExistence(timeout: 3) { door.tap() } // first tap after the cover animation can be swallowed
+        XCTAssertTrue(cardTitle.waitForExistence(timeout: 5))
+        XCTAssertEqual(cardTitle.label, "Door")
+        XCTAssertTrue(app.staticTexts["Demo fixture, not real data"].exists, "fixture label")
+        XCTAssertTrue(app.staticTexts["What was seen"].exists)
+        XCTAssertTrue(app.staticTexts["Manual swing door"].exists, "attributes")
+        XCTAssertTrue(app.staticTexts["Confirmed by the contributor"].exists, "tier")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Observed ")).firstMatch.exists, "observed date")
+        app.descendants(matching: .any)["hotspotCardDone"].firstMatch.tap()
+        XCTAssertTrue(cardTitle.waitForNonExistence(timeout: 5))
+
+        // Stairs hotspot: step count and handrails, not confirmed yet.
+        let stairs = app.descendants(matching: .any)["tourHotspot-00000000-0000-7000-8000-0000000005b2"].firstMatch
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: stairs)], timeout: 5), .completed)
+        stairs.tap()
+        if !cardTitle.waitForExistence(timeout: 3) { stairs.tap() }
+        XCTAssertTrue(cardTitle.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["2 steps visible"].exists)
+        XCTAssertTrue(app.staticTexts["Not confirmed yet"].exists)
+        app.descendants(matching: .any)["hotspotCardDone"].firstMatch.tap()
+        XCTAssertTrue(cardTitle.waitForNonExistence(timeout: 5))
+
+        // Closing the tour returns to the place page.
+        app.descendants(matching: .any)["tourClose"].firstMatch.tap()
+        XCTAssertTrue(tourEntry.waitForExistence(timeout: 5))
+    }
+
     /// Same policy as `ProfilesUITests` (see there): Dynamic Type findings on navigation-bar buttons and lower-half
     /// list rows, and contrast findings that name no element, are tolerated; everything else fails.
     private func audit(_ app: XCUIApplication) throws {
@@ -80,10 +143,13 @@ final class ExplorePlaceUITests: XCTestCase {
                 let lowerListRow = list.exists && list.frame.contains(element.frame) && element.frame.minY > list.frame.midY
                 return inNavigationBar || lowerListRow
             case .contrast:
-                // Unresolvable nodes, or text scrolled under the translucent tab bar (sampled through the glass).
+                // Unresolvable nodes, or text scrolled under the translucent tab bar (sampled through the glass), or
+                // within the iOS 26 scroll-edge fade just above it (P05-T09: "The same for everyone" caption at
+                // y≈833 pt; the same style higher up the page passes).
                 guard let element = issue.element else { return true }
                 let tabBar = app.tabBars.firstMatch
-                return tabBar.exists && element.frame.intersects(tabBar.frame)
+                guard tabBar.exists else { return false }
+                return element.frame.intersects(tabBar.frame) || element.frame.maxY > tabBar.frame.minY - 60
             default:
                 return false
             }

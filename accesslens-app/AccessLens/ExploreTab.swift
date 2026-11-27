@@ -13,6 +13,8 @@ struct ExploreTab: View {
     let dataSource: AppDependencies.DataSource
     /// Opens profile management (the Me tab).
     let onManageProfiles: () -> Void
+    /// A place to show from another tab (capture "View place", P05-T02); Explore resets it to `nil`.
+    var openPlace: Binding<UUID?> = .constant(nil)
     @Environment(ProfilesModel.self) private var profiles
 
     var body: some View {
@@ -20,6 +22,7 @@ struct ExploreTab: View {
             // Fixture runs (UI tests, builds without an API URL) do not ask for location.
             locationEnabled: dataSource == .live,
             profileChip: AnyView(chip),
+            openPlace: openPlace,
             placeDestination: { id in
                 AnyView(PlaceDetailView(placeID: id, profileChip: AnyView(chip)) {
                     TourEntryView(placeID: id)

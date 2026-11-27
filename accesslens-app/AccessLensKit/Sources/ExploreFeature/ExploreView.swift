@@ -10,6 +10,7 @@ public struct ExploreView: View {
     @Environment(\.placesService) private var placesService
     @Environment(\.suitabilityService) private var suitabilityService
     private let configuration: Configuration
+    private let openPlace: Binding<UUID?>
 
     public struct Configuration {
         public var defaultCenter: Coordinate
@@ -33,12 +34,16 @@ public struct ExploreView: View {
     ///   - locationEnabled: ask for When-In-Use location (the app passes false for fixture/UI-test runs).
     ///   - profileChip: toolbar chip for switching the active profile ("For: Me").
     ///   - placeDestination: the place detail screen for a place id.
+    ///   - openPlace: set by the app target to show a place page from elsewhere (e.g. after publishing in the
+    ///     capture flow, P05-T02); Explore pushes it on its own stack and resets the binding to `nil`.
     public init(
         defaultCenter: Coordinate = ExploreView.campus,
         locationEnabled: Bool = true,
         profileChip: AnyView? = nil,
+        openPlace: Binding<UUID?> = .constant(nil),
         placeDestination: @escaping (UUID) -> AnyView
     ) {
+        self.openPlace = openPlace
         configuration = Configuration(
             defaultCenter: defaultCenter, locationEnabled: locationEnabled,
             profileChip: profileChip, placeDestination: placeDestination
@@ -48,7 +53,8 @@ public struct ExploreView: View {
     public var body: some View {
         ExploreContent(
             model: ExploreViewModel(placesService: placesService, suitabilityService: suitabilityService),
-            configuration: configuration
+            configuration: configuration,
+            openPlace: openPlace
         )
         // Recreate the model when the injected services change (e.g. previews).
         .id(ObjectIdentifier(placesService as AnyObject))
@@ -63,6 +69,7 @@ struct ExploreContent: View {
 
     @State var model: ExploreViewModel
     let configuration: ExploreView.Configuration
+    var openPlace: Binding<UUID?> = .constant(nil)
     @Environment(\.activeProfile) private var activeProfile
     @Environment(\.openURL) private var openURL
     @State private var location = LocationModel()
@@ -73,9 +80,10 @@ struct ExploreContent: View {
     @State private var path = NavigationPath()
     @State private var searchText = ""
 
-    init(model: ExploreViewModel, configuration: ExploreView.Configuration) {
+    init(model: ExploreViewModel, configuration: ExploreView.Configuration, openPlace: Binding<UUID?> = .constant(nil)) {
         _model = State(initialValue: model)
         self.configuration = configuration
+        self.openPlace = openPlace
         let center = CLLocationCoordinate2D(latitude: configuration.defaultCenter.lat, longitude: configuration.defaultCenter.lon)
         _position = State(initialValue: .region(MKCoordinateRegion(
             center: center, span: MKCoordinateSpan(latitudeDelta: Self.defaultSpan, longitudeDelta: Self.defaultSpan)
@@ -108,6 +116,13 @@ struct ExploreContent: View {
             await model.load(area: area, profile: profile)
         }
         .task { if configuration.locationEnabled { location.start() } }
+        // A place opened from another tab replaces whatever was on the stack: back returns to the map.
+        .task(id: openPlace.wrappedValue) {
+            guard let id = openPlace.wrappedValue else { return }
+            selection = nil
+            path = NavigationPath([id])
+            openPlace.wrappedValue = nil
+        }
         .sheet(item: Binding(get: { model.place(id: selection) }, set: { selection = $0?.id })) { place in
             PlacePreviewSheet(place: place, distanceMeters: distance(to: place)) {
                 selection = nil

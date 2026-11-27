@@ -1061,6 +1061,16 @@
         }
       }
     },
+    "Opens the place page in Explore.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keşfet'te yerin sayfasını açar."
+          }
+        }
+      }
+    },
     "Optional. Record which other checkpoint you can get to from %@, and how. This only records that the two spots are linked and how — it doesn't say whether the way is usable.": {
       "localizations": {
         "tr": {
@@ -1727,6 +1737,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu noktayı kullan"
+          }
+        }
+      }
+    },
+    "View place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeri gör"
           }
         }
       }

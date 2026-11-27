@@ -14,20 +14,25 @@ public struct CaptureFlowView: View {
     private let draft: CaptureDraft
     private let makeLocation: @MainActor () -> any LocationProviding
     private let onClose: () -> Void
+    private let onViewPlace: ((UUID) -> Void)?
 
+    /// - Parameter onViewPlace: opens the place page after a publish ("View place", P05-T02); the app target
+    ///   closes the flow and shows the place in Explore. `nil` hides the button.
     public init(
         draft: CaptureDraft,
         location: @escaping @MainActor () -> any LocationProviding = { CoreLocationProvider() },
-        onClose: @escaping () -> Void
+        onClose: @escaping () -> Void,
+        onViewPlace: ((UUID) -> Void)? = nil
     ) {
         self.draft = draft
         makeLocation = location
         self.onClose = onClose
+        self.onViewPlace = onViewPlace
     }
 
     public var body: some View {
         if let model {
-            CaptureFlowContent(model: model, onClose: onClose)
+            CaptureFlowContent(model: model, onClose: onClose, onViewPlace: onViewPlace)
         } else {
             ProgressView().onAppear {
                 model = CaptureFlowModel(draft: draft, capture: capture, lens: lens, location: makeLocation(), connections: connections)
@@ -39,6 +44,7 @@ public struct CaptureFlowView: View {
 struct CaptureFlowContent: View {
     @Bindable var model: CaptureFlowModel
     let onClose: () -> Void
+    var onViewPlace: ((UUID) -> Void)?
     @State private var invitePresented = false
 
     var body: some View {
@@ -51,7 +57,7 @@ struct CaptureFlowContent: View {
                     case .stepFree: StepFreeView(model: model)
                     case .connect: ConnectStepView(model: model)
                     case .publish: PublishView(model: model, invite: { invitePresented = true })
-                    case .done: DoneView(model: model, invite: { invitePresented = true }, close: onClose)
+                    case .done: DoneView(model: model, invite: { invitePresented = true }, close: onClose, viewPlace: onViewPlace)
                     }
                 }
                 .toolbar {
@@ -711,6 +717,7 @@ struct DoneView: View {
     let model: CaptureFlowModel
     let invite: () -> Void
     let close: () -> Void
+    var viewPlace: ((UUID) -> Void)?
 
     var body: some View {
         List {
@@ -755,6 +762,14 @@ struct DoneView: View {
                 EmptyView()
             }
             Section {
+                if let placeID = model.publishedPlaceID, let viewPlace {
+                    Button { viewPlace(placeID) } label: {
+                        Label(C("View place"), systemImage: "map")
+                            .frame(maxWidth: .infinity, minHeight: HitArea.minimum)
+                    }
+                    .accessibilityHint(C("Opens the place page in Explore."))
+                    .accessibilityIdentifier("capture.viewPlace")
+                }
                 Button(C("Done"), action: close)
                     .frame(maxWidth: .infinity, minHeight: HitArea.minimum)
                     .accessibilityIdentifier("capture.done")
