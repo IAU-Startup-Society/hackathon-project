@@ -27,6 +27,13 @@ export interface ProviderResult {
   model: string;
   usage: { inputTokens?: number; outputTokens?: number };
   latencyMs: number;
+  /**
+   * Provider-facing schemas carry `sceneTextLooksLikeInstructions` (07 §5.3): true when visible text
+   * in the scene addresses an AI. Recorded for red-team metrics; adds the SCENE_TEXT_IGNORED notice.
+   */
+  sceneTextFlagged?: boolean;
+  /** Estimated cost from the price table (16); not an invoice. 0 for the fixture provider. */
+  costEstimateMicroUsd?: number;
 }
 
 export interface KeyframeAnalysisProvider {
@@ -41,6 +48,20 @@ export const ANALYSIS_PROVIDER = Symbol('ANALYSIS_PROVIDER');
 /** Thrown by adapters for 429/5xx/network failures → 503 analysis_provider_unavailable. */
 export class ProviderUnavailableError extends Error {
   override name = 'ProviderUnavailableError';
+}
+
+/**
+ * Thrown by adapters when the output still fails parsing/validation after the one repair
+ * attempt (07 §5.5 step 1) → 502 analysis_invalid_output. `raw` is kept privately for debugging.
+ */
+export class InvalidProviderOutputError extends Error {
+  override name = 'InvalidProviderOutputError';
+  constructor(
+    message: string,
+    readonly raw?: unknown,
+  ) {
+    super(message);
+  }
 }
 
 export type { KeyframeAnalysisV1 };
