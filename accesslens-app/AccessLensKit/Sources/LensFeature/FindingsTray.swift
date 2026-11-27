@@ -29,10 +29,13 @@ struct FindingsTray<CaptureFlow: View>: View {
                             .foregroundStyle(Color.al.inkSecondary)
                     }
                 } else {
-                    Section(L("Findings")) {
+                    Section {
                         ForEach(model.visibleItems) { item in
                             FindingRow(model: model, item: item, open: { path.append(item.id) }, onPlace: onPlace)
                         }
+                    } header: {
+                        // Design-system grey: the system header grey is just under 4.5:1 here (P05-T09 audit).
+                        Text(L("Findings")).foregroundStyle(Color.al.inkSecondary)
                     }
                 }
                 Section {

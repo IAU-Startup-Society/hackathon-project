@@ -216,9 +216,10 @@ struct MeasurementsSection: View {
                 }
                 .accessibilityIdentifier("finding.addMeasurement")
             } header: {
-                Text(L("Measurements"))
+                Text(L("Measurements")).foregroundStyle(Color.al.inkSecondary)
             } footer: {
-                Text(L("Optional. Only add what you measured on site."))
+                // Design-system grey: the system footer grey is just under 4.5:1 on the grouped background (P05-T09).
+                Text(L("Optional. Only add what you measured on site.")).foregroundStyle(Color.al.inkSecondary)
             }
             .sheet(isPresented: $addPresented) {
                 AddMeasurementSheet(model: model, findingID: item.id, quantities: quantities)

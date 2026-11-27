@@ -44,18 +44,24 @@ struct LensContent<CaptureFlow: View>: View {
     @State private var addPresented = false
     @State private var cameraDenied = false
     @Environment(\.scenePhase) private var scenePhase
+    // Live 2.0: continuous scanning (docs/live-2). Created for AR mode once onboarding is done.
+    @State private var live: LiveLensController?
+    @Environment(\.activeProfile) private var activeProfile
+    @Environment(\.lensService) private var lensService
 
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
             if model.mode == .ar, let ar = model.camera as? ARLensCamera {
-                ARStage(model: model, controller: ar.controller, openTray: { trayPresented = true })
+                ARStage(model: model, controller: ar.controller, live: live, openTray: { trayPresented = true })
             } else {
                 PhotoStage(model: model)
             }
             VStack(spacing: Spacing.s) {
                 topBar
+                if let live, model.mode == .ar { LiveStatusRow(live: live) }
                 Spacer()
+                if let live, model.mode == .ar, model.placingFindingID == nil { LiveSummary(live: live) }
                 statusArea
                 bottomBar
             }
@@ -68,14 +74,26 @@ struct LensContent<CaptureFlow: View>: View {
                 model.setMode(.photo)
             }
             await model.appear()
+            syncLive()
         }
-        .onDisappear { model.disappear() }
+        .onDisappear {
+            live?.stop()
+            model.disappear()
+        }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
-            case .background: model.disappear()
-            case .active: if !model.isInLens { Task { await model.appear() } }
+            case .background:
+                live?.stop()
+                model.disappear()
+            case .active: if !model.isInLens { Task { await model.appear(); syncLive() } }
             default: break
             }
+        }
+        .onChange(of: model.onboarding) { _, _ in syncLive() }
+        .onChange(of: model.mode) { _, _ in syncLive() }
+        .onChange(of: model.consent) { _, consent in live?.setBaseConsent(consent == .allowed) }
+        .onChange(of: activeProfile.activeProfile?.body) { _, _ in
+            live?.setProfile(activeProfile.activeProfile?.body, name: activeProfile.activeProfile?.name)
         }
         .sheet(isPresented: Binding(get: { model.onboarding != nil }, set: { _ in })) {
             switch model.onboarding {
@@ -88,8 +106,28 @@ struct LensContent<CaptureFlow: View>: View {
             FindingsTray(model: model, captureFlow: captureFlow, onPlace: { trayPresented = false })
                 .presentationDetents([.medium, .large])
                 .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+                // Solid, not glass: over the camera image the translucent sheet left section headers and the
+                // toolbar Done below 4.5:1 (P05-T09 accessibility audit).
+                .presentationBackground(Color(uiColor: .systemGroupedBackground))
         }
         .sheet(isPresented: $addPresented) { AddFeatureSheet(model: model) }
+    }
+
+    // MARK: Live 2.0
+
+    /// Starts continuous scanning automatically in AR mode once onboarding is done; stops it otherwise.
+    private func syncLive() {
+        guard model.mode == .ar, model.onboarding == nil, model.isInLens, let ar = model.camera as? ARLensCamera else {
+            live?.stop()
+            return
+        }
+        let controller = live ?? LiveLensController(
+            pipeline: LiveVisionPipeline(controller: ar.controller, engine: nil), lens: lensService,
+            announce: { AccessibilityNotification.Announcement($0).post() }
+        )
+        live = controller
+        controller.setProfile(activeProfile.activeProfile?.body, name: activeProfile.activeProfile?.name)
+        controller.start(cloudConsentAllowed: model.consent == .allowed)
     }
 
     // MARK: Top
@@ -102,7 +140,9 @@ struct LensContent<CaptureFlow: View>: View {
             } else {
                 Chip(text: L("Photo mode"), systemImage: "photo")
             }
-            Chip(text: L("Place: chosen when you save"), systemImage: "mappin")
+            if model.mode != .ar {
+                Chip(text: L("Place: chosen when you save"), systemImage: "mappin")
+            }
             Spacer()
             Menu {
                 Button { Task { await model.reviewConsent() } } label: {
@@ -154,7 +194,10 @@ struct LensContent<CaptureFlow: View>: View {
                         }
                         .padding(.horizontal, Spacing.s)
                         .padding(.vertical, Spacing.xs)
-                        .background(.ultraThinMaterial, in: Capsule())
+                        // Solid surface + ink: on the thin material over the dark camera view the dark text fell
+                        // below 4.5:1 (P05-T09 accessibility audit).
+                        .foregroundStyle(Color.al.ink)
+                        .background(Color.al.surface, in: Capsule())
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lens.resultBanner")
@@ -225,15 +268,16 @@ struct LensContent<CaptureFlow: View>: View {
             .accessibilityIdentifier("lens.manualMode")
         } else if model.mode == .ar {
             Button { model.analyze() } label: {
-                Image(systemName: "sparkle.magnifyingglass")
+                Image(systemName: "camera.viewfinder")
                     .font(.title)
                     .frame(width: 64, height: 64)
                     .background(model.canAnalyze ? Color.al.brand : Color.gray.opacity(0.6), in: Circle())
                     .foregroundStyle(Color.al.onBrand)
             }
             .disabled(!model.canAnalyze)
-            .accessibilityLabel(L("Analyze"))
-            .accessibilityHint(L("Sends this one photo for suggestions."))
+            // Live 2.0: scanning is continuous; this is the deliberate "capture this view for review / saving" action.
+            .accessibilityLabel(L("Capture for review"))
+            .accessibilityHint(L("Sends this one photo for suggestions you can review and save to a place."))
             .accessibilityIdentifier("lens.analyze")
         } else {
             PhotoSourceButton(model: model)
@@ -246,6 +290,7 @@ struct LensContent<CaptureFlow: View>: View {
 struct ARStage: View {
     let model: LensModel
     let controller: ARSessionController
+    var live: LiveLensController?
     let openTray: () -> Void
 
     var body: some View {
@@ -253,6 +298,12 @@ struct ARStage: View {
             ARViewContainer(controller: controller)
                 .ignoresSafeArea()
                 .accessibilityLabel(L("Camera view"))
+            if let live {
+                // Object-shaped live overlay (2D, camera-aligned; not a 3D mesh).
+                LiveOverlay(pipeline: live.pipeline)
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
+            }
             MarkerLabels(model: model, controller: controller, open: { _ in openTray() })
                 .ignoresSafeArea()
             if model.placingFindingID != nil {
@@ -503,7 +554,8 @@ struct Banner: View {
             .font(prominent ? .headline : .subheadline)
             .padding(Spacing.s)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(prominent ? AnyShapeStyle(Color.orange) : AnyShapeStyle(.ultraThinMaterial), in: RoundedRectangle(cornerRadius: Radius.card))
+            // Solid surface, not thin material: ink on material over the camera view is below 4.5:1 (P05-T09).
+            .background(prominent ? AnyShapeStyle(Color.orange) : AnyShapeStyle(Color.al.surface), in: RoundedRectangle(cornerRadius: Radius.card))
             .foregroundStyle(prominent ? Color.black : Color.al.ink)
             .accessibilityElement(children: .combine)
     }

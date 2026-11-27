@@ -49,6 +49,7 @@ struct AttributeEditor: View {
                 Text(L("More may be out of frame."))
                     .font(.footnote)
                     .foregroundStyle(Color.al.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true) // wraps at large text sizes (P05-T09 audit)
             }
         }
         if keys.contains(.allStepsVisible) {
@@ -178,20 +179,24 @@ struct FindingDetailView: View {
                         }
                     }
                 }
-                Section(L("Feature")) {
+                Section {
                     Picker(L("Type"), selection: $type) {
                         ForEach(FeatureType.pickable, id: \.self) { t in
                             Label(LensText.featureName(t), systemImage: LensText.featureSymbol(t)).tag(t)
                         }
                     }
                     AttributeEditor(type: type, attributes: $attributes)
+                } header: {
+                    SectionHeader(text: L("Feature"))
                 }
                 if !item.finding.limitations.isEmpty || item.finding.visibility != nil {
-                    Section(L("What the photo can't show")) {
+                    Section {
                         if let visibility = item.finding.visibility {
                             Text(LensText.visibility(visibility))
                         }
                         ForEach(item.finding.limitations, id: \.self) { Text(LensText.limitation($0)) }
+                    } header: {
+                        SectionHeader(text: L("What the photo can't show"))
                     }
                 }
                 MeasurementsSection(model: model, item: item)
@@ -352,5 +357,14 @@ struct AddFeatureSheet: View {
                 }
             }
         }
+    }
+}
+
+/// List section header in the design-system grey: the system header grey is just under 4.5:1 on the grouped
+/// background (P05-T09 accessibility audit, finding detail).
+struct SectionHeader: View {
+    let text: String
+    var body: some View {
+        Text(text).foregroundStyle(Color.al.inkSecondary)
     }
 }
