@@ -19,6 +19,26 @@ public struct KeyframeContext: Sendable, Identifiable {
     /// Small upright JPEG (≤ 320 px long edge, no metadata) for the findings tray.
     public let thumbnailJPEG: Data
 
+    public init(
+        frameId: UUID,
+        geometry: KeyframeGeometry,
+        epoch: Int,
+        trackingState: TrackingStateCode,
+        timestamp: TimeInterval,
+        capturedAt: Date,
+        depth: DepthSnapshot?,
+        thumbnailJPEG: Data
+    ) {
+        self.frameId = frameId
+        self.geometry = geometry
+        self.epoch = epoch
+        self.trackingState = trackingState
+        self.timestamp = timestamp
+        self.capturedAt = capturedAt
+        self.depth = depth
+        self.thumbnailJPEG = thumbnailJPEG
+    }
+
     public var id: UUID { frameId }
     public var cameraTransform: simd_float4x4 { geometry.cameraTransform }
     public var intrinsics: CameraIntrinsics { geometry.intrinsics }
