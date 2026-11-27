@@ -37,6 +37,9 @@ export const ROUTES = {
   publishScan: { method: 'POST', path: '/v1/scans/{scanId}/publish', auth: 'bearer' },
   reviewObservation: { method: 'PATCH', path: '/v1/observations/{observationId}', auth: 'bearer' },
   recordObservationAnchor: { method: 'POST', path: '/v1/observations/{observationId}/anchors', auth: 'bearer' },
+  // Measurements (P04-T10) and verifications (P03-T11) on an observation (07 §4.7)
+  createMeasurement: { method: 'POST', path: '/v1/observations/{observationId}/measurements', auth: 'bearer' },
+  createVerification: { method: 'POST', path: '/v1/observations/{observationId}/verifications', auth: 'bearer' },
   // Phase 03 — catalog, personal suitability, search (07 §4.2–4.4)
   getCatalog: { method: 'GET', path: '/v1/catalog', auth: 'bearer' },
   queryPlaces: { method: 'POST', path: '/v1/places/query', auth: 'bearer' },

@@ -15,6 +15,7 @@ import * as tours from './tours.js';
 import * as catalog from './catalog.js';
 import * as suitability from './suitability.js';
 import * as reviews from './reviews.js';
+import * as facts from './facts.js';
 import { ROUTES, type OperationId } from './routes.js';
 
 export const CONTRACT_VERSION = '0.1.0';
@@ -286,6 +287,24 @@ export function buildOpenApiDocument(): OpenApiDocument {
       body: { required: true, content: { 'application/json': { schema: observations.RecordAnchorRequest } } },
     },
     responses: { '201': json(observations.AnchorRecorded, 'Anchor recorded'), ...errors('400', '401', '404', '429') },
+  });
+  route('createMeasurement', {
+    tags: ['analysis'],
+    summary: 'Add a measurement to an observation: the owner of a draft, or a contributor for a published one. Quantity must apply to the feature type and the unit to the quantity.',
+    request: {
+      params: observations.ObservationIdParams,
+      body: { required: true, content: { 'application/json': { schema: facts.CreateMeasurementRequest } } },
+    },
+    responses: { '201': json(facts.Measurement, 'Measurement recorded'), ...errors('400', '401', '403', '404', '409', '429') },
+  });
+  route('createVerification', {
+    tags: ['analysis'],
+    summary: 'Confirm (still accurate), dispute, mark outdated or resolve a published observation — contributors only, never their own or one from a scan they made. 409 when the same verdict was already given.',
+    request: {
+      params: observations.ObservationIdParams,
+      body: { required: true, content: { 'application/json': { schema: facts.CreateVerificationRequest } } },
+    },
+    responses: { '201': json(facts.VerificationRecorded, 'Verification recorded'), ...errors('400', '401', '403', '404', '409', '429') },
   });
 
   // ── Phase 04: presigned uploads (07 §4.8) ─────────────────────────────────

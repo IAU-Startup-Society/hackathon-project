@@ -3136,6 +3136,198 @@
           "wgs84"
         ]
       },
+      "Measurement": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "observationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quantity": {
+            "$ref": "#/components/schemas/MeasurementQuantity"
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/MeasurementUnit"
+          },
+          "method": {
+            "$ref": "#/components/schemas/MeasurementMethod"
+          },
+          "uncertainty": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0
+          },
+          "measuredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "usedForResults": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "observationId",
+          "quantity",
+          "value",
+          "unit",
+          "method",
+          "uncertainty",
+          "measuredAt",
+          "usedForResults"
+        ]
+      },
+      "MeasurementQuantity": {
+        "type": "string",
+        "enum": [
+          "clear_width",
+          "slope",
+          "step_height",
+          "step_count",
+          "threshold_height",
+          "turning_diameter",
+          "ramp_length"
+        ]
+      },
+      "MeasurementUnit": {
+        "type": "string",
+        "enum": [
+          "cm",
+          "mm",
+          "percent",
+          "degrees",
+          "count"
+        ]
+      },
+      "MeasurementMethod": {
+        "type": "string",
+        "enum": [
+          "tape_measure",
+          "laser_measure",
+          "digital_level",
+          "inclinometer_app",
+          "ar_measure_lidar",
+          "ar_measure",
+          "visual_estimate",
+          "venue_declared"
+        ]
+      },
+      "CreateMeasurementRequest": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "$ref": "#/components/schemas/MeasurementQuantity"
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "unit": {
+            "$ref": "#/components/schemas/MeasurementUnit"
+          },
+          "method": {
+            "$ref": "#/components/schemas/MeasurementMethod"
+          },
+          "uncertainty": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "measuredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deviceModel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "quantity",
+          "value",
+          "unit",
+          "method"
+        ]
+      },
+      "VerificationRecorded": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "observationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/VerificationVerdict"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "verificationLevel": {
+            "type": "string",
+            "enum": [
+              "none",
+              "contributor_confirmed",
+              "community_corroborated",
+              "professionally_verified"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "observationId",
+          "verdict",
+          "createdAt",
+          "verificationLevel"
+        ]
+      },
+      "VerificationVerdict": {
+        "type": "string",
+        "enum": [
+          "confirm",
+          "dispute",
+          "outdated",
+          "resolved"
+        ]
+      },
+      "CreateVerificationRequest": {
+        "type": "object",
+        "properties": {
+          "verdict": {
+            "$ref": "#/components/schemas/VerificationVerdict"
+          },
+          "comment": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "evidenceMediaId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "verdict"
+        ]
+      },
       "UploadCreated": {
         "type": "object",
         "properties": {
@@ -7122,6 +7314,230 @@
           },
           "404": {
             "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/observations/{observationId}/measurements": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Add a measurement to an observation: the owner of a draft, or a contributor for a published one. Quantity must apply to the feature type and the unit to the quantity.",
+        "operationId": "createMeasurement",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "observationId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMeasurementRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Measurement recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Measurement"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/observations/{observationId}/verifications": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Confirm (still accurate), dispute, mark outdated or resolve a published observation — contributors only, never their own or one from a scan they made. 409 when the same verdict was already given.",
+        "operationId": "createVerification",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "observationId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateVerificationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Verification recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationRecorded"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
             "content": {
               "application/problem+json": {
                 "schema": {
