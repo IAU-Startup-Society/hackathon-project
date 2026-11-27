@@ -22,7 +22,7 @@ describe.skipIf(!url)('database (integration)', () => {
   let dir: string;
 
   beforeAll(async () => {
-    if (!/\/accesslens_test(\?|$)/.test(url!)) {
+    if (!/\/accesslens_test(_[a-z0-9]+)?(\?|$)/.test(url!)) {
       throw new Error('TEST_DATABASE_URL must point at the accesslens_test database');
     }
     pool = createPool(url!);

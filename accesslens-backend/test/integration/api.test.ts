@@ -53,7 +53,7 @@ describe.skipIf(!url)('API (integration)', () => {
   });
 
   beforeAll(async () => {
-    if (!/\/accesslens_test(\?|$)/.test(url!)) throw new Error('TEST_DATABASE_URL must point at accesslens_test');
+    if (!/\/accesslens_test(_[a-z0-9]+)?(\?|$)/.test(url!)) throw new Error('TEST_DATABASE_URL must point at accesslens_test');
     pool = createPool(url!);
     dir = await mkdtemp(join(tmpdir(), 'accesslens-api-'));
     await pool.query('DROP SCHEMA IF EXISTS drizzle CASCADE');
