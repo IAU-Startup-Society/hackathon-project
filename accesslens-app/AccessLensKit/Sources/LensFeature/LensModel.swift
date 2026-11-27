@@ -396,7 +396,7 @@ public final class LensModel {
 
     static func announcement(for result: AnalysisResult) -> String {
         let prefix = result.isFixture ? L("Recorded demo result.") + " " : ""
-        guard !result.findings.isEmpty else { return prefix + L("No features suggested for this frame.") }
+        guard !result.findings.isEmpty else { return prefix + L("Last photo: no features suggested.") }
         let names = result.findings.map { LensText.featureName($0.featureType).lowercased() }.joined(separator: ", ")
         let count = result.findings.count
         return prefix + L("\(count) suggestions") + ": " + names + ". " + L("Open the findings list to review.")

@@ -147,7 +147,7 @@ struct LensContent<CaptureFlow: View>: View {
                 if let result = model.lastResult {
                     Button { trayPresented = true } label: {
                         HStack(spacing: Spacing.xs) {
-                            Text(result.count == 0 ? L("No features suggested for this frame.") : L("\(result.count) suggestions — review in Findings"))
+                            Text(result.count == 0 ? L("Last photo: no features suggested.") : L("\(result.count) suggestions — review in Findings"))
                                 .font(.subheadline.weight(.semibold))
                             if result.isFixture { RecordedDemoBadge() }
                         }

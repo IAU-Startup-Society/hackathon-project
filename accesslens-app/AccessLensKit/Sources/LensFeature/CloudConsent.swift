@@ -75,9 +75,9 @@ enum ConsentText {
         case .fixture:
             L("Demo mode: no photo is sent to a third party; results are recorded demo results. When you tap Analyze, that one photo is sent to AccessLens and kept privately. Nothing is published unless you choose to.")
         case .gemini:
-            L("When you tap Analyze, that one photo is sent to AccessLens and processed by Google Gemini (an AI service) in the US to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.")
+            L("When you tap Analyze, that one photo is sent to AccessLens and processed by Google Gemini (an AI service) to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.")
         default:
-            L("When you tap Analyze, that one photo is sent to AccessLens and processed by \(LensText.providerName(provider)) (an AI service) in the US to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.")
+            L("When you tap Analyze, that one photo is sent to AccessLens and processed by \(LensText.providerName(provider)) (an AI service) to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.")
         }
     }
 }
@@ -97,6 +97,11 @@ struct ConsentSheet: View {
                 Text(provider.isFixture ? L("Demo mode analysis") : L("Cloud analysis"))
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
+                if !provider.isFixture {
+                    Label(L("AI service: \(LensText.providerName(provider))"), systemImage: "sparkles")
+                        .font(.headline)
+                        .accessibilityIdentifier("consent.provider")
+                }
                 Text(ConsentText.body(for: provider))
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)

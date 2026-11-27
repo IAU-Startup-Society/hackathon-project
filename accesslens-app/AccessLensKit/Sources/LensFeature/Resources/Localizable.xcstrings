@@ -113,6 +113,16 @@
         }
       }
     },
+    "AI service: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay zekâ hizmeti: %@"
+          }
+        }
+      }
+    },
     "AI suggestion — check before saving": {
       "localizations": {
         "tr": {
@@ -893,6 +903,16 @@
         }
       }
     },
+    "Last photo: no features suggested.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son fotoğraf: önerilen özellik yok."
+          }
+        }
+      }
+    },
     "Left side": {
       "localizations": {
         "tr": {
@@ -1069,16 +1089,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hayır"
-          }
-        }
-      }
-    },
-    "No features suggested for this frame.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu kare için önerilen özellik yok."
           }
         }
       }
@@ -2193,22 +2203,22 @@
         }
       }
     },
-    "When you tap Analyze, that one photo is sent to AccessLens and processed by %@ (an AI service) in the US to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.": {
+    "When you tap Analyze, that one photo is sent to AccessLens and processed by %@ (an AI service) to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Analiz et'e dokunduğunuzda o tek fotoğraf AccessLens'e gönderilir ve özellik önermek için ABD'de %@ (bir yapay zekâ hizmeti) tarafından işlenir. Siz seçmedikçe hiçbir şey yayımlanmaz. Fotoğrafta yüz görünmemelidir."
+            "value": "Analiz et'e dokunduğunuzda o tek fotoğraf AccessLens'e gönderilir ve özellik önermek için %@ (bir yapay zekâ hizmeti) tarafından işlenir. Siz seçmedikçe hiçbir şey yayımlanmaz. Fotoğrafta yüz görünmemelidir."
           }
         }
       }
     },
-    "When you tap Analyze, that one photo is sent to AccessLens and processed by Google Gemini (an AI service) in the US to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.": {
+    "When you tap Analyze, that one photo is sent to AccessLens and processed by Google Gemini (an AI service) to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Analiz et'e dokunduğunuzda o tek fotoğraf AccessLens'e gönderilir ve özellik önermek için ABD'de Google Gemini (bir yapay zekâ hizmeti) tarafından işlenir. Siz seçmedikçe hiçbir şey yayımlanmaz. Fotoğrafta yüz görünmemelidir."
+            "value": "Analiz et'e dokunduğunuzda o tek fotoğraf AccessLens'e gönderilir ve özellik önermek için Google Gemini (bir yapay zekâ hizmeti) tarafından işlenir. Siz seçmedikçe hiçbir şey yayımlanmaz. Fotoğrafta yüz görünmemelidir."
           }
         }
       }

@@ -87,7 +87,7 @@ struct ResultSummaryView: View {
                         .accessibilityHidden(true)
                 }
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(result.count == 0 ? L("No features suggested for this frame.") : L("\(result.count) suggestions from the last photo"))
+                    Text(result.count == 0 ? L("Last photo: no features suggested.") : L("\(result.count) suggestions from the last photo"))
                         .font(.subheadline.weight(.semibold))
                     if result.isFixture { RecordedDemoBadge() }
                     if let hint = SceneHint.text(result.sceneQuality) {
