@@ -43,6 +43,10 @@ export const configSchema = z
     ANALYSES_PER_MINUTE: z.coerce.number().int().positive().default(6),
     /** Global daily AI spend cap in USD (estimate from the price table, 16); 0 disables live analysis. */
     AI_DAILY_BUDGET_USD: z.coerce.number().min(0).default(2),
+    // Live 2.0 stateless live-frame analysis (docs/live-2/04). Counted in memory (single process), and its
+    // estimated spend counts against AI_DAILY_BUDGET_USD together with keyframe analyses.
+    LIVE_ANALYSES_PER_MINUTE: z.coerce.number().int().positive().default(24),
+    LIVE_ANALYSES_PER_DAY: z.coerce.number().int().positive().default(1500),
   })
   .superRefine((cfg, ctx) => {
     if (cfg.AI_PROVIDER === 'fixture' && cfg.APP_ENV === 'production') {

@@ -17,6 +17,7 @@ import * as suitability from './suitability.js';
 import * as reviews from './reviews.js';
 import * as facts from './facts.js';
 import * as chain from './chain.js';
+import * as live from './live.js';
 import { ROUTES, type OperationId } from './routes.js';
 
 export const CONTRACT_VERSION = '0.1.0';
@@ -198,6 +199,33 @@ export function buildOpenApiDocument(): OpenApiDocument {
     summary: 'Checkpoints in breadth-first order from the entrance over connections, with each one\'s general facts. Links only record how spots are connected, not whether a route is usable.',
     request: { params: places.PlaceIdParams },
     responses: { '200': json(chain.CheckpointChain, 'Chain'), ...errors('400', '401', '404', '429') },
+  });
+
+  // ── Live 2.0: stateless live semantic analysis (docs/live-2/04) ─────────────
+  route('analyzeLiveFrame', {
+    tags: ['analysis'],
+    summary: 'Stateless live-frame semantic analysis (multipart: `image` JPEG ≤ 400 kB, ≤ 1024 px; `meta` JSON). Nothing is stored; results are unverified hints for the camera overlay, never facts about a place.',
+    request: {
+      body: {
+        required: true,
+        content: {
+          'multipart/form-data': {
+            schema: z.object({
+              [live.LIVE_IMAGE_PART]: z.string().meta({ format: 'binary', description: 'Upright JPEG, metadata stripped' }),
+              [live.LIVE_META_PART]: live.LiveFrameMeta,
+            }),
+            encoding: {
+              [live.LIVE_IMAGE_PART]: { contentType: 'image/jpeg' },
+              [live.LIVE_META_PART]: { contentType: 'application/json' },
+            },
+          },
+        },
+      },
+    },
+    responses: {
+      '200': json(live.LiveAnalysisResponse, 'Live observations (ephemeral, unverified)'),
+      ...errors('400', '401', '409', '413', '415', '429', '502', '503', '504'),
+    },
   });
 
   // ── Phase 04: tours (07 §4.9) ──────────────────────────────────────────────

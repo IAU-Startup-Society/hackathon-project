@@ -49,6 +49,8 @@ export const ROUTES = {
   putMyReview: { method: 'PUT', path: '/v1/places/{placeId}/reviews/me', auth: 'bearer' },
   // Phase 05 — linear chain view (P05-T06)
   getPlaceChain: { method: 'GET', path: '/v1/places/{placeId}/chain', auth: 'bearer' },
+  // Live 2.0 — stateless live semantic analysis (docs/live-2/04)
+  analyzeLiveFrame: { method: 'POST', path: '/v1/live/frames', auth: 'bearer' },
 } as const satisfies Record<
   string,
   { method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'; path: `/v1/${string}`; auth: 'none' | 'bearer' }

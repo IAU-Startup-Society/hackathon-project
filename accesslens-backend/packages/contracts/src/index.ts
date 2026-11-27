@@ -19,3 +19,4 @@ export * from './catalog.js';
 export * from './reviews.js';
 export * from './facts.js';
 export * from './chain.js';
+export * from './live.js';

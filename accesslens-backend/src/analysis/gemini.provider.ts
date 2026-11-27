@@ -432,6 +432,54 @@ export class GeminiAnalysisProvider implements KeyframeAnalysisProvider {
     }
   }
 
+  /**
+   * One structured-output call for another prompt family (Live 2.0, `live/`): image + text in, parsed JSON out.
+   * Same transport, retry and key handling as `analyze`; no repair turn (a live frame is cheap to drop).
+   * Returns `declined` for safety blocks / empty output. Throws ProviderUnavailableError /
+   * InvalidProviderOutputError (unparseable JSON) like `analyze`.
+   */
+  async generateStructured(
+    input: { systemInstruction: string; userText: string; jpeg: Buffer; responseJsonSchema: Record<string, unknown> },
+    ctx: { signal: AbortSignal; deadlineMs: number },
+  ): Promise<{ parsed: unknown; declined?: string; model: string; usage: ProviderResult['usage']; latencyMs: number; costEstimateMicroUsd?: number }> {
+    ctx.signal.throwIfAborted();
+    const started = performance.now();
+    const deadlineAt = started + ctx.deadlineMs;
+    const body = {
+      systemInstruction: { parts: [{ text: input.systemInstruction }] },
+      contents: [
+        {
+          role: 'user',
+          parts: [{ inlineData: { mimeType: 'image/jpeg', data: input.jpeg.toString('base64') } }, { text: input.userText }],
+        },
+      ],
+      generationConfig: { ...buildGenerationConfig(), responseJsonSchema: input.responseJsonSchema },
+    };
+    const response = await this.#generate(body, ctx.signal, () => deadlineAt - performance.now());
+    const usage: ProviderResult['usage'] = {};
+    addUsage(usage, response.usageMetadata);
+    const base = {
+      model: this.model,
+      usage,
+      latencyMs: performance.now() - started,
+      ...(usage.inputTokens !== undefined || usage.outputTokens !== undefined
+        ? { costEstimateMicroUsd: estimateCostMicroUsd(usage, this.#pricing) }
+        : {}),
+    };
+    const candidate = response.candidates?.[0];
+    const blockReason = response.promptFeedback?.blockReason;
+    if (blockReason || !candidate || (candidate.finishReason && BLOCK_FINISH_REASONS.has(candidate.finishReason))) {
+      return { ...base, parsed: null, declined: blockReason ?? candidate?.finishReason ?? 'NO_CANDIDATES' };
+    }
+    const text = (candidate.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? '').join('');
+    if (!text.trim()) return { ...base, parsed: null, declined: 'EMPTY_OUTPUT' };
+    try {
+      return { ...base, parsed: JSON.parse(stripCodeFence(text)) };
+    } catch {
+      throw new InvalidProviderOutputError('Gemini live output was not valid JSON.', text);
+    }
+  }
+
   /** One generateContent call with at most one jittered retry for 408/429/5xx/network errors. */
   async #generate(body: unknown, signal: AbortSignal, remaining: () => number): Promise<GeminiResponse> {
     for (let attempt = 0; ; attempt++) {

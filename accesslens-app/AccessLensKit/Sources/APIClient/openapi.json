@@ -1695,6 +1695,286 @@
           "facts"
         ]
       },
+      "LiveAnalysisResponse": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "type": "string",
+            "enum": [
+              "live-2"
+            ]
+          },
+          "frameId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/AnalysisProvider"
+          },
+          "model": {
+            "type": "string"
+          },
+          "promptVersion": {
+            "type": "string"
+          },
+          "isFixture": {
+            "type": "boolean"
+          },
+          "latencyMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sceneQuality": {
+            "$ref": "#/components/schemas/SceneQuality"
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LiveObservation"
+            },
+            "maxItems": 30
+          },
+          "notices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LiveNotice"
+            }
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "frameId",
+          "provider",
+          "model",
+          "promptVersion",
+          "isFixture",
+          "latencyMs",
+          "sceneQuality",
+          "observations",
+          "notices"
+        ]
+      },
+      "LiveObservation": {
+        "type": "object",
+        "properties": {
+          "trackRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "$ref": "#/components/schemas/LiveCategory"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/LiveKind"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/LiveVisibility"
+          },
+          "box": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "pathRelation": {
+            "$ref": "#/components/schemas/LivePathRelation"
+          },
+          "impact": {
+            "$ref": "#/components/schemas/LiveImpact"
+          },
+          "uncertainty": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Limitation"
+            },
+            "maxItems": 6
+          },
+          "verificationRequired": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "trackRef",
+          "category",
+          "kind",
+          "visibility",
+          "box",
+          "pathRelation",
+          "impact",
+          "uncertainty",
+          "verificationRequired"
+        ]
+      },
+      "LiveCategory": {
+        "type": "string",
+        "enum": [
+          "chair",
+          "table",
+          "sofa",
+          "bench",
+          "bag",
+          "luggage",
+          "box",
+          "cart",
+          "bin",
+          "bicycle",
+          "scooter",
+          "plant_pot",
+          "sign_board",
+          "cone_or_barrier",
+          "cable",
+          "clothing_rack",
+          "person",
+          "stairs",
+          "step",
+          "threshold",
+          "curb",
+          "ramp",
+          "door",
+          "elevator",
+          "handrail",
+          "column",
+          "narrow_passage",
+          "uneven_surface",
+          "wet_surface",
+          "level_change",
+          "other_object",
+          "unknown_object"
+        ]
+      },
+      "LiveKind": {
+        "type": "string",
+        "enum": [
+          "structural",
+          "temporary_object",
+          "person",
+          "unknown"
+        ]
+      },
+      "LiveVisibility": {
+        "type": "string",
+        "enum": [
+          "observed",
+          "partially_observed",
+          "uncertain"
+        ]
+      },
+      "LivePathRelation": {
+        "type": "string",
+        "enum": [
+          "in_walkway",
+          "at_walkway_edge",
+          "away_from_walkway",
+          "unclear"
+        ]
+      },
+      "LiveImpact": {
+        "type": "string",
+        "enum": [
+          "may_block_passage",
+          "may_narrow_passage",
+          "level_change",
+          "trip_hazard",
+          "surface_issue",
+          "positive_access_feature",
+          "none_apparent",
+          "unclear"
+        ]
+      },
+      "LiveNotice": {
+        "type": "string",
+        "enum": [
+          "ABSENCE_NOT_DETERMINABLE",
+          "NO_MEASUREMENTS",
+          "SCENE_TEXT_IGNORED",
+          "ANALYSIS_DECLINED"
+        ]
+      },
+      "LiveFrameMeta": {
+        "type": "object",
+        "properties": {
+          "frameId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "capturedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "imageWidth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1024
+          },
+          "imageHeight": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1024
+          },
+          "needs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LiveNeed"
+            },
+            "maxItems": 5
+          },
+          "localDetections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LiveLocalDetection"
+            },
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "frameId",
+          "capturedAt",
+          "imageWidth",
+          "imageHeight"
+        ]
+      },
+      "LiveNeed": {
+        "type": "string",
+        "enum": [
+          "step_free_required",
+          "wide_clearance_required",
+          "handrail_preferred",
+          "stable_ground_preferred",
+          "rest_points_preferred"
+        ]
+      },
+      "LiveLocalDetection": {
+        "type": "object",
+        "properties": {
+          "trackRef": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,24}$"
+          },
+          "localLabel": {
+            "type": "string",
+            "pattern": "^[a-z0-9 ()_-]{1,32}$"
+          },
+          "box": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "inEstimatedPath": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "trackRef",
+          "localLabel",
+          "box"
+        ]
+      },
       "TourList": {
         "type": "object",
         "properties": {
@@ -6275,6 +6555,159 @@
           },
           "429": {
             "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/live/frames": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Stateless live-frame semantic analysis (multipart: `image` JPEG ≤ 400 kB, ≤ 1024 px; `meta` JSON). Nothing is stored; results are unverified hints for the camera overlay, never facts about a place.",
+        "operationId": "analyzeLiveFrame",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "encoding": {
+                "image": {
+                  "contentType": "image/jpeg"
+                },
+                "meta": {
+                  "contentType": "application/json"
+                }
+              },
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Upright JPEG, metadata stripped"
+                  },
+                  "meta": {
+                    "$ref": "#/components/schemas/LiveFrameMeta"
+                  }
+                },
+                "required": [
+                  "image",
+                  "meta"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Live observations (ephemeral, unverified)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveAnalysisResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "payload_too_large",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "unsupported_media_type",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "analysis_invalid_output (retryable)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "analysis_provider_unavailable (retryable) / analysis_budget_exceeded",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "analysis_timeout (retryable)",
             "content": {
               "application/problem+json": {
                 "schema": {
