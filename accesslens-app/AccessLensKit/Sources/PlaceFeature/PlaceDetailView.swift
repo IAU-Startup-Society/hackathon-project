@@ -9,6 +9,7 @@ import SwiftUI
 public struct PlaceDetailView<Extra: View>: View {
     @Environment(\.placesService) private var placesService
     @Environment(\.suitabilityService) private var suitabilityService
+    @Environment(\.observationFactsService) private var factsService
     private let placeID: UUID
     private let profileChip: AnyView?
     private let extraSections: Extra
@@ -26,6 +27,9 @@ public struct PlaceDetailView<Extra: View>: View {
     public var body: some View {
         PlaceDetailContent(
             model: PlaceDetailModel(placeID: placeID, placesService: placesService, suitabilityService: suitabilityService),
+            verification: FactVerificationModel(service: factsService, announce: { text in
+                AccessibilityNotification.Announcement(text).post()
+            }),
             profileChip: profileChip,
             extraSections: extraSections
         )
@@ -41,6 +45,7 @@ extension PlaceDetailView where Extra == EmptyView {
 
 struct PlaceDetailContent<Extra: View>: View {
     @State var model: PlaceDetailModel
+    @State var verification: FactVerificationModel
     let profileChip: AnyView?
     let extraSections: Extra
     @Environment(\.activeProfile) private var activeProfile
@@ -68,6 +73,7 @@ struct PlaceDetailContent<Extra: View>: View {
             await model.loadDetail()
             await model.loadReviews()
         }
+        .task { await verification.loadAccess() }
         .task(id: profile) { await model.evaluate(profile: profile) }
         .onChange(of: model.announcement) { _, status in
             guard let status else { return }
@@ -86,7 +92,11 @@ struct PlaceDetailContent<Extra: View>: View {
                 if Extra.self != EmptyView.self {
                     extraSections.alCard()
                 }
-                FactsSection(detail: detail)
+                FactsSection(detail: detail, verification: verification) {
+                    // Tiers and states may change after a verdict: reload the facts and the personal result.
+                    await model.loadDetail()
+                    await model.retryEvaluation()
+                }
                 ReviewsSection(reviews: model.reviews)
                 SourcesLine(sources: detail.sources)
             }
@@ -363,6 +373,8 @@ struct InactiveRow: View {
 /// "What's here" (04 §5.4): general facts grouped by checkpoint, not personalised.
 struct FactsSection: View {
     let detail: PlaceDetail
+    var verification: FactVerificationModel?
+    var onRecorded: () async -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
@@ -386,10 +398,16 @@ struct FactsSection: View {
                         .foregroundStyle(Color.al.inkSecondary)
                         .accessibilityAddTraits(.isHeader)
                     ForEach(Array(group.facts.enumerated()), id: \.offset) { _, fact in
-                        FactRow(fact: fact)
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
+                            FactRow(fact: fact)
+                            if let verification, verification.canVerify(fact, in: detail) {
+                                FactVerifyBar(fact: fact, model: verification, onRecorded: onRecorded)
+                            }
+                        }
                     }
                 }
             }
+            if let verification { VerificationNote(access: verification.access, detail: detail) }
         }
         .alCard()
     }

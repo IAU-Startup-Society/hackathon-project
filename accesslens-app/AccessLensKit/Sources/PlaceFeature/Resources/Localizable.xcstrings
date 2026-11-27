@@ -211,6 +211,16 @@
         }
       }
     },
+    "Cancel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        }
+      }
+    },
     "Checked %@": {
       "localizations": {
         "tr": {
@@ -257,6 +267,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Katkıda bulunan kişi doğruladı"
+          }
+        }
+      }
+    },
+    "Contributors can confirm or correct these facts after checking on site.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katkıda bulunanlar bu bilgileri yerinde kontrol ettikten sonra doğrulayabilir veya düzeltebilir."
           }
         }
       }
@@ -327,6 +347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ayrıntılar uygulamanın bu sürümünde gösterilemiyor."
+          }
+        }
+      }
+    },
+    "Don't include names or other personal details.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İsim veya başka kişisel bilgi yazmayın."
           }
         }
       }
@@ -651,6 +681,26 @@
         }
       }
     },
+    "It isn't like this on site.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerinde böyle değil."
+          }
+        }
+      }
+    },
+    "It was like this, but it has changed.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eskiden böyleydi ama değişti."
+          }
+        }
+      }
+    },
     "Left side": {
       "localizations": {
         "tr": {
@@ -971,6 +1021,16 @@
         }
       }
     },
+    "No longer true": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artık geçerli değil"
+          }
+        }
+      }
+    },
     "No ramp on the way in.": {
       "localizations": {
         "tr": {
@@ -1161,6 +1221,16 @@
         }
       }
     },
+    "Only contributors can confirm or correct facts.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgileri yalnızca katkıda bulunanlar doğrulayabilir veya düzeltebilir."
+          }
+        }
+      }
+    },
     "Only part of the main route has information.": {
       "localizations": {
         "tr": {
@@ -1341,6 +1411,36 @@
         }
       }
     },
+    "Records that you checked this on site and it is still true.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu yerinde kontrol ettiğinizi ve hâlâ doğru olduğunu kaydeder."
+          }
+        }
+      }
+    },
+    "Report a problem": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorun bildir"
+          }
+        }
+      }
+    },
+    "Report that this is wrong or no longer true.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunun yanlış ya da artık geçerli olmadığını bildirin."
+          }
+        }
+      }
+    },
     "Reports disagree": {
       "localizations": {
         "tr": {
@@ -1487,6 +1587,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tüm nedenleri göster"
+          }
+        }
+      }
+    },
+    "Send": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönder"
+          }
+        }
+      }
+    },
+    "Sending…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderiliyor…"
           }
         }
       }
@@ -1651,6 +1771,26 @@
         }
       }
     },
+    "Still accurate": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hâlâ doğru"
+          }
+        }
+      }
+    },
+    "Still accurate: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hâlâ doğru: %@"
+          }
+        }
+      }
+    },
     "Suggestion — not confirmed": {
       "localizations": {
         "tr": {
@@ -1691,6 +1831,26 @@
         }
       }
     },
+    "Thanks — recorded.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teşekkürler — kaydedildi."
+          }
+        }
+      }
+    },
+    "That didn't work. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işlem olmadı. Yeniden deneyin."
+          }
+        }
+      }
+    },
     "The same for everyone — not personalised.": {
       "localizations": {
         "tr": {
@@ -1701,12 +1861,52 @@
         }
       }
     },
+    "These are demo facts, so they can't be confirmed or corrected.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunlar demo bilgileri; doğrulanamaz veya düzeltilemez."
+          }
+        }
+      }
+    },
+    "This is wrong": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yanlış"
+          }
+        }
+      }
+    },
+    "This is wrong: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yanlış: %@"
+          }
+        }
+      }
+    },
     "This place isn't available any more.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bu mekân artık mevcut değil."
+          }
+        }
+      }
+    },
+    "This report isn't available any more.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kayıt artık mevcut değil."
           }
         }
       }
@@ -1801,12 +2001,32 @@
         }
       }
     },
+    "What did you see? (optional)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne gördünüz? (isteğe bağlı)"
+          }
+        }
+      }
+    },
     "What's here": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Burada neler var"
+          }
+        }
+      }
+    },
+    "What's the problem?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorun ne?"
           }
         }
       }
@@ -1827,6 +2047,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Evet"
+          }
+        }
+      }
+    },
+    "You already said this.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu zaten bildirdiniz."
+          }
+        }
+      }
+    },
+    "You can't verify your own report.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kendi kaydınızı doğrulayamazsınız."
           }
         }
       }
