@@ -144,6 +144,17 @@ describe.skipIf(!url)('Lens API (integration)', () => {
     inject({ method: 'POST', url: `/v1/scans/${scanId}/publish`, headers: bearer(token), payload });
   const attestation = { hadPermissionToCapture: true, noIdentifiablePeople: true, notASensitiveSpace: true };
 
+  it('accepts meta sent as an application/json part (contract encoding, Swift client)', async () => {
+    const g = await guest();
+    const scanId = await newScan(g.accessToken);
+    const mp = multipart([
+      { name: 'image', value: keyframe, filename: 'k.jpg', contentType: 'image/jpeg' },
+      { name: 'meta', value: meta(), contentType: 'application/json' },
+    ]);
+    const res = await inject({ method: 'POST', url: `/v1/scans/${scanId}/frames`, headers: { ...bearer(g.accessToken), ...mp.headers }, payload: mp.payload });
+    expect(res.statusCode).toBe(200);
+  });
+
   it('stores the frame, a metadata-free private keyframe, the analysis and PRIVATE suggestions', async () => {
     const g = await guest();
     const scanId = await newScan(g.accessToken);

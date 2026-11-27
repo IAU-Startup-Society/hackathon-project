@@ -109,7 +109,9 @@ export class ScansController {
       if (part.type === 'file' && part.fieldname === FRAME_IMAGE_PART && !image) {
         image = await part.toBuffer(); // throws 413 above KEYFRAME_MAX_BYTES
       } else if (part.type === 'field' && part.fieldname === FRAME_META_PART && metaRaw === undefined) {
-        metaRaw = typeof part.value === 'string' ? part.value : String(part.value);
+        // @fastify/multipart already parses a field sent as `Content-Type: application/json` (the contract's
+        // encoding, and what the generated Swift client sends); re-serialise it so both forms validate the same way.
+        metaRaw = typeof part.value === 'string' ? part.value : JSON.stringify(part.value);
       } else {
         if (part.type === 'file') part.file.resume();
         throw new ValidationProblemException([{ pointer: `/body/${part.fieldname}`, message: 'Unexpected multipart part' }]);
