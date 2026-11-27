@@ -15,6 +15,7 @@ struct AccessLensApp: App {
                 .environment(\.captureService, dependencies.captureService)
                 .environment(\.observationFactsService, dependencies.observationFactsService)
                 .environment(\.connectionsService, dependencies.connectionsService)
+                .environment(\.checkpointChainService, dependencies.checkpointChainService)
                 .environment(\.placesService, dependencies.placesService)
                 .environment(\.authService, dependencies.authService)
                 .environment(dependencies.profiles)

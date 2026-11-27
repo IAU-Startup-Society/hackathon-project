@@ -17,6 +17,7 @@ final class AppDependencies {
     let captureService: any CaptureService
     let observationFactsService: any ObservationFactsService
     let connectionsService: any ConnectionsService
+    let checkpointChainService: any CheckpointChainService
     let dataSource: DataSource
     /// Needs profiles, on this phone only (ADR-014).
     let profiles: ProfilesModel
@@ -43,6 +44,8 @@ final class AppDependencies {
             let facts = LiveServices.makeObservationFactsServices(environment: APIEnvironment(baseURL: url), sharingSessionOf: live.auth)
             observationFactsService = facts?.facts ?? FakeObservationFactsService()
             connectionsService = facts?.connections ?? FakeConnectionsService(role: .viewer)
+            checkpointChainService = LiveServices.makeCheckpointChainService(environment: APIEnvironment(baseURL: url), sharingSessionOf: live.auth)
+                ?? FakeCheckpointChainService()
             dataSource = .live
         } else {
             // No usable API URL (e.g. the Demo tunnel URL is not set) or UI tests: labelled demo fixtures.
@@ -54,6 +57,7 @@ final class AppDependencies {
             captureService = FakeCaptureService()
             observationFactsService = FakeObservationFactsService()
             connectionsService = FakeConnectionsService(role: .viewer)
+            checkpointChainService = FakeCheckpointChainService()
             dataSource = .fixtures
         }
     }

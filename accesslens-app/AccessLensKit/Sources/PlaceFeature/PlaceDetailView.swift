@@ -97,6 +97,7 @@ struct PlaceDetailContent<Extra: View>: View {
                     await model.loadDetail()
                     await model.retryEvaluation()
                 }
+                RouteChainSection(placeID: detail.id) // P05-T06, hidden until the place has links
                 ReviewsSection(reviews: model.reviews)
                 SourcesLine(sources: detail.sources)
             }

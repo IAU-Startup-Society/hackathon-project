@@ -81,6 +81,16 @@
         }
       }
     },
+    "%@ · Floor: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · Kat: %2$@"
+          }
+        }
+      }
+    },
     "%@: measurements disagree.": {
       "localizations": {
         "tr": {
@@ -721,6 +731,36 @@
         }
       }
     },
+    "Linked by %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı: %@"
+          }
+        }
+      }
+    },
+    "Linked from %@ by %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ noktasından bağlantı: %2$@"
+          }
+        }
+      }
+    },
+    "Links only record how spots are connected, not whether a route is usable.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantılar yalnızca noktaların birbirine nasıl bağlandığını kaydeder; yolun kullanılabilir olup olmadığını göstermez."
+          }
+        }
+      }
+    },
     "Loading place…": {
       "localizations": {
         "tr": {
@@ -981,6 +1021,16 @@
         }
       }
     },
+    "No facts recorded here yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada henüz kayıtlı bilgi yok"
+          }
+        }
+      }
+    },
     "No handrail on the steps.": {
       "localizations": {
         "tr": {
@@ -1157,6 +1207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bilinmiyor"
+          }
+        }
+      }
+    },
+    "Not linked yet: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz bağlanmamış: %@"
           }
         }
       }
@@ -1551,6 +1611,16 @@
         }
       }
     },
+    "Route through the building": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bina içindeki sıra"
+          }
+        }
+      }
+    },
     "Seating": {
       "localizations": {
         "tr": {
@@ -1677,6 +1747,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spor"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç"
+          }
+        }
+      }
+    },
+    "Step %lld: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adım %1$lld: %2$@"
           }
         }
       }
@@ -2081,12 +2171,62 @@
         }
       }
     },
+    "a link of unknown type": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "türü bilinmeyen bağlantı"
+          }
+        }
+      }
+    },
+    "and %lld more in What's here": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ve %lld bilgi daha \"Burada neler var\" bölümünde"
+          }
+        }
+      }
+    },
     "damaged": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "hasarlı"
+          }
+        }
+      }
+    },
+    "door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kapı"
+          }
+        }
+      }
+    },
+    "elevator": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asansör"
+          }
+        }
+      }
+    },
+    "escalator": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yürüyen merdiven"
           }
         }
       }
@@ -2111,6 +2251,36 @@
         }
       }
     },
+    "platform lift": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "platform asansörü"
+          }
+        }
+      }
+    },
+    "ramp": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rampa"
+          }
+        }
+      }
+    },
+    "stairs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "merdiven"
+          }
+        }
+      }
+    },
     "unclear": {
       "localizations": {
         "tr": {
@@ -2127,6 +2297,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "engebeli"
+          }
+        }
+      }
+    },
+    "walkway": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yürüme yolu"
           }
         }
       }
