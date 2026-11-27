@@ -1580,6 +1580,121 @@
           "mode"
         ]
       },
+      "CheckpointChain": {
+        "type": "object",
+        "properties": {
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "startCheckpointId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChainStep"
+            }
+          },
+          "unreached": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChainCheckpoint"
+            }
+          },
+          "isFixture": {
+            "type": "boolean"
+          },
+          "factsAsOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "placeId",
+          "startCheckpointId",
+          "steps",
+          "unreached",
+          "isFixture",
+          "factsAsOf"
+        ]
+      },
+      "ChainStep": {
+        "type": "object",
+        "properties": {
+          "checkpoint": {
+            "$ref": "#/components/schemas/Checkpoint"
+          },
+          "floorLabel": {
+            "type": "string",
+            "nullable": true
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceFact"
+            }
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "via": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "connectionId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "fromCheckpointId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "mode": {
+                "$ref": "#/components/schemas/ConnectionMode"
+              }
+            },
+            "required": [
+              "connectionId",
+              "fromCheckpointId",
+              "mode"
+            ]
+          }
+        },
+        "required": [
+          "checkpoint",
+          "floorLabel",
+          "facts",
+          "position",
+          "via"
+        ]
+      },
+      "ChainCheckpoint": {
+        "type": "object",
+        "properties": {
+          "checkpoint": {
+            "$ref": "#/components/schemas/Checkpoint"
+          },
+          "floorLabel": {
+            "type": "string",
+            "nullable": true
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceFact"
+            }
+          }
+        },
+        "required": [
+          "checkpoint",
+          "floorLabel",
+          "facts"
+        ]
+      },
       "TourList": {
         "type": "object",
         "properties": {
@@ -6068,6 +6183,88 @@
           },
           "409": {
             "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{placeId}/chain": {
+      "get": {
+        "tags": [
+          "capture"
+        ],
+        "summary": "Checkpoints in breadth-first order from the entrance over connections, with each one's general facts. Links only record how spots are connected, not whether a route is usable.",
+        "operationId": "getPlaceChain",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Chain",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckpointChain"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
             "content": {
               "application/problem+json": {
                 "schema": {

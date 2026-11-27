@@ -47,6 +47,8 @@ export const ROUTES = {
   evaluateSuitability: { method: 'POST', path: '/v1/suitability/evaluate', auth: 'bearer' },
   listPlaceReviews: { method: 'GET', path: '/v1/places/{placeId}/reviews', auth: 'bearer' },
   putMyReview: { method: 'PUT', path: '/v1/places/{placeId}/reviews/me', auth: 'bearer' },
+  // Phase 05 — linear chain view (P05-T06)
+  getPlaceChain: { method: 'GET', path: '/v1/places/{placeId}/chain', auth: 'bearer' },
 } as const satisfies Record<
   string,
   { method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'; path: `/v1/${string}`; auth: 'none' | 'bearer' }

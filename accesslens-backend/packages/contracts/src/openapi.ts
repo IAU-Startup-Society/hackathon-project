@@ -16,6 +16,7 @@ import * as catalog from './catalog.js';
 import * as suitability from './suitability.js';
 import * as reviews from './reviews.js';
 import * as facts from './facts.js';
+import * as chain from './chain.js';
 import { ROUTES, type OperationId } from './routes.js';
 
 export const CONTRACT_VERSION = '0.1.0';
@@ -190,6 +191,13 @@ export function buildOpenApiDocument(): OpenApiDocument {
     summary: 'Connect two checkpoints of the same place (contributor)',
     request: { params: places.PlaceIdParams, ...body(capture.CreateConnectionRequest) },
     responses: { '201': json(capture.CheckpointConnection, 'Connection created'), ...errors('400', '401', '403', '404', '409', '429') },
+  });
+
+  route('getPlaceChain', {
+    tags: ['capture'],
+    summary: 'Checkpoints in breadth-first order from the entrance over connections, with each one\'s general facts. Links only record how spots are connected, not whether a route is usable.',
+    request: { params: places.PlaceIdParams },
+    responses: { '200': json(chain.CheckpointChain, 'Chain'), ...errors('400', '401', '404', '429') },
   });
 
   // ── Phase 04: tours (07 §4.9) ──────────────────────────────────────────────
