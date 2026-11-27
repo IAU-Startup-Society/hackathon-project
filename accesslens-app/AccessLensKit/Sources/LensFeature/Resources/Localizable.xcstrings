@@ -1,0 +1,2258 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%lld suggestions": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld suggestion"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld suggestions"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld öneri"
+          }
+        }
+      }
+    },
+    "%lld suggestions from the last photo": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld suggestion from the last photo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld suggestions from the last photo"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son fotoğraftan %lld öneri"
+          }
+        }
+      }
+    },
+    "%lld suggestions — review in Findings": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld suggestion — review in Findings"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld suggestions — review in Findings"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld öneri — Bulgular'da gözden geçirin"
+          }
+        }
+      }
+    },
+    "%lld visible steps": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld visible step"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld visible steps"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld görünen basamak"
+          }
+        }
+      }
+    },
+    "AI suggestion — check before saving": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay zekâ önerisi — kaydetmeden önce kontrol edin"
+          }
+        }
+      }
+    },
+    "AR": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR"
+          }
+        }
+      }
+    },
+    "AccessLens is an information tool, not a navigation or safety device. A missing marker does not mean a path is clear.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AccessLens bir bilgi aracıdır; yön bulma veya güvenlik cihazı değildir. İşaret olmaması, yolun açık olduğu anlamına gelmez."
+          }
+        }
+      }
+    },
+    "AccessLens shows information from the community and AI suggestions. It may be incomplete or out of date. Don't rely on it for navigation, to avoid obstacles, in emergencies, or where you could be harmed. Stop moving while you scan, and check on site.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AccessLens topluluktan gelen bilgileri ve yapay zekâ önerilerini gösterir. Bilgiler eksik veya güncel olmayabilir. Yön bulmak, engellerden kaçınmak, acil durumlarda veya zarar görebileceğiniz yerlerde ona güvenmeyin. Tararken durun ve yerinde kontrol edin."
+          }
+        }
+      }
+    },
+    "Accessible parking sign": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir otopark işareti"
+          }
+        }
+      }
+    },
+    "Accessible restroom sign": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir tuvalet işareti"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekle"
+          }
+        }
+      }
+    },
+    "Add feature": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özellik ekle"
+          }
+        }
+      }
+    },
+    "Add manually": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle ekle"
+          }
+        }
+      }
+    },
+    "Add what you see on site. Leave details as \"Not determined\" when you aren't sure.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerinde gördüğünüzü ekleyin. Emin değilseniz ayrıntıları \"Belirlenmedi\" olarak bırakın."
+          }
+        }
+      }
+    },
+    "Added by you": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sizin eklediğiniz"
+          }
+        }
+      }
+    },
+    "Added: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eklendi: %@"
+          }
+        }
+      }
+    },
+    "Aim at a textured surface": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desenli bir yüzeye doğrultun"
+          }
+        }
+      }
+    },
+    "All steps visible?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm basamaklar görünüyor mu?"
+          }
+        }
+      }
+    },
+    "Allow cloud analysis": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulut analizine izin ver"
+          }
+        }
+      }
+    },
+    "Analyze": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analiz et"
+          }
+        }
+      }
+    },
+    "Analyze a photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir fotoğrafı analiz et"
+          }
+        }
+      }
+    },
+    "Analyzing… keep looking around": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analiz ediliyor… etrafa bakmaya devam edin"
+          }
+        }
+      }
+    },
+    "Another analysis is still running. Wait a moment and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir analiz hâlâ sürüyor. Biraz bekleyip yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Automatic sliding": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik sürgülü"
+          }
+        }
+      }
+    },
+    "Automatic swing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik açılır"
+          }
+        }
+      }
+    },
+    "Before you scan": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taramadan önce"
+          }
+        }
+      }
+    },
+    "Bin": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çöp kutusu"
+          }
+        }
+      }
+    },
+    "Blocks the way": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yolu kapatıyor"
+          }
+        }
+      }
+    },
+    "Both sides": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her iki yanda"
+          }
+        }
+      }
+    },
+    "Camera access is off. You can pick a photo instead, or allow the camera in Settings.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera erişimi kapalı. Bunun yerine bir fotoğraf seçebilir ya da Ayarlar'dan kameraya izin verebilirsiniz."
+          }
+        }
+      }
+    },
+    "Camera view": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera görüntüsü"
+          }
+        }
+      }
+    },
+    "Can't reach AccessLens right now. You can still add features yourself.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda AccessLens'e ulaşılamıyor. Özellikleri yine de kendiniz ekleyebilirsiniz."
+          }
+        }
+      }
+    },
+    "Can't reach AccessLens. Check your connection and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AccessLens'e ulaşılamıyor. Bağlantınızı kontrol edip yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Can't see": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görülemiyor"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "Choose photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf seç"
+          }
+        }
+      }
+    },
+    "Clearly visible": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açıkça görünüyor"
+          }
+        }
+      }
+    },
+    "Cloud analysis": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulut analizi"
+          }
+        }
+      }
+    },
+    "Cloud analysis is off. Double-tap to change.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulut analizi kapalı. Değiştirmek için iki kez dokunun."
+          }
+        }
+      }
+    },
+    "Cloud analysis is paused for today. You can still add features manually.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulut analizi bugünlük durduruldu. Özellikleri yine de elle ekleyebilirsiniz."
+          }
+        }
+      }
+    },
+    "Cloud analysis: off": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulut analizi: kapalı"
+          }
+        }
+      }
+    },
+    "Cloud analysis: on": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulut analizi: açık"
+          }
+        }
+      }
+    },
+    "Condition unclear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durumu belirsiz"
+          }
+        }
+      }
+    },
+    "Confirm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onayla"
+          }
+        }
+      }
+    },
+    "Confirm at least one finding to save it to a place.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yere kaydetmek için en az bir bulguyu onaylayın."
+          }
+        }
+      }
+    },
+    "Confirmed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onaylandı"
+          }
+        }
+      }
+    },
+    "Confirms this feature as you see it on site.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu özelliği yerinde gördüğünüz şekliyle onaylar."
+          }
+        }
+      }
+    },
+    "Construction": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnşaat"
+          }
+        }
+      }
+    },
+    "Couldn't read the analysis. Try again or add features manually.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analiz okunamadı. Yeniden deneyin ya da özellikleri elle ekleyin."
+          }
+        }
+      }
+    },
+    "Couldn't take the photo. Hold still and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf çekilemedi. Sabit durup yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Curb ramp": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldırım rampası"
+          }
+        }
+      }
+    },
+    "Damaged": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasarlı"
+          }
+        }
+      }
+    },
+    "Demo images (synthetic)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo görüntüleri (yapay)"
+          }
+        }
+      }
+    },
+    "Demo mode": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo modu"
+          }
+        }
+      }
+    },
+    "Demo mode analysis": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo modu analizi"
+          }
+        }
+      }
+    },
+    "Demo mode: no photo is sent to a third party; results are recorded demo results. When you tap Analyze, that one photo is sent to AccessLens and kept privately. Nothing is published unless you choose to.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo modu: hiçbir fotoğraf üçüncü bir tarafa gönderilmez; sonuçlar kayıtlı demo sonuçlarıdır. Analiz et'e dokunduğunuzda o tek fotoğraf AccessLens'e gönderilir ve gizli tutulur. Siz seçmedikçe hiçbir şey yayımlanmaz."
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
+          }
+        }
+      }
+    },
+    "Door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapı"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenle"
+          }
+        }
+      }
+    },
+    "Elevator": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asansör"
+          }
+        }
+      }
+    },
+    "Entrance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş"
+          }
+        }
+      }
+    },
+    "Escalator": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüyen merdiven"
+          }
+        }
+      }
+    },
+    "Evidence photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanıt fotoğrafı"
+          }
+        }
+      }
+    },
+    "Far away": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uzakta"
+          }
+        }
+      }
+    },
+    "Feature": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özellik"
+          }
+        }
+      }
+    },
+    "Finding not available": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulgu kullanılamıyor"
+          }
+        }
+      }
+    },
+    "Findings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulgular"
+          }
+        }
+      }
+    },
+    "Findings (%lld)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulgular (%lld)"
+          }
+        }
+      }
+    },
+    "Firm and even": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlam ve düz"
+          }
+        }
+      }
+    },
+    "Furniture": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mobilya"
+          }
+        }
+      }
+    },
+    "Glare or reflection": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parlama veya yansıma"
+          }
+        }
+      }
+    },
+    "Goods": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşya"
+          }
+        }
+      }
+    },
+    "Handrail": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tırabzan"
+          }
+        }
+      }
+    },
+    "Handrail on the left": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solda tırabzan"
+          }
+        }
+      }
+    },
+    "Handrail on the right": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağda tırabzan"
+          }
+        }
+      }
+    },
+    "Handrail side": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tırabzan tarafı"
+          }
+        }
+      }
+    },
+    "Hold on, finding where you are": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekleyin, konumunuz bulunuyor"
+          }
+        }
+      }
+    },
+    "How the door opens": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapı nasıl açılıyor"
+          }
+        }
+      }
+    },
+    "How?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl?"
+          }
+        }
+      }
+    },
+    "I understand": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anladım"
+          }
+        }
+      }
+    },
+    "Is it in the way?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yolu kapatıyor mu?"
+          }
+        }
+      }
+    },
+    "Left side": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol tarafta"
+          }
+        }
+      }
+    },
+    "Lens options": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lens seçenekleri"
+          }
+        }
+      }
+    },
+    "Lens uses the camera. Nothing leaves your phone until you tap Analyze.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lens kamerayı kullanır. Analiz et'e dokunana kadar telefonunuzdan hiçbir şey çıkmaz."
+          }
+        }
+      }
+    },
+    "Level": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düz geçiş"
+          }
+        }
+      }
+    },
+    "Loose": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gevşek"
+          }
+        }
+      }
+    },
+    "Low light": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az ışık"
+          }
+        }
+      }
+    },
+    "Manual mode": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle giriş modu"
+          }
+        }
+      }
+    },
+    "Manual mode: add the features you see. Nothing is sent for analysis.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle giriş modu: gördüğünüz özellikleri ekleyin. Analiz için hiçbir şey gönderilmez."
+          }
+        }
+      }
+    },
+    "Manual sliding": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle sürgülü"
+          }
+        }
+      }
+    },
+    "Manual swing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle açılır"
+          }
+        }
+      }
+    },
+    "Marked as an accessible restroom (your answer)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir tuvalet olarak işaretli (sizin cevabınız)"
+          }
+        }
+      }
+    },
+    "Marker": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşaret"
+          }
+        }
+      }
+    },
+    "Marker placed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşaret yerleştirildi"
+          }
+        }
+      }
+    },
+    "Mode": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mod"
+          }
+        }
+      }
+    },
+    "More may be out of frame.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadraj dışında daha fazlası olabilir."
+          }
+        }
+      }
+    },
+    "Move slowly to start": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlamak için yavaşça hareket ettirin"
+          }
+        }
+      }
+    },
+    "Narrow passage": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar geçit"
+          }
+        }
+      }
+    },
+    "No": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hayır"
+          }
+        }
+      }
+    },
+    "No features suggested for this frame.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kare için önerilen özellik yok."
+          }
+        }
+      }
+    },
+    "No findings yet. Point the camera at an entrance, ramp or stairs and tap Analyze.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz bulgu yok. Kamerayı bir girişe, rampaya veya merdivene doğrultup Analiz et'e dokunun."
+          }
+        }
+      }
+    },
+    "No surface there. Aim at a textured surface and try again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orada yüzey yok. Desenli bir yüzeye doğrultup yeniden deneyin"
+          }
+        }
+      }
+    },
+    "No way in without steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamaksız giriş yok"
+          }
+        }
+      }
+    },
+    "Not determined": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belirlenmedi"
+          }
+        }
+      }
+    },
+    "Not now (manual mode)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi değil (elle giriş)"
+          }
+        }
+      }
+    },
+    "Not placed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerleştirilmedi"
+          }
+        }
+      }
+    },
+    "Not placed: AR isn't available": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerleştirilmedi: AR kullanılamıyor"
+          }
+        }
+      }
+    },
+    "Not placed: couldn't find the surface": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerleştirilmedi: yüzey bulunamadı"
+          }
+        }
+      }
+    },
+    "Not placed: marker limit reached": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerleştirilmedi: işaret sınırına ulaşıldı"
+          }
+        }
+      }
+    },
+    "Not placed: no area marked in the photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerleştirilmedi: fotoğrafta alan işaretlenmemiş"
+          }
+        }
+      }
+    },
+    "Not placed: the result came too late": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerleştirilmedi: sonuç çok geç geldi"
+          }
+        }
+      }
+    },
+    "Not placed: tracking restarted": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerleştirilmedi: izleme yeniden başladı"
+          }
+        }
+      }
+    },
+    "Not placed: tracking wasn't ready": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerleştirilmedi: izleme hazır değildi"
+          }
+        }
+      }
+    },
+    "Not placed: you left Lens": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerleştirilmedi: Lens'ten çıktınız"
+          }
+        }
+      }
+    },
+    "Not seen": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görülmedi"
+          }
+        }
+      }
+    },
+    "Not seen in this photo: %@. That doesn't mean they aren't there.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu fotoğrafta görülmeyenler: %@. Bu, orada olmadıkları anlamına gelmez."
+          }
+        }
+      }
+    },
+    "Not sure": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emin değilim"
+          }
+        }
+      }
+    },
+    "Not this": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu değil"
+          }
+        }
+      }
+    },
+    "Obstruction": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engel"
+          }
+        }
+      }
+    },
+    "Open the findings list to review.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gözden geçirmek için bulgu listesini açın."
+          }
+        }
+      }
+    },
+    "Opening unclear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açılışı belirsiz"
+          }
+        }
+      }
+    },
+    "Opens the details to edit.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenlemek için ayrıntıları açar."
+          }
+        }
+      }
+    },
+    "Opens the findings list.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulgu listesini açar."
+          }
+        }
+      }
+    },
+    "Other feature": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer özellik"
+          }
+        }
+      }
+    },
+    "Other limitation": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer sınırlama"
+          }
+        }
+      }
+    },
+    "Other object": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer nesne"
+          }
+        }
+      }
+    },
+    "Out of service": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hizmet dışı"
+          }
+        }
+      }
+    },
+    "Partly hidden": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısmen gizli"
+          }
+        }
+      }
+    },
+    "Partly in the way": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısmen yolda"
+          }
+        }
+      }
+    },
+    "Partly out of frame": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısmen kadraj dışında"
+          }
+        }
+      }
+    },
+    "Partly visible": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısmen görünüyor"
+          }
+        }
+      }
+    },
+    "Passage": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçit"
+          }
+        }
+      }
+    },
+    "Photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf"
+          }
+        }
+      }
+    },
+    "Photo mode": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf modu"
+          }
+        }
+      }
+    },
+    "Photo mode has no markers.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf modunda işaret yoktur."
+          }
+        }
+      }
+    },
+    "Photo mode shows suggestions on the photo. It doesn't place markers in the room.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf modu önerileri fotoğrafın üzerinde gösterir. Ortama işaret yerleştirmez."
+          }
+        }
+      }
+    },
+    "Place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerleştir"
+          }
+        }
+      }
+    },
+    "Place at centre": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortaya yerleştir"
+          }
+        }
+      }
+    },
+    "Place survey": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mekân anketi"
+          }
+        }
+      }
+    },
+    "Place: chosen when you save": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yer: kaydederken seçilir"
+          }
+        }
+      }
+    },
+    "Placed: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerleştirildi: %@"
+          }
+        }
+      }
+    },
+    "Places the marker where the centre of the camera points.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşareti kameranın ortasının gösterdiği yere koyar."
+          }
+        }
+      }
+    },
+    "Placing marker…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşaret yerleştiriliyor…"
+          }
+        }
+      }
+    },
+    "Platform lift": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platform asansörü"
+          }
+        }
+      }
+    },
+    "Present": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Var"
+          }
+        }
+      }
+    },
+    "Published": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayımlandı"
+          }
+        }
+      }
+    },
+    "Push-button opener": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düğmeli açıcı"
+          }
+        }
+      }
+    },
+    "Raised curb": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksek kaldırım"
+          }
+        }
+      }
+    },
+    "Ramp": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampa"
+          }
+        }
+      }
+    },
+    "Ready": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazır"
+          }
+        }
+      }
+    },
+    "Recorded demo result": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı demo sonucu"
+          }
+        }
+      }
+    },
+    "Recorded demo result.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı demo sonucu."
+          }
+        }
+      }
+    },
+    "Removed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldırıldı"
+          }
+        }
+      }
+    },
+    "Removes this suggestion.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu öneriyi kaldırır."
+          }
+        }
+      }
+    },
+    "Restart tracking": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzlemeyi yeniden başlat"
+          }
+        }
+      }
+    },
+    "Revolving": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Döner"
+          }
+        }
+      }
+    },
+    "Right side": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağ tarafta"
+          }
+        }
+      }
+    },
+    "Route check": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güzergâh kontrolü"
+          }
+        }
+      }
+    },
+    "Safety note": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güvenlik notu"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
+          }
+        }
+      }
+    },
+    "Save to place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yere kaydet"
+          }
+        }
+      }
+    },
+    "Saved": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedildi"
+          }
+        }
+      }
+    },
+    "Saves your changes to the type and details.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tür ve ayrıntılardaki değişikliklerinizi kaydeder."
+          }
+        }
+      }
+    },
+    "Seating": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturma yeri"
+          }
+        }
+      }
+    },
+    "Seen at an angle": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açılı görülüyor"
+          }
+        }
+      }
+    },
+    "Sends this one photo for suggestions.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öneriler için bu tek fotoğrafı gönderir."
+          }
+        }
+      }
+    },
+    "Show suggested area": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önerilen alanı göster"
+          }
+        }
+      }
+    },
+    "Side unclear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarafı belirsiz"
+          }
+        }
+      }
+    },
+    "Size can't be judged from the photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boyut fotoğraftan anlaşılamaz"
+          }
+        }
+      }
+    },
+    "Slow down": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yavaşlayın"
+          }
+        }
+      }
+    },
+    "Something went wrong. Try again or add features manually.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sorun oluştu. Yeniden deneyin ya da özellikleri elle ekleyin."
+          }
+        }
+      }
+    },
+    "Stairs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merdiven"
+          }
+        }
+      }
+    },
+    "Step": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamak"
+          }
+        }
+      }
+    },
+    "Stop moving while scanning": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tararken hareket etmeyin"
+          }
+        }
+      }
+    },
+    "Suggestion": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öneri"
+          }
+        }
+      }
+    },
+    "Surface": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin"
+          }
+        }
+      }
+    },
+    "Synthetic corridor with a ramp": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampalı yapay koridor"
+          }
+        }
+      }
+    },
+    "Synthetic demo image": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay demo görüntüsü"
+          }
+        }
+      }
+    },
+    "Synthetic entrance with steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamaklı yapay giriş"
+          }
+        }
+      }
+    },
+    "Take or choose a photo of an entrance, ramp or stairs.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir girişin, rampanın veya merdivenin fotoğrafını çekin ya da seçin."
+          }
+        }
+      }
+    },
+    "Take or choose one photo to send for suggestions.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öneriler için gönderilecek tek bir fotoğraf çekin ya da seçin."
+          }
+        }
+      }
+    },
+    "Take photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf çek"
+          }
+        }
+      }
+    },
+    "Tap the %@, or press Place at centre": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şuna dokunun: %@ — ya da Ortaya yerleştir'e basın"
+          }
+        }
+      }
+    },
+    "Text in the photo was ignored.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraftaki yazılar dikkate alınmadı."
+          }
+        }
+      }
+    },
+    "That didn't work. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olmadı. Yeniden deneyin."
+          }
+        }
+      }
+    },
+    "The analysis took too long. Try again, or add features manually.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analiz çok uzun sürdü. Yeniden deneyin ya da özellikleri elle ekleyin."
+          }
+        }
+      }
+    },
+    "The suggested area is outlined.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önerilen alan çerçeveyle gösteriliyor."
+          }
+        }
+      }
+    },
+    "The view is blocked — step around it and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüş kapalı — etrafından dolaşıp yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Then tap the feature in the camera view.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ardından kamera görüntüsünde özelliğe dokunun."
+          }
+        }
+      }
+    },
+    "This finding was already published and can't be changed here.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bulgu zaten yayımlandı, burada değiştirilemez."
+          }
+        }
+      }
+    },
+    "This photo doesn't seem to show a place to check.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu fotoğraf kontrol edilecek bir yer göstermiyor gibi."
+          }
+        }
+      }
+    },
+    "Threshold": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşik"
+          }
+        }
+      }
+    },
+    "Too blurry — hold still and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çok bulanık — sabit durup yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Too dark — find more light or move closer.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çok karanlık — daha aydınlık bir yer bulun ya da yaklaşın."
+          }
+        }
+      }
+    },
+    "Too many analyses in a short time. Try again in %lld seconds.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısa sürede çok fazla analiz yapıldı. %lld saniye sonra yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Too many analyses in a short time. Try again in a minute.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısa sürede çok fazla analiz yapıldı. Bir dakika sonra yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Too many requests in a short time. Try again in a minute.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısa sürede çok fazla istek gönderildi. Bir dakika sonra yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tür"
+          }
+        }
+      }
+    },
+    "Uncertain": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belirsiz"
+          }
+        }
+      }
+    },
+    "Unclear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belirsiz"
+          }
+        }
+      }
+    },
+    "Uneven": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzensiz"
+          }
+        }
+      }
+    },
+    "Use the current photo as evidence": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mevcut fotoğrafı kanıt olarak kullan"
+          }
+        }
+      }
+    },
+    "Vehicle": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araç"
+          }
+        }
+      }
+    },
+    "Visibility not stated": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünürlük belirtilmedi"
+          }
+        }
+      }
+    },
+    "Visible steps: not determined": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünen basamak: belirlenmedi"
+          }
+        }
+      }
+    },
+    "Way in without steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamaksız giriş var"
+          }
+        }
+      }
+    },
+    "Way in without steps? (your answer)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamaksız giriş var mı? (sizin cevabınız)"
+          }
+        }
+      }
+    },
+    "Wet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Islak"
+          }
+        }
+      }
+    },
+    "What is it?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu nedir?"
+          }
+        }
+      }
+    },
+    "What the photo can't show": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğrafın gösteremedikleri"
+          }
+        }
+      }
+    },
+    "When you tap Analyze, that one photo is sent to AccessLens and processed by %@ (an AI service) in the US to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analiz et'e dokunduğunuzda o tek fotoğraf AccessLens'e gönderilir ve özellik önermek için ABD'de %@ (bir yapay zekâ hizmeti) tarafından işlenir. Siz seçmedikçe hiçbir şey yayımlanmaz. Fotoğrafta yüz görünmemelidir."
+          }
+        }
+      }
+    },
+    "When you tap Analyze, that one photo is sent to AccessLens and processed by Google Gemini (an AI service) in the US to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analiz et'e dokunduğunuzda o tek fotoğraf AccessLens'e gönderilir ve özellik önermek için ABD'de Google Gemini (bir yapay zekâ hizmeti) tarafından işlenir. Siz seçmedikçe hiçbir şey yayımlanmaz. Fotoğrafta yüz görünmemelidir."
+          }
+        }
+      }
+    },
+    "Working": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışıyor"
+          }
+        }
+      }
+    },
+    "Working right now? (your answer)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda çalışıyor mu? (sizin cevabınız)"
+          }
+        }
+      }
+    },
+    "Yes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evet"
+          }
+        }
+      }
+    },
+    "You can change this at any time from the Lens menu. Without it, you can still add features yourself.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu istediğiniz zaman Lens menüsünden değiştirebilirsiniz. İzin vermeseniz de özellikleri kendiniz ekleyebilirsiniz."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -62,6 +62,10 @@ targets:
         product: ProfileFeature
       - package: AccessLensKit
         product: TourFeature
+      - package: AccessLensKit
+        product: LensFeature
+      - package: AccessLensKit
+        product: CaptureFeature
   AccessLensTests:
     type: bundle.unit-test
     platform: iOS
@@ -106,6 +110,8 @@ schemes:
         - package: AccessLensKit/ExploreFeatureTests
         - package: AccessLensKit/TourFeatureTests
         - package: AccessLensKit/ProfileFeatureTests
+        - package: AccessLensKit/LensFeatureTests
+        - package: AccessLensKit/CaptureFeatureTests
     profile:
       config: Release
     analyze:

@@ -155,6 +155,28 @@
                ReferencedContainer = "container:AccessLensKit">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "LensFeatureTests"
+               BuildableName = "LensFeatureTests"
+               BlueprintName = "LensFeatureTests"
+               ReferencedContainer = "container:AccessLensKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CaptureFeatureTests"
+               BuildableName = "CaptureFeatureTests"
+               BlueprintName = "CaptureFeatureTests"
+               ReferencedContainer = "container:AccessLensKit">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

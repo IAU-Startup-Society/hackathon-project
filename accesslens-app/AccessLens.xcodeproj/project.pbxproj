@@ -10,14 +10,17 @@
 		162B91AF244261C8523F4EED /* Domain in Frameworks */ = {isa = PBXBuildFile; productRef = 5565E4CB50B52722B863D486 /* Domain */; };
 		1C2E5F028E45721B1907CD29 /* AccessLensApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B84C36B77C8E78C06D969029 /* AccessLensApp.swift */; };
 		281A72F3322C1E47335B80B1 /* ExploreFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 2C74D195C254793E5F316F72 /* ExploreFeature */; };
+		3F033FECFD7208222B20A504 /* LensFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 80C04BB1CB55C823118FC500 /* LensFeature */; };
 		4B11BE5F30D102E393096E92 /* SpatialKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4B839E1B67968A7334B25F70 /* SpatialKit */; };
 		5C1845473D0D119AC26744EF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5EF870216E64FBA57BAF5456 /* Assets.xcassets */; };
 		73E6D6FE0338B27F062C4F26 /* ProfilesUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4213B1F9E67A4C4023CDA393 /* ProfilesUITests.swift */; };
 		7866FA41268240C612CF4D10 /* APIClient in Frameworks */ = {isa = PBXBuildFile; productRef = 396C1BBB85B0B906823B4C8D /* APIClient */; };
 		8470664BB54C991B49561017 /* TourViewerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E1CE2E9A0400B888A9641D7 /* TourViewerUITests.swift */; };
+		90200B2162CBBFC44F19B360 /* CaptureFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 42AC2876D67C1EDC13AB3327 /* CaptureFeature */; };
 		96701F03744B826D06008678 /* ProfileFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 3A9CADD188EC8DBFA9508EDC /* ProfileFeature */; };
 		9B879837A150EB9C6A297CE5 /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20E297080D1BB1FFDE62C35 /* AppConfiguration.swift */; };
 		A1FFFE3FD896D4FC780270BA /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C6FE6B914F0025160C3452 /* AppDependencies.swift */; };
+		A8E68CB71B53C7C4CC8E98AB /* LensTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0ADA95228CCEC43AA53616 /* LensTab.swift */; };
 		A98AE7F8C0E581F5DB9534DC /* AccessLensUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BAD7A12944DE7DDCEE5A8B1 /* AccessLensUITests.swift */; };
 		B55ACDB8A34EC48E5E5A32BE /* AppConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 469CA2505D89AFDA1F5D4F7A /* AppConfigurationTests.swift */; };
 		B91BD1ACA8882A4ABA62783B /* FixtureTourLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11CE758F75377400D9F899F6 /* FixtureTourLauncher.swift */; };
@@ -63,6 +66,7 @@
 		602F5FC198F3BADF46178DAB /* LensPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensPlaceholderView.swift; sourceTree = "<group>"; };
 		66D817BC901F13BDB0847F7E /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		84000735C40261AF38C21300 /* AccessLens.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AccessLens.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8D0ADA95228CCEC43AA53616 /* LensTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensTab.swift; sourceTree = "<group>"; };
 		8FAB5DCC157DF5FFF5336B37 /* AccessLensKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = AccessLensKit; path = AccessLensKit; sourceTree = SOURCE_ROOT; };
 		9ED36BBB29929D33543FE055 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		B84C36B77C8E78C06D969029 /* AccessLensApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessLensApp.swift; sourceTree = "<group>"; };
@@ -87,6 +91,8 @@
 				BBFA2FA0FE6DAAA66DE911C8 /* PlaceFeature in Frameworks */,
 				96701F03744B826D06008678 /* ProfileFeature in Frameworks */,
 				B9455E193928EF3BA2118C99 /* TourFeature in Frameworks */,
+				3F033FECFD7208222B20A504 /* LensFeature in Frameworks */,
+				90200B2162CBBFC44F19B360 /* CaptureFeature in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -141,6 +147,7 @@
 				11CE758F75377400D9F899F6 /* FixtureTourLauncher.swift */,
 				BFA7C314030765A2D8995F60 /* InfoPlist.xcstrings */,
 				602F5FC198F3BADF46178DAB /* LensPlaceholderView.swift */,
+				8D0ADA95228CCEC43AA53616 /* LensTab.swift */,
 				CB7A1149A3DD2335447C6C19 /* Localizable.xcstrings */,
 				5E2CBC99F5543EF56C08A0E3 /* MeView.swift */,
 				CD795DF7423BFD989074C186 /* PrivacyInfo.xcprivacy */,
@@ -212,6 +219,8 @@
 				810889977FAA2C368FCA4677 /* PlaceFeature */,
 				3A9CADD188EC8DBFA9508EDC /* ProfileFeature */,
 				E06667E678FB5E26E46C6D54 /* TourFeature */,
+				80C04BB1CB55C823118FC500 /* LensFeature */,
+				42AC2876D67C1EDC13AB3327 /* CaptureFeature */,
 			);
 			productName = AccessLens;
 			productReference = 84000735C40261AF38C21300 /* AccessLens.app */;
@@ -320,6 +329,7 @@
 				A1FFFE3FD896D4FC780270BA /* AppDependencies.swift in Sources */,
 				B91BD1ACA8882A4ABA62783B /* FixtureTourLauncher.swift in Sources */,
 				CD2E973C19F796FAAD8FA78F /* LensPlaceholderView.swift in Sources */,
+				A8E68CB71B53C7C4CC8E98AB /* LensTab.swift in Sources */,
 				EB052A062495E7D567756C41 /* MeView.swift in Sources */,
 				FCA8AC13A9156C9F55FB83E3 /* RootTabView.swift in Sources */,
 			);
@@ -758,6 +768,10 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = ProfileFeature;
 		};
+		42AC2876D67C1EDC13AB3327 /* CaptureFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CaptureFeature;
+		};
 		4B839E1B67968A7334B25F70 /* SpatialKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SpatialKit;
@@ -765,6 +779,10 @@
 		5565E4CB50B52722B863D486 /* Domain */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Domain;
+		};
+		80C04BB1CB55C823118FC500 /* LensFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LensFeature;
 		};
 		810889977FAA2C368FCA4677 /* PlaceFeature */ = {
 			isa = XCSwiftPackageProductDependency;

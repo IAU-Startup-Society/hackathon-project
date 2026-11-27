@@ -15,7 +15,7 @@ struct RootTabView: View {
             ExploreView(area: configuration.exploreArea)
                 .tabItem { Label("Explore", systemImage: "map") }
                 .tag(Tab.explore)
-            LensPlaceholderView()
+            LensTab()
                 .tabItem { Label("Lens", systemImage: "camera.viewfinder") }
                 .tag(Tab.lens)
             MeView(configuration: configuration, dataSource: dataSource)

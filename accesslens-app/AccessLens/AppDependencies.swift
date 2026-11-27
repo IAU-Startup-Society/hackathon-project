@@ -12,6 +12,8 @@ final class AppDependencies {
     let placesService: any PlacesService
     let authService: any AuthService
     let toursService: any ToursService
+    let lensService: any LensService
+    let captureService: any CaptureService
     let dataSource: DataSource
     /// Needs profiles, on this phone only (ADR-014).
     let profiles: ProfilesModel
@@ -31,12 +33,17 @@ final class AppDependencies {
             authService = live.auth
             toursService = LiveServices.makeToursService(environment: APIEnvironment(baseURL: url), sharingClientOf: live.places)
                 ?? FakeToursService()
+            let lens = LiveServices.makeLensServices(environment: APIEnvironment(baseURL: url), sharingSessionOf: live.auth)
+            lensService = lens?.lens ?? FakeLensService()
+            captureService = lens?.capture ?? FakeCaptureService()
             dataSource = .live
         } else {
             // No usable API URL (e.g. the Demo tunnel URL is not set) or UI tests: labelled demo fixtures.
             placesService = FakePlacesService()
             authService = FakeAuthService()
             toursService = FakeToursService()
+            lensService = FakeLensService()
+            captureService = FakeCaptureService()
             dataSource = .fixtures
         }
     }

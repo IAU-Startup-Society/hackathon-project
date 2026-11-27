@@ -74,11 +74,20 @@ struct RawProblem: Decodable, Sendable {
 enum ResponseCapture {
     @TaskLocal static var current: CapturedResponse?
 
-    /// Runs a generated-client call with a fresh capture box and transport errors mapped like `APIErrorMapper`.
+    /// Runs a generated-client call with a fresh capture box; transport errors are mapped like `APIErrorMapper`,
+    /// while `DomainError` and `PlaceWriteError` thrown by the caller pass through unchanged.
     static func run<T>(_ call: (CapturedResponse) async throws -> T) async throws -> T {
         let box = CapturedResponse()
-        return try await $current.withValue(box) {
-            try await APIErrorMapper.perform { try await call(box) }
+        do {
+            return try await $current.withValue(box) { try await call(box) }
+        } catch let error as DomainError {
+            throw error
+        } catch let error as PlaceWriteError {
+            throw error
+        } catch let error as ClientError {
+            throw APIErrorMapper.map(underlying: error.underlyingError)
+        } catch {
+            throw APIErrorMapper.map(underlying: error)
         }
     }
 }

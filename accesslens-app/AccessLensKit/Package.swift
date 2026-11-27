@@ -16,6 +16,8 @@ let package = Package(
         .library(name: "PlaceFeature", targets: ["PlaceFeature"]),
         .library(name: "ProfileFeature", targets: ["ProfileFeature"]),
         .library(name: "TourFeature", targets: ["TourFeature"]),
+        .library(name: "LensFeature", targets: ["LensFeature"]),
+        .library(name: "CaptureFeature", targets: ["CaptureFeature"]),
     ],
     dependencies: [
         // Contract v0 client generation (versions verified with Xcode 26.4 / Swift 6.3 on 2026-11-27).
@@ -54,6 +56,16 @@ let package = Package(
             dependencies: ["DesignSystem", "Domain", "APIClient"],
             resources: [.process("Resources")]
         ),
+        .target(
+            name: "LensFeature",
+            dependencies: ["DesignSystem", "Domain", "APIClient", "SpatialKit"],
+            resources: [.process("Resources")]
+        ),
+        .target(
+            name: "CaptureFeature",
+            dependencies: ["DesignSystem", "Domain", "APIClient"],
+            resources: [.process("Resources")]
+        ),
         // Tests
         .testTarget(name: "DomainTests", dependencies: ["Domain"]),
         .testTarget(name: "DesignSystemTests", dependencies: ["DesignSystem", "Domain"]),
@@ -66,5 +78,7 @@ let package = Package(
         .testTarget(name: "TourFeatureTests", dependencies: ["TourFeature", "Domain"]),
         .testTarget(name: "ProfileFeatureTests", dependencies: ["ProfileFeature", "Domain"]),
         .testTarget(name: "SpatialKitTests", dependencies: ["SpatialKit"]),
+        .testTarget(name: "LensFeatureTests", dependencies: ["LensFeature", "Domain", "SpatialKit"]),
+        .testTarget(name: "CaptureFeatureTests", dependencies: ["CaptureFeature", "Domain"]),
     ]
 )

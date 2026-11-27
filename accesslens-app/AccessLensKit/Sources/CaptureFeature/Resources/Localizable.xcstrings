@@ -1,0 +1,1626 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ km away": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ km uzakta"
+          }
+        }
+      }
+    },
+    "%lld m away": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld m uzakta"
+          }
+        }
+      }
+    },
+    "0 is the level of the main entrance.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0, ana girişin bulunduğu kattır."
+          }
+        }
+      }
+    },
+    "A checkpoint is a spot inside the place, like \"Main entrance\" or \"Lift, 1st floor\". Phones can't tell floors, so pick it yourself.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol noktası, yerin içindeki bir noktadır; örneğin \"Ana giriş\" veya \"Asansör, 1. kat\". Telefonlar katı ayırt edemez, bu yüzden kendiniz seçin."
+          }
+        }
+      }
+    },
+    "Accessible parking sign": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir otopark işareti"
+          }
+        }
+      }
+    },
+    "Accessible restroom sign": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir tuvalet işareti"
+          }
+        }
+      }
+    },
+    "Accommodation": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konaklama"
+          }
+        }
+      }
+    },
+    "Accuracy unknown": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğruluk bilinmiyor"
+          }
+        }
+      }
+    },
+    "Accurate to about %lld m": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık %lld m doğrulukla"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekle"
+          }
+        }
+      }
+    },
+    "Add a checkpoint": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol noktası ekle"
+          }
+        }
+      }
+    },
+    "Add place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeri ekle"
+          }
+        }
+      }
+    },
+    "Add this place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yeri ekle"
+          }
+        }
+      }
+    },
+    "Already published.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaten yayımlandı."
+          }
+        }
+      }
+    },
+    "Answer from what you see on site. AI suggestions never answer this.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerinde gördüğünüze göre cevaplayın. Yapay zekâ önerileri bu soruyu asla cevaplamaz."
+          }
+        }
+      }
+    },
+    "Back to my location": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konumuma dön"
+          }
+        }
+      }
+    },
+    "Before you publish": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayımlamadan önce"
+          }
+        }
+      }
+    },
+    "Can't create checkpoints yet. Choose an existing one.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz kontrol noktası oluşturulamıyor. Var olan birini seçin."
+          }
+        }
+      }
+    },
+    "Can't reach AccessLens. Check your connection and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AccessLens'e ulaşılamıyor. Bağlantınızı kontrol edip yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "Category": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
+        }
+      }
+    },
+    "Corridor": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koridor"
+          }
+        }
+      }
+    },
+    "Couldn't get a location fix here. Try again, or pick the spot on the map.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada konum alınamadı. Yeniden deneyin ya da noktayı haritada seçin."
+          }
+        }
+      }
+    },
+    "Culture": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kültür"
+          }
+        }
+      }
+    },
+    "Curb ramp": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldırım rampası"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
+          }
+        }
+      }
+    },
+    "Door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapı"
+          }
+        }
+      }
+    },
+    "Education": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eğitim"
+          }
+        }
+      }
+    },
+    "Elevator": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asansör"
+          }
+        }
+      }
+    },
+    "Entrance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş"
+          }
+        }
+      }
+    },
+    "Escalator": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüyen merdiven"
+          }
+        }
+      }
+    },
+    "Finding": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulgu"
+          }
+        }
+      }
+    },
+    "Finding your location…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konumunuz bulunuyor…"
+          }
+        }
+      }
+    },
+    "Findings now public: %lld · Photos now public: %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayımlanan bulgu: %lld · Yayımlanan fotoğraf: %lld"
+          }
+        }
+      }
+    },
+    "Floor name (optional), e.g. Ground floor": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat adı (isteğe bağlı), örn. Zemin kat"
+          }
+        }
+      }
+    },
+    "Floor: %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat: %lld"
+          }
+        }
+      }
+    },
+    "Floor: entrance level (0)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat: giriş katı (0)"
+          }
+        }
+      }
+    },
+    "Food and drink": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeme içme"
+          }
+        }
+      }
+    },
+    "Further away": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha uzakta"
+          }
+        }
+      }
+    },
+    "Government": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamu kurumu"
+          }
+        }
+      }
+    },
+    "Guests can save findings privately. Contributors can add places and publish.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misafirler bulguları gizli olarak kaydedebilir. Katkıda bulunanlar yer ekleyip yayımlayabilir."
+          }
+        }
+      }
+    },
+    "Handrail": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tırabzan"
+          }
+        }
+      }
+    },
+    "Have an invite code?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Davet kodunuz var mı?"
+          }
+        }
+      }
+    },
+    "Health": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlık"
+          }
+        }
+      }
+    },
+    "I had permission to take these photos": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu fotoğrafları çekmek için iznim vardı"
+          }
+        }
+      }
+    },
+    "Indoors, the phone's location can be off. Move the map so the pin sits on the entrance.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı alanda telefonun konumu sapabilir. İğne girişin üzerine gelecek şekilde haritayı kaydırın."
+          }
+        }
+      }
+    },
+    "Invite code": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Davet kodu"
+          }
+        }
+      }
+    },
+    "Is it one of these?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunlardan biri mi?"
+          }
+        }
+      }
+    },
+    "Is there a way in without steps at this entrance?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu girişte basamaksız bir giriş yolu var mı?"
+          }
+        }
+      }
+    },
+    "Level": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düz geçiş"
+          }
+        }
+      }
+    },
+    "Link Apple Maps place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Haritalar yerini bağla"
+          }
+        }
+      }
+    },
+    "Link an Apple Maps place (optional)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Apple Haritalar yeri bağla (isteğe bağlı)"
+          }
+        }
+      }
+    },
+    "Linked to Apple Maps: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Haritalar'a bağlandı: %@"
+          }
+        }
+      }
+    },
+    "Lobby": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lobi"
+          }
+        }
+      }
+    },
+    "Location is off. Pick the spot on the map instead.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konum kapalı. Bunun yerine noktayı haritada seçin."
+          }
+        }
+      }
+    },
+    "Looking for AccessLens places nearby…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakındaki AccessLens yerleri aranıyor…"
+          }
+        }
+      }
+    },
+    "Main entrance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana giriş"
+          }
+        }
+      }
+    },
+    "Map with the place pin": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yer iğnesinin olduğu harita"
+          }
+        }
+      }
+    },
+    "Map. Move it so the pin is on the place.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harita. İğne yerin üzerine gelecek şekilde kaydırın."
+          }
+        }
+      }
+    },
+    "Move pin 5 m east": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İğneyi 5 m doğuya taşı"
+          }
+        }
+      }
+    },
+    "Move pin 5 m north": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İğneyi 5 m kuzeye taşı"
+          }
+        }
+      }
+    },
+    "Move pin 5 m south": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İğneyi 5 m güneye taşı"
+          }
+        }
+      }
+    },
+    "Move pin 5 m west": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İğneyi 5 m batıya taşı"
+          }
+        }
+      }
+    },
+    "Name, e.g. Side entrance (east)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad, örn. Yan giriş (doğu)"
+          }
+        }
+      }
+    },
+    "Name, e.g. T Blok": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad, örn. T Blok"
+          }
+        }
+      }
+    },
+    "Narrow passage": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar geçit"
+          }
+        }
+      }
+    },
+    "Nearby AccessLens places": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakındaki AccessLens yerleri"
+          }
+        }
+      }
+    },
+    "No": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hayır"
+          }
+        }
+      }
+    },
+    "No AccessLens places within 150 m yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "150 m içinde henüz AccessLens yeri yok."
+          }
+        }
+      }
+    },
+    "No Apple Maps places found here.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada Apple Haritalar yeri bulunamadı."
+          }
+        }
+      }
+    },
+    "No checkpoints here yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada henüz kontrol noktası yok."
+          }
+        }
+      }
+    },
+    "No identifiable people are visible": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanınabilir kimse görünmüyor"
+          }
+        }
+      }
+    },
+    "No place was chosen.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yer seçilmedi."
+          }
+        }
+      }
+    },
+    "No, create new": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hayır, yeni oluştur"
+          }
+        }
+      }
+    },
+    "Not confirmed yet — confirm it in Lens first.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz onaylanmadı — önce Lens'te onaylayın."
+          }
+        }
+      }
+    },
+    "Not confirmed — stays private": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onaylanmadı — gizli kalır"
+          }
+        }
+      }
+    },
+    "Not found — it may have expired.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulunamadı — süresi dolmuş olabilir."
+          }
+        }
+      }
+    },
+    "Not published": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayımlanmadı"
+          }
+        }
+      }
+    },
+    "Not published.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayımlanmadı."
+          }
+        }
+      }
+    },
+    "Not sure": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emin değilim"
+          }
+        }
+      }
+    },
+    "Nothing confirmed yet. Confirm findings in Lens first.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz onaylanan bir şey yok. Önce bulguları Lens'te onaylayın."
+          }
+        }
+      }
+    },
+    "Nothing is saved for this question.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu soru için hiçbir şey kaydedilmez."
+          }
+        }
+      }
+    },
+    "Nothing was published": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir şey yayımlanmadı"
+          }
+        }
+      }
+    },
+    "Obstruction": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engel"
+          }
+        }
+      }
+    },
+    "Office": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ofis"
+          }
+        }
+      }
+    },
+    "On the main route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana güzergâh üzerinde"
+          }
+        }
+      }
+    },
+    "Only Apple's place ID is stored, as a link.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca Apple'ın yer kimliği bağlantı olarak saklanır."
+          }
+        }
+      }
+    },
+    "Only contributors can add checkpoints. Have an invite code?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca katkıda bulunanlar kontrol noktası ekleyebilir. Davet kodunuz var mı?"
+          }
+        }
+      }
+    },
+    "Only contributors can add places. Your findings stay saved privately.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca katkıda bulunanlar yer ekleyebilir. Bulgularınız gizli olarak kayıtlı kalır."
+          }
+        }
+      }
+    },
+    "Only contributors can do this. Have an invite code?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu yalnızca katkıda bulunanlar yapabilir. Davet kodunuz var mı?"
+          }
+        }
+      }
+    },
+    "Other": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer"
+          }
+        }
+      }
+    },
+    "Other checkpoints": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer kontrol noktaları"
+          }
+        }
+      }
+    },
+    "Other feature": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer özellik"
+          }
+        }
+      }
+    },
+    "Outdoor path": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık hava yolu"
+          }
+        }
+      }
+    },
+    "Park": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Park"
+          }
+        }
+      }
+    },
+    "Parking": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otopark"
+          }
+        }
+      }
+    },
+    "Passage": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçit"
+          }
+        }
+      }
+    },
+    "Photos are re-encoded without location or camera data. Faces are not blurred automatically yet — leave a photo out if anyone can be recognised.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraflar konum ve kamera bilgisi olmadan yeniden kodlanır. Yüzler henüz otomatik bulanıklaştırılmıyor — biri tanınabiliyorsa o fotoğrafı dahil etmeyin."
+          }
+        }
+      }
+    },
+    "Photos that become public": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herkese açık olacak fotoğraflar"
+          }
+        }
+      }
+    },
+    "Pin": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İğne"
+          }
+        }
+      }
+    },
+    "Pin set on the map": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İğne haritada ayarlandı"
+          }
+        }
+      }
+    },
+    "Place of worship": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İbadethane"
+          }
+        }
+      }
+    },
+    "Place survey": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mekân anketi"
+          }
+        }
+      }
+    },
+    "Platform lift": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platform asansörü"
+          }
+        }
+      }
+    },
+    "Public name, e.g. ayse-k": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herkese açık ad, örn. ayse-k"
+          }
+        }
+      }
+    },
+    "Publish": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayımla"
+          }
+        }
+      }
+    },
+    "Publish this photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu fotoğrafı yayımla"
+          }
+        }
+      }
+    },
+    "Published to %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayımlandı: %@"
+          }
+        }
+      }
+    },
+    "Raised curb": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksek kaldırım"
+          }
+        }
+      }
+    },
+    "Ramp": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampa"
+          }
+        }
+      }
+    },
+    "Recorded demo result": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı demo sonucu"
+          }
+        }
+      }
+    },
+    "Recorded demo results can't be published to a real place.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı demo sonuçları gerçek bir yere yayımlanamaz."
+          }
+        }
+      }
+    },
+    "Recorded demo results can't be published to a real place. They stay private.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı demo sonuçları gerçek bir yere yayımlanamaz. Gizli kalırlar."
+          }
+        }
+      }
+    },
+    "Redeem": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullan"
+          }
+        }
+      }
+    },
+    "Remove link": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantıyı kaldır"
+          }
+        }
+      }
+    },
+    "Restroom": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuvalet"
+          }
+        }
+      }
+    },
+    "Review and publish": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gözden geçir ve yayımla"
+          }
+        }
+      }
+    },
+    "Room": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda"
+          }
+        }
+      }
+    },
+    "Route check": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güzergâh kontrolü"
+          }
+        }
+      }
+    },
+    "Save privately": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizli kaydet"
+          }
+        }
+      }
+    },
+    "Save to place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yere kaydet"
+          }
+        }
+      }
+    },
+    "Saved privately": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizli olarak kaydedildi"
+          }
+        }
+      }
+    },
+    "Saves your findings to this place.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulgularınızı bu yere kaydeder."
+          }
+        }
+      }
+    },
+    "Search near the pin": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İğnenin yakınında ara"
+          }
+        }
+      }
+    },
+    "Searching Apple Maps…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Haritalar'da aranıyor…"
+          }
+        }
+      }
+    },
+    "Seating": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturma yeri"
+          }
+        }
+      }
+    },
+    "Seating area": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturma alanı"
+          }
+        }
+      }
+    },
+    "Set on the map": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haritada ayarlandı"
+          }
+        }
+      }
+    },
+    "Shop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mağaza"
+          }
+        }
+      }
+    },
+    "Some details aren't valid. Check them and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazı bilgiler geçerli değil. Kontrol edip yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Sports": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spor"
+          }
+        }
+      }
+    },
+    "Stairs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merdiven"
+          }
+        }
+      }
+    },
+    "Step": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamak"
+          }
+        }
+      }
+    },
+    "Surface": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin"
+          }
+        }
+      }
+    },
+    "That conflicts with what's already there (for example, a second primary entrance).": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, var olan bir kayıtla çakışıyor (örneğin ikinci bir ana giriş)."
+          }
+        }
+      }
+    },
+    "That didn't work. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olmadı. Yeniden deneyin."
+          }
+        }
+      }
+    },
+    "The checkpoint doesn't belong to this place.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol noktası bu yere ait değil."
+          }
+        }
+      }
+    },
+    "The first person who scans a place adds it. Name it the way people on site would.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yeri ilk tarayan kişi onu ekler. Yerindeki insanların kullandığı adla adlandırın."
+          }
+        }
+      }
+    },
+    "There are places very close to your pin.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İğnenize çok yakın yerler var."
+          }
+        }
+      }
+    },
+    "This invite code isn't valid.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu davet kodu geçerli değil."
+          }
+        }
+      }
+    },
+    "This is not a private or sensitive space": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burası özel veya hassas bir alan değil"
+          }
+        }
+      }
+    },
+    "This is the main entrance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burası ana giriş"
+          }
+        }
+      }
+    },
+    "This name is already taken. Try another.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ad zaten alınmış. Başka bir ad deneyin."
+          }
+        }
+      }
+    },
+    "Threshold": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşik"
+          }
+        }
+      }
+    },
+    "Too many requests in a short time. Try again in a minute.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısa sürede çok fazla istek gönderildi. Bir dakika sonra yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Transport": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulaşım"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tür"
+          }
+        }
+      }
+    },
+    "Type the name yourself. AccessLens doesn't copy names or addresses from Apple Maps.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adı kendiniz yazın. AccessLens, Apple Haritalar'dan ad veya adres kopyalamaz."
+          }
+        }
+      }
+    },
+    "Unnamed place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adsız yer"
+          }
+        }
+      }
+    },
+    "Use 3–32 lowercase letters, digits or dashes for the name.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad için 3–32 küçük harf, rakam veya tire kullanın."
+          }
+        }
+      }
+    },
+    "Use this spot": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu noktayı kullan"
+          }
+        }
+      }
+    },
+    "Where exactly?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam olarak nerede?"
+          }
+        }
+      }
+    },
+    "Will be published": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayımlanacak"
+          }
+        }
+      }
+    },
+    "Yes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evet"
+          }
+        }
+      }
+    },
+    "Yes — %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evet — %@"
+          }
+        }
+      }
+    },
+    "You marked it as \"Not this\".": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu \"Bu değil\" olarak işaretlediniz."
+          }
+        }
+      }
+    },
+    "You're a contributor now.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artık katkıda bulunansınız."
+          }
+        }
+      }
+    },
+    "Your findings are kept privately for 7 days. Only contributors can publish to a place.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulgularınız 7 gün boyunca gizli tutulur. Bir yere yalnızca katkıda bulunanlar yayımlayabilir."
+          }
+        }
+      }
+    },
+    "Your location": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konumunuz"
+          }
+        }
+      }
+    },
+    "Your public name is shown with what you publish. Use 3–32 lowercase letters, digits or dashes.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herkese açık adınız yayımladıklarınızla birlikte gösterilir. 3–32 küçük harf, rakam veya tire kullanın."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

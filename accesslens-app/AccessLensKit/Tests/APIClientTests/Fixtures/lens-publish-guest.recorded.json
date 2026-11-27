@@ -1,0 +1,1 @@
+{"type":"urn:accesslens:problem:forbidden","title":"Not allowed","status":403,"code":"forbidden","retryable":false,"requestId":"01a21e3c-ed7a-7b75-9887-17123b1670b8","detail":"Only contributors can publish. Your findings stay saved privately.","instance":"/v1/scans/01a21e3b-7526-76a9-b7cc-269a6451efa8/publish"}

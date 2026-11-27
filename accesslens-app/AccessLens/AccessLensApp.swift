@@ -11,6 +11,8 @@ struct AccessLensApp: App {
             RootTabView(configuration: dependencies.configuration, dataSource: dependencies.dataSource)
                 .fixtureTourLauncher()
                 .environment(\.toursService, dependencies.toursService)
+                .environment(\.lensService, dependencies.lensService)
+                .environment(\.captureService, dependencies.captureService)
                 .environment(\.placesService, dependencies.placesService)
                 .environment(\.authService, dependencies.authService)
                 .environment(dependencies.profiles)
