@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "ExploreFeature", targets: ["ExploreFeature"]),
         .library(name: "PlaceFeature", targets: ["PlaceFeature"]),
         .library(name: "ProfileFeature", targets: ["ProfileFeature"]),
+        .library(name: "TourFeature", targets: ["TourFeature"]),
     ],
     dependencies: [
         // Contract v0 client generation (versions verified with Xcode 26.4 / Swift 6.3 on 2026-11-27).
@@ -48,6 +49,11 @@ let package = Package(
         ),
         .target(name: "PlaceFeature", dependencies: ["DesignSystem", "Domain", "APIClient"]),
         .target(name: "ProfileFeature", dependencies: ["DesignSystem", "Domain"]),
+        .target(
+            name: "TourFeature",
+            dependencies: ["DesignSystem", "Domain", "APIClient"],
+            resources: [.process("Resources")]
+        ),
         // Tests
         .testTarget(name: "DomainTests", dependencies: ["Domain"]),
         .testTarget(name: "DesignSystemTests", dependencies: ["DesignSystem", "Domain"]),
@@ -57,6 +63,7 @@ let package = Package(
             resources: [.copy("Fixtures")]
         ),
         .testTarget(name: "ExploreFeatureTests", dependencies: ["ExploreFeature", "Domain"]),
+        .testTarget(name: "TourFeatureTests", dependencies: ["TourFeature", "Domain"]),
         .testTarget(name: "SpatialKitTests", dependencies: ["SpatialKit"]),
     ]
 )

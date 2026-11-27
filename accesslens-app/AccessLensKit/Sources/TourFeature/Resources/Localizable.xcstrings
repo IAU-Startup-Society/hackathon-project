@@ -1,0 +1,1308 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ →": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ →"
+          }
+        }
+      }
+    },
+    "%@ → stop %lld: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ → %2$lld. durak: %3$@"
+          }
+        }
+      }
+    },
+    "%lld levels": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld level"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld levels"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kat"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld steps visible": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld step visible"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld steps visible"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld basamak görünüyor"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld stops": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stop"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stops"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld durak"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "360° tour": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "360° tur"
+          }
+        }
+      }
+    },
+    "360° viewer not available in this version. Here is this stop as text.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "360° görüntüleyici bu sürümde yok. Bu durak aşağıda metin olarak var."
+          }
+        }
+      }
+    },
+    "3D model": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3B model"
+          }
+        }
+      }
+    },
+    "A person checked it: the way was clear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kişi kontrol etti: yol açıktı"
+          }
+        }
+      }
+    },
+    "Accessible parking": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir otopark"
+          }
+        }
+      }
+    },
+    "Accessible restroom": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir tuvalet"
+          }
+        }
+      }
+    },
+    "Automatic sliding door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik sürgülü kapı"
+          }
+        }
+      }
+    },
+    "Automatic swing door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik açılır kapı"
+          }
+        }
+      }
+    },
+    "Blocks part of the way": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yolun bir kısmını kapatıyor"
+          }
+        }
+      }
+    },
+    "Blocks the way completely": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yolu tamamen kapatıyor"
+          }
+        }
+      }
+    },
+    "Can't reach the AccessLens service. Try again in a moment.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AccessLens hizmetine ulaşılamıyor. Biraz sonra tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Checked by a trained verifier": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eğitimli bir doğrulayıcı kontrol etti"
+          }
+        }
+      }
+    },
+    "Checkpoint: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nokta: %@"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
+        }
+      }
+    },
+    "Community observation, not an official inspection": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Topluluk gözlemi, resmî denetim değildir"
+          }
+        }
+      }
+    },
+    "Confirmed by several community members": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birkaç topluluk üyesi doğruladı"
+          }
+        }
+      }
+    },
+    "Confirmed by the contributor": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katkıda bulunan kişi doğruladı"
+          }
+        }
+      }
+    },
+    "Couldn't load the tour": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tur yüklenemedi"
+          }
+        }
+      }
+    },
+    "Couldn't load this photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu fotoğraf yüklenemedi"
+          }
+        }
+      }
+    },
+    "Couldn't load tours.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turlar yüklenemedi."
+          }
+        }
+      }
+    },
+    "Curb ramp": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldırım rampası"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
+          }
+        }
+      }
+    },
+    "Door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapı"
+          }
+        }
+      }
+    },
+    "Door type unclear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapı türü belirsiz"
+          }
+        }
+      }
+    },
+    "Door with an opening button": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açma düğmeli kapı"
+          }
+        }
+      }
+    },
+    "Elevator": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asansör"
+          }
+        }
+      }
+    },
+    "Entrance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş"
+          }
+        }
+      }
+    },
+    "Escalator": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüyen merdiven"
+          }
+        }
+      }
+    },
+    "Exits": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkışlar"
+          }
+        }
+      }
+    },
+    "Exits show where the next photo was taken. They don't show whether you can get there.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkışlar bir sonraki fotoğrafın nerede çekildiğini gösterir. Oraya gidip gidemeyeceğinizi göstermez."
+          }
+        }
+      }
+    },
+    "Floor surface": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin"
+          }
+        }
+      }
+    },
+    "Floor: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat: %@"
+          }
+        }
+      }
+    },
+    "Handrail": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tırabzan"
+          }
+        }
+      }
+    },
+    "Information": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgi"
+          }
+        }
+      }
+    },
+    "Information point": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgi noktası"
+          }
+        }
+      }
+    },
+    "Left handrail: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol tırabzan: %@"
+          }
+        }
+      }
+    },
+    "Loading image…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntü yükleniyor…"
+          }
+        }
+      }
+    },
+    "Loading tour…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tur yükleniyor…"
+          }
+        }
+      }
+    },
+    "Manual sliding door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle sürgülü kapı"
+          }
+        }
+      }
+    },
+    "Manual swing door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle açılan kapı"
+          }
+        }
+      }
+    },
+    "Marked as an accessible restroom": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir tuvalet olarak işaretli"
+          }
+        }
+      }
+    },
+    "Moves to another stop of the tour.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turun başka bir durağına geçer."
+          }
+        }
+      }
+    },
+    "Narrow passage": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar geçit"
+          }
+        }
+      }
+    },
+    "No accessible restroom found": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir tuvalet bulunamadı"
+          }
+        }
+      }
+    },
+    "No details recorded.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntı kaydedilmedi."
+          }
+        }
+      }
+    },
+    "No exits from this stop.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu duraktan çıkış yok."
+          }
+        }
+      }
+    },
+    "No points marked at this stop.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu durakta işaretli nokta yok."
+          }
+        }
+      }
+    },
+    "No seating found": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturma yeri bulunamadı"
+          }
+        }
+      }
+    },
+    "No tours of this place yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yer için henüz tur yok."
+          }
+        }
+      }
+    },
+    "Not all steps are visible in the photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamakların hepsi fotoğrafta görünmüyor"
+          }
+        }
+      }
+    },
+    "Not confirmed yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz doğrulanmadı"
+          }
+        }
+      }
+    },
+    "Observation": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gözlem"
+          }
+        }
+      }
+    },
+    "Observed %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gözlem tarihi: %@"
+          }
+        }
+      }
+    },
+    "Obstruction": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engel"
+          }
+        }
+      }
+    },
+    "Obstruction: bin": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engel: çöp kutusu"
+          }
+        }
+      }
+    },
+    "Obstruction: building work": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engel: inşaat çalışması"
+          }
+        }
+      }
+    },
+    "Obstruction: furniture": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engel: mobilya"
+          }
+        }
+      }
+    },
+    "Obstruction: goods": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engel: eşya"
+          }
+        }
+      }
+    },
+    "Obstruction: other": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engel: diğer"
+          }
+        }
+      }
+    },
+    "Obstruction: vehicle": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engel: araç"
+          }
+        }
+      }
+    },
+    "On both sides": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her iki tarafta"
+          }
+        }
+      }
+    },
+    "On the left side": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol tarafta"
+          }
+        }
+      }
+    },
+    "On the right side": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağ tarafta"
+          }
+        }
+      }
+    },
+    "Open the text tour": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin turunu aç"
+          }
+        }
+      }
+    },
+    "Opens the details of this point.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu noktanın ayrıntılarını açar."
+          }
+        }
+      }
+    },
+    "Out of service when observed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gözlem sırasında çalışmıyordu"
+          }
+        }
+      }
+    },
+    "Passage": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçit"
+          }
+        }
+      }
+    },
+    "Photo walkthrough": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraflı tur"
+          }
+        }
+      }
+    },
+    "Photos": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraflar"
+          }
+        }
+      }
+    },
+    "Place survey": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mekân incelemesi"
+          }
+        }
+      }
+    },
+    "Platform lift": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platform asansörü"
+          }
+        }
+      }
+    },
+    "Points at this stop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu duraktaki noktalar"
+          }
+        }
+      }
+    },
+    "Raised curb": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksek kaldırım"
+          }
+        }
+      }
+    },
+    "Ramp": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampa"
+          }
+        }
+      }
+    },
+    "Retry": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar dene"
+          }
+        }
+      }
+    },
+    "Revolving door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Döner kapı"
+          }
+        }
+      }
+    },
+    "Right handrail: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağ tırabzan: %@"
+          }
+        }
+      }
+    },
+    "Route check": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güzergâh kontrolü"
+          }
+        }
+      }
+    },
+    "Sample image": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek görüntü"
+          }
+        }
+      }
+    },
+    "Sample image: a simple drawing, not a photo of a real place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek görüntü: gerçek bir yerin fotoğrafı değil, basit bir çizim"
+          }
+        }
+      }
+    },
+    "Seating": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturma yeri"
+          }
+        }
+      }
+    },
+    "Show this stop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu durağı göster"
+          }
+        }
+      }
+    },
+    "Shows stop %lld: %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld. durağı gösterir: %2$@."
+          }
+        }
+      }
+    },
+    "Side unclear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taraf belirsiz"
+          }
+        }
+      }
+    },
+    "Something went wrong on our side. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bizim tarafımızda bir sorun oluştu. Tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Stairs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merdiven"
+          }
+        }
+      }
+    },
+    "Step": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamak"
+          }
+        }
+      }
+    },
+    "Step-free route: no": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamaksız geçiş: yok"
+          }
+        }
+      }
+    },
+    "Step-free route: yes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamaksız geçiş: var"
+          }
+        }
+      }
+    },
+    "Step-free route: yes, via %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamaksız geçiş: var (%@)"
+          }
+        }
+      }
+    },
+    "Stop %lld of %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durak %1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "Stop %lld of %lld · %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durak %1$lld / %2$lld · %3$@"
+          }
+        }
+      }
+    },
+    "Surface condition unclear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeminin durumu belirsiz"
+          }
+        }
+      }
+    },
+    "Surface looks damaged": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin hasarlı görünüyor"
+          }
+        }
+      }
+    },
+    "Surface looks firm and even": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin sağlam ve düz görünüyor"
+          }
+        }
+      }
+    },
+    "Surface looks loose": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin gevşek görünüyor"
+          }
+        }
+      }
+    },
+    "Surface looks uneven": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin engebeli görünüyor"
+          }
+        }
+      }
+    },
+    "Surface looks wet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin ıslak görünüyor"
+          }
+        }
+      }
+    },
+    "Text tour": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin turu"
+          }
+        }
+      }
+    },
+    "The text tour still has everything at this stop.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu duraktaki her şey metin turunda yine de var."
+          }
+        }
+      }
+    },
+    "This tour isn't available any more.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu tur artık kullanılamıyor."
+          }
+        }
+      }
+    },
+    "Threshold": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşik"
+          }
+        }
+      }
+    },
+    "Too many requests. Wait a moment and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çok fazla istek gönderildi. Biraz bekleyip tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Tour": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tur"
+          }
+        }
+      }
+    },
+    "Tours": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turlar"
+          }
+        }
+      }
+    },
+    "Unclear how much of the way it blocks": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yolun ne kadarını kapattığı belirsiz"
+          }
+        }
+      }
+    },
+    "Verification": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrulama"
+          }
+        }
+      }
+    },
+    "Verification level unknown": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrulama düzeyi bilinmiyor"
+          }
+        }
+      }
+    },
+    "What was seen": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görülenler"
+          }
+        }
+      }
+    },
+    "Working when observed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gözlem sırasında çalışıyordu"
+          }
+        }
+      }
+    },
+    "You're offline. Check your connection and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevrimdışısınız. Bağlantınızı kontrol edip tekrar deneyin."
+          }
+        }
+      }
+    },
+    "elevator": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asansör"
+          }
+        }
+      }
+    },
+    "level entry": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "düz giriş"
+          }
+        }
+      }
+    },
+    "none": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yok"
+          }
+        }
+      }
+    },
+    "not visible in the photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fotoğrafta görünmüyor"
+          }
+        }
+      }
+    },
+    "platform lift": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "platform asansörü"
+          }
+        }
+      }
+    },
+    "present": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "var"
+          }
+        }
+      }
+    },
+    "ramp": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rampa"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
