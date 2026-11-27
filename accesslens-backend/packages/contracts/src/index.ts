@@ -10,3 +10,5 @@ export * from './places.js';
 export * from './health.js';
 export * from './analysis.js';
 export * from './routes.js';
+export * from './media.js';
+export * from './observations.js';
