@@ -1,0 +1,39 @@
+{
+  "frameId": "0193f1c2-7a10-7000-8000-000000000001",
+  "analysisId": "0193f1c2-7a10-7000-8000-000000000002",
+  "status": "succeeded",
+  "provider": "fixture",
+  "model": "fixture-entrance-stairs-v0",
+  "promptVersion": "kf-2026.11-1",
+  "schemaVersion": "1.0",
+  "isFixture": true,
+  "latencyMs": 0,
+  "sceneType": "building_entrance",
+  "sceneQuality": "good",
+  "observations": [
+    {
+      "id": "0193f1c2-7a10-7000-8000-000000000003",
+      "featureType": "stairs",
+      "visibility": "clearly_visible",
+      "regionHint": { "space": "normalized_oriented_image", "bbox": [0.31, 0.42, 0.78, 0.97] },
+      "attributes": { "visibleStepCount": 4, "allStepsVisible": true, "handrailLeft": "present", "handrailRight": "absent" },
+      "limitations": [],
+      "origin": "ai_suggested",
+      "reviewState": "suggested",
+      "publicationState": "private"
+    },
+    {
+      "id": "0193f1c2-7a10-7000-8000-000000000004",
+      "featureType": "door",
+      "visibility": "partially_visible",
+      "regionHint": null,
+      "attributes": { "doorOperation": "unclear" },
+      "limitations": ["partially_out_of_frame"],
+      "origin": "ai_suggested",
+      "reviewState": "suggested",
+      "publicationState": "private"
+    }
+  ],
+  "notSeenInFrame": ["step", "ramp", "handrail", "elevator", "obstruction", "seating"],
+  "notices": ["ABSENCE_NOT_DETERMINABLE", "AI_SUGGESTIONS_NEED_CONFIRMATION"]
+}

@@ -14,7 +14,7 @@ xcuserdata/
 *.xcscmblueprint
 .swiftpm/
 .build/
-Packages/
+/accesslens-app/**/Packages/
 *.ipa
 *.dSYM.zip
 *.dSYM

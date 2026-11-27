@@ -1,0 +1,166 @@
+/**
+ * Builds the OpenAPI 3.0.3 document for contract v0 from the zod schemas.
+ * Not exported from the package root, so the API runtime does not load the generator.
+ */
+import { OpenAPIRegistry, OpenApiGeneratorV3, type ResponseConfig, type RouteConfig } from '@asteasolutions/zod-to-openapi';
+import { z } from 'zod';
+import * as analysis from './analysis.js';
+import * as auth from './auth.js';
+import { PROBLEM_CONTENT_TYPE, ProblemDetails } from './common.js';
+import * as health from './health.js';
+import * as places from './places.js';
+import { ROUTES, type OperationId } from './routes.js';
+
+export const CONTRACT_VERSION = '0.1.0';
+
+export type OpenApiDocument = ReturnType<OpenApiGeneratorV3['generateDocument']>;
+
+export function buildOpenApiDocument(): OpenApiDocument {
+  const r = new OpenAPIRegistry();
+
+  r.registerComponent('securitySchemes', 'bearerAuth', {
+    type: 'http',
+    scheme: 'bearer',
+    bearerFormat: 'JWT',
+    description: 'Access token from createGuestSession/refreshSession. The Swift generator ignores securitySchemes; add it with a client middleware.',
+  });
+
+  // Component schemas come from `.meta({ id })` on each zod schema (zod 4 native metadata).
+
+  const json = <T extends import('zod').ZodType>(schema: T, description: string): ResponseConfig => ({
+    description,
+    content: { 'application/json': { schema } },
+  });
+  const problem = (description: string): ResponseConfig => ({
+    description,
+    content: { [PROBLEM_CONTENT_TYPE]: { schema: ProblemDetails } },
+  });
+  const errors = (...codes: Array<'400' | '401' | '403' | '404' | '409' | '413' | '415' | '429' | '502' | '503' | '504'>) => {
+    const text: Record<string, string> = {
+      '400': 'validation_failed',
+      '401': 'unauthorized — refresh the access token once, then start a new guest session',
+      '403': 'forbidden',
+      '404': 'not_found (or not visible to the caller)',
+      '409': 'conflict / stale_state / analysis_in_progress',
+      '413': 'payload_too_large',
+      '415': 'unsupported_media_type',
+      '429': 'rate_limited (see Retry-After)',
+      '502': 'analysis_invalid_output (retryable)',
+      '503': 'analysis_provider_unavailable (retryable) / analysis_budget_exceeded',
+      '504': 'analysis_timeout (retryable)',
+    };
+    const out: Record<string, ResponseConfig> = {};
+    for (const c of codes) out[c] = problem(text[c]!);
+    out.default = problem('Unexpected error (internal_error)');
+    return out;
+  };
+
+  const route = (operationId: OperationId, cfg: Omit<RouteConfig, 'method' | 'path' | 'operationId'>) => {
+    const def = ROUTES[operationId];
+    r.registerPath({
+      ...cfg,
+      operationId,
+      method: def.method.toLowerCase() as 'get' | 'post',
+      path: def.path,
+      ...(def.auth === 'none' ? { security: [] } : {}),
+    });
+  };
+
+  route('getHealth', {
+    tags: ['health'],
+    summary: 'Liveness',
+    responses: { '200': json(health.HealthResponse, 'The process is up') },
+  });
+  route('getReadiness', {
+    tags: ['health'],
+    summary: 'Readiness of database, storage and AI-provider configuration (no secret values)',
+    responses: {
+      '200': json(health.ReadinessResponse, 'Ready'),
+      '503': json(health.ReadinessResponse, 'Not ready; `checks` says which dependency failed'),
+    },
+  });
+  route('createGuestSession', {
+    tags: ['auth'],
+    summary: 'Start a guest session',
+    request: { body: { required: false, content: { 'application/json': { schema: auth.CreateGuestSessionRequest } } } },
+    responses: { '201': json(auth.GuestSession, 'Guest session created'), ...errors('400', '429') },
+  });
+  route('refreshSession', {
+    tags: ['auth'],
+    summary: 'Rotate tokens. Reusing an already-rotated refresh token revokes the whole session chain (401).',
+    request: { body: { required: true, content: { 'application/json': { schema: auth.RefreshSessionRequest } } } },
+    responses: { '200': json(auth.TokenPair, 'New token pair'), ...errors('400', '401', '429') },
+  });
+  route('redeemInvite', {
+    tags: ['auth'],
+    summary: 'Redeem an invite code to become a contributor and set a pseudonymous handle',
+    request: { body: { required: true, content: { 'application/json': { schema: auth.RedeemInviteRequest } } } },
+    responses: {
+      '200': json(auth.RedeemInviteResponse, 'Upgraded user'),
+      ...errors('400', '401', '404', '409', '429'),
+    },
+  });
+  route('getMe', {
+    tags: ['auth'],
+    summary: 'Current user',
+    responses: { '200': json(auth.User, 'Current user'), ...errors('401', '429') },
+  });
+  route('listPlaces', {
+    tags: ['places'],
+    summary: 'Places in a map viewport (no personalisation). bbox is minLon,minLat,maxLon,maxLat — longitude first.',
+    request: { query: places.ListPlacesQuery },
+    responses: { '200': json(places.PlaceList, 'Places in the box'), ...errors('400', '401', '429') },
+  });
+  route('getPlace', {
+    tags: ['places'],
+    summary: 'Place detail (v0: place, floors, checkpoints; evidence is added in Phase 02/03)',
+    request: { params: places.PlaceIdParams },
+    responses: { '200': json(places.PlaceDetail, 'Place detail'), ...errors('400', '401', '404', '429') },
+  });
+  route('createScan', {
+    tags: ['analysis'],
+    summary: 'Open a capture scan',
+    request: { body: { required: true, content: { 'application/json': { schema: analysis.CreateScanRequest } } } },
+    responses: { '201': json(analysis.ScanCreated, 'Scan created'), ...errors('400', '401', '404', '429') },
+  });
+  route('analyzeFrame', {
+    tags: ['analysis'],
+    summary: 'Synchronous keyframe analysis (multipart: `image` JPEG ≤ 1.5 MB, ≤ 2048 px long edge; `meta` JSON)',
+    request: {
+      params: analysis.ScanIdParams,
+      body: {
+        required: true,
+        content: {
+          'multipart/form-data': {
+            schema: z.object({
+              [analysis.FRAME_IMAGE_PART]: z.string().meta({ format: 'binary', description: 'Upright JPEG, metadata stripped' }),
+              [analysis.FRAME_META_PART]: analysis.FrameMeta,
+            }),
+            encoding: {
+              [analysis.FRAME_IMAGE_PART]: { contentType: 'image/jpeg' },
+              [analysis.FRAME_META_PART]: { contentType: 'application/json' },
+            },
+          },
+        },
+      },
+    },
+    responses: {
+      '200': json(analysis.KeyframeAnalysisResponse, 'Analysis result (suggestions are private until a person confirms them)'),
+      ...errors('400', '401', '404', '409', '413', '415', '429', '502', '503', '504'),
+    },
+  });
+
+  const generator = new OpenApiGeneratorV3(r.definitions);
+  return generator.generateDocument({
+    openapi: '3.0.3',
+    info: {
+      title: 'AccessLens API',
+      version: CONTRACT_VERSION,
+      description:
+        'Contract v0 (frozen 2026-11-27; changes are additive only). Errors are RFC 9457 problem details (application/problem+json). Every response carries an X-Request-Id header.',
+    },
+    servers: [{ url: '/', description: 'Same host. Clients set the base URL from build configuration; paths include /v1.' }],
+    security: [{ bearerAuth: [] }],
+    tags: [{ name: 'health' }, { name: 'auth' }, { name: 'places' }, { name: 'analysis' }],
+  });
+}
