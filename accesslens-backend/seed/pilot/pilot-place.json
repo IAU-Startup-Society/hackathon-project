@@ -1,0 +1,25 @@
+{
+  "places": [
+    {
+      "key": "iau-florya-t-blok",
+      "name": "İAÜ Florya Kampüsü — T Blok",
+      "category": "education",
+      "location": { "lat": 40.989583, "lon": 28.796667 },
+      "locationAccuracyM": 50,
+      "locationSource": "gps_capture",
+      "floors": [
+        { "levelIndex": -2, "label": "-2. kat" }
+      ],
+      "checkpoints": [
+        {
+          "key": "S19",
+          "type": "room",
+          "name": "Sınıf 19 (-2. kat)",
+          "levelIndex": -2,
+          "location": { "lat": 40.989583, "lon": 28.796667 },
+          "locationAccuracyM": 50
+        }
+      ]
+    }
+  ]
+}

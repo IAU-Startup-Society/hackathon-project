@@ -84,7 +84,7 @@ Evidence for each item is in [STATUS §8](../STATUS.md#8-phase-01-evidence-2026-
 | P01-T06 | DONE | Drizzle 0.45.4 migrations 0000–0003 apply from empty |
 | P01-T07 | DONE | Guest, refresh rotation with reuse detection, invite redemption, `/me`; invite script |
 | P01-T08 | DONE | Bbox list and detail in one raw-SQL repository; the 06 §6.1 viewport query was corrected (planar envelope) |
-| P01-T09 | DONE | FX-01 fixture + real pilot place "İAÜ Florya Kampüsü — T Blok" (floor -2, checkpoint "Sınıf 19") from the founder's on-site GPS reading, in gitignored `seed/pilot/pilot-place.json` |
+| P01-T09 | DONE | FX-01 fixture + real pilot place "İAÜ Florya Kampüsü — T Blok" (floor -2, checkpoint "Sınıf 19") from the founder's on-site GPS reading, committed in `accesslens-backend/seed/pilot/pilot-place.json` (private repo) |
 | P01-T10 | DONE | xcodegen project, iOS 18.0, three tabs, `AccessLensKit`, xcconfigs, privacy manifest, EN/TR catalog |
 | P01-T11 | DONE | Tokens and components; increased-contrast variants deferred to Phase 06 as 04 §7.1 schedules |
 | P01-T12 | DONE | Generated client, auth middleware, Keychain, guest bootstrap, Explore list |

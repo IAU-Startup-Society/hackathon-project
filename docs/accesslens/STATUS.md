@@ -58,7 +58,7 @@ Link check result (2026-11-27, script with GitHub heading-slug rules): **406 rel
 | Hosting: deployed URL or tunnel | Tunnel (`cloudflared` quick tunnel) — founder decision 2026-11-27 |
 | Branch strategy | Commit directly to `main` (small path-scoped commits, no history rewrite, no force push; pushes approved by the founder) — founder decision 2026-11-27 |
 | Pilot place data | **İAÜ Florya Kampüsü — T Blok**, floor -2, classroom 19 (the founder first named the Mor Salon, then switched to classroom 19). Coordinate 40.989583, 28.796667 from the founder's iPhone Compass app inside the building at floor -2 at 20:12 (40°59′22–23″ N, 28°47′48″ E over four readings); stored as `gps_capture`, accuracy 50 m (indoor reading, not verified against an outdoor fix). Entrances not yet named |
-| Capture permission (who, where, when) | — |
+| Capture permission (who, where, when) | Founder states permission exists for filming at İAÜ Florya T Blok, floor -2, classroom 19 (2026-11-27); who granted it and its scope are not recorded yet — still no identifiable people in frames |
 | 360° camera available? | — |
 | Pitch format and language | — |
 
@@ -82,10 +82,10 @@ Commits on `main` (local; pushed only with founder approval): `279bdec` contract
 | HTTPS (T13) | ngrok tunnel `https://publisher-facing-congrats.ngrok-free.dev` → `127.0.0.1:3310`; Safari on the iPhone over **mobile data** got `{"status":"ok"}` from `/v1/health` (Wi-Fi on the phone not tested) | ✅ via ngrok; cloudflared quick tunnel failed (edge connection reset on port 7844; SNI filtering on the Mac's network) |
 | Gate run (T15) | **AccessLens Demo** build (Demo config, team `5YRAHLWP5R`) installed and launched on the iPhone 13 at 19:39; ngrok inspector shows `POST /v1/auth/guest` 201, `GET /v1/me` 200, `GET /v1/places?bbox=25.6,35.8,44.9,42.2` 200 with User-Agent `AccessLens/1 … Darwin/25.6`; the founder confirmed on the phone: Explore shows "Demo fixture · Fixture Hall (FX-01)" with the "Demo fixture" label, and Me shows the "DEMO · tunnel" badge with the ngrok host | ✅ chain works end to end |
 | Gate with the real place (T09, T15) | `pnpm seed` loaded the pilot place; at 20:16 the founder's screenshot of Explore on the iPhone (mobile data) shows "İAÜ Florya Kampüsü — T Blok · Education · 0 observations" without a fixture label, plus "Demo fixture · Fixture Hall (FX-01)" with the "Demo fixture" label | ✅ **exit gate passed** |
-| Security smoke | Built app bundle searched for provider key prefixes; `.env`, `*.local.xcconfig`, `seed/pilot/pilot-place.json` gitignored; logs show no tokens | ✅ none found |
+| Security smoke | Built app bundle searched for provider key prefixes; `.env` and `*.local.xcconfig` gitignored; logs show no tokens | ✅ none found |
 
 **What the device lists:** the real place **"İAÜ Florya Kampüsü — T Blok"** (`is_fixture = false`) and **"Demo fixture · Fixture Hall (FX-01)"** (`is_fixture = true`, in open water at 40.85, 28.85, labelled in the app).
 
 **Not verified in Phase 01:** the app on the phone over Wi-Fi; a deployed (non-tunnel) URL; anything about AR, AI, latency or accessibility on the device beyond the simulator audit.
 
-**Carry forward:** base URL `https://publisher-facing-congrats.ngrok-free.dev` (in `accesslens-app/Config/Demo.local.xcconfig`); run `pnpm db:up && pnpm build && pnpm start` in `accesslens-backend/` and `ngrok http 127.0.0.1:3310`; invite codes via `pnpm invite:create` (codes are printed once and never stored in plain text); seed IDs are deterministic (FX-01 = `e8c85cf1-57ab-856b-bc34-2c197ae0461b`; T Blok = `53a2e98a-904e-8936-8ce6-27fb669542fa`). The pilot seed file is gitignored — keep a copy outside the repo or re-create it from §6.
+**Carry forward:** base URL `https://publisher-facing-congrats.ngrok-free.dev` (in `accesslens-app/Config/Demo.local.xcconfig`); run `pnpm db:up && pnpm build && pnpm start` in `accesslens-backend/` and `ngrok http 127.0.0.1:3310`; invite codes via `pnpm invite:create` (codes are printed once and never stored in plain text); seed IDs are deterministic (FX-01 = `e8c85cf1-57ab-856b-bc34-2c197ae0461b`; T Blok = `53a2e98a-904e-8936-8ce6-27fb669542fa`). The pilot seed file `accesslens-backend/seed/pilot/pilot-place.json` is committed (founder decision 2026-11-27: the repository is private and hackathon-only).
