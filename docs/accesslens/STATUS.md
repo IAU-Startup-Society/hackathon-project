@@ -1,6 +1,6 @@
 # STATUS
 
-> **Last updated:** 2026-11-27 · **Current phase:** 01 — Foundation (**DONE** — exit gate passed with the real pilot place, see §8) · Phase 00 DONE · Phases 02–04 need founder approval
+> **Last updated:** 2026-11-27 23:15 · Phases 00–01 **DONE** · Phases 02–04 **IN_PROGRESS** — all code tasks done; what is left needs the founder with the iPhone (see §7 and §9)
 
 ## 1. What was actually done in the planning run (2026-11-27)
 
@@ -64,9 +64,10 @@ Link check result (2026-11-27, script with GitHub heading-slug rules): **406 rel
 
 ## 7. Next recommended action
 
-1. **Founder:** approve the push of the Phase 01 commits, then approve starting Phases 02–04.
-2. **Founder:** decide the AI provider (ADR-005 still Gemini) and get a paid key with a budget cap before Phase 02's live analysis.
-3. After founder approval: Phases 02, 03 and 04 can start in parallel ([12 §2](12-roadmap.md#2-dependencies-and-critical-path)).
+1. **Founder (Mac):** restart the shared device server so the phone gets the new endpoints (measurements, verifications) — in `accesslens-backend/`: stop the old `node … dist/main.js` on 3310, then `pnpm build && pnpm start` (ngrok on 3310 keeps running). A session's restart was refused by the permission guard because another session had started that process.
+2. **Founder (phone, at T Blok):** Phase 02 T17 + exit gate (≥ 10 AR trials, one analysis → anchored marker → published observation, latency); Phase 03 walker-profile screenshot; Phase 04 manual VoiceOver walkthrough of tour v3.
+3. **Founder (decide):** the B1 **ramp** observation `01a21e55-96a2-76c7-b901-1b04dd50ce20` was published at the real T Blok at 21:47 by `p02-sim-4603` (a Phase 02 simulator account). It changes T Blok's facts (ramp present at B1). Keep it only if the ramp is real; otherwise hide it.
+4. **Founder:** approve pushing the commits since `fd05f13`; then Phase 05 can start.
 
 ## 8. Phase 01 evidence (2026-11-27)
 
@@ -96,6 +97,6 @@ Started in parallel on 2026-11-27 under [PARALLEL-WORK.md](PARALLEL-WORK.md). Ea
 
 | Phase | Session state | Tasks done (with evidence in the phase file) | Blocked on |
 |---|---|---|---|
-| 02 — Lens + AI | IN_PROGRESS | T01, T02 (backend), T03 (no live call), T04, T05, T06 — see [phase-02 §9](phases/phase-02-live-ar-and-ai.md#9-task-status-and-evidence-2026-11-27); T19 backend (`POST /v1/places`) done | — (since 2026-11-27 ~22:00 the shared `.env` has `AI_PROVIDER=gemini`, `GEMINI_MODEL=gemini-3.5-flash-lite`, founder-approved; the device server on 3310 was restarted after typecheck + 220/220 tests and reports `aiProviderId: gemini` — local `pnpm dev` runs now call Gemini too, capped by `AI_DAILY_BUDGET_USD`); checkpoint creation endpoint from Phase 04 |
-| 03 — Map + AccessDNA | GATE PASSED except one device screenshot | T01–T10 DONE (engine 30/30; API 220/220; iOS simulator + iPhone 13 run 22:27 with real T Blok data in Turkish); T11 (P1) not started — see [phase-03 §9](phases/phase-03-map-and-personalization.md#9-evidence-2026-11-27) | Screenshot after switching to the walker profile on the phone; push approval |
-| 04 — Tours + Capture | Gate met except observation hotspots (2026-11-27) | T01–T07 done: **real T Blok photo walkthrough published** (10 stops, tour `01a21e4c-…94ab`), tour API + uploads (backend 216/216), iOS viewer + text tour (23/23 unit, UI 6/6); T08 skipped (no 360° camera); T09 → Phase 02 (ADR-021); T10/T11 UI not started (P1) | Hotspots need **published observations at T Blok** (Phase 02 Lens on site); manual VoiceOver run on a phone; Phase 03 place-detail slot for tours |
+| 02 — Lens + AI | IN_PROGRESS — code complete | T01–T06 done; T07–T16, T19 code done, simulator-tested; T18 SKIPPED (ADR-005 update); see [phase-02 §9](phases/phase-02-live-ar-and-ai.md#9-task-status-and-evidence-2026-11-27) | **Founder on site:** T17 (≥ 10 AR trials on the iPhone 13 at T Blok) and the exit gate (analysis → anchored marker → published observation, latency recorded) |
+| 03 — Map + AccessDNA | GATE PASSED except one device screenshot | T01–T11 DONE (T11 verification: backend `b701ce7`, iOS `f42047f`) — see [phase-03 §9](phases/phase-03-map-and-personalization.md#9-evidence-2026-11-27) | Screenshot after switching to the walker profile on the phone; P03-T05 file protection on a device |
+| 04 — Tours + Capture | Gate met except the manual VoiceOver run | T01–T07, T10, T11 done; **T Blok tour v3 `01a21e85-2bd6-72a0-866b-173681afd4e1`** with 8 observation hotspots on published T Blok observations (`05f6b2d`); T10 measurements (`b701ce7`, `bd9a18d`), T11 connections UI (`d2fd327`); T08 skipped (no 360° camera) | Manual VoiceOver walkthrough on a phone |
