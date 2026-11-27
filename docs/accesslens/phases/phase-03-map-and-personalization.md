@@ -73,10 +73,10 @@ People can find real places on a native map, open a place and see the evidence (
 | P03-T03 | DONE | Migration `0007_p03_facts` (`7d48179`); `test/integration/facts-schema.test.ts` (CHECK lists = contract registries, unit/quantity, uniqueness, cascade). `PlaceFactsRepository` assembles `PlaceFacts` from published observations (Phase 02 `0004`) + measurements + verifications; FX-01 uses the labelled fixture facts while it has no published rows |
 | P03-T04 | DONE | `GET /v1/catalog`, `POST /v1/suitability/evaluate`, `POST /v1/places/query`, `GET /v1/places/search`, place-detail facts/sources (`e52757a`, `0508c23` hasTour). `test/integration/suitability.test.ts`; **profile never logged**: `test/e2e/profile-logging.test.ts` starts the real API at `LOG_LEVEL=trace`, sends canary profiles (valid and invalid) and asserts no canary in stdout/stderr — a deliberate `stdout.write(body)` mutation made it fail, so the test bites |
 | P03-T05 | DONE (simulator) | iOS `2b6c952`: Domain profile model/templates/store; DomainTests 27 + ProfileFeatureTests 13 pass on iPhone 17 simulator; backup exclusion asserted; **complete file protection still to be confirmed on a device** (the simulator may not report it) |
-| P03-T06 | IN_PROGRESS | — |
-| P03-T07 | IN_PROGRESS | — |
-| P03-T08 | DONE (simulator) | Template picker, editor, Me list, `ProfileSwitcherChip`; `ProfilesUITests` with accessibility audits passes. Chip placement on Explore/detail comes with T06/T07 |
-| P03-T09 | IN_PROGRESS | ProfileFeature catalog 114 keys EN+TR done; Explore/Place strings pending |
+| P03-T06 | DONE | `328ed55`; ExploreFeatureTests 8, `ExplorePlaceUITests` (Explore → place → switch profile, accessibility audits) pass on the iPhone 17 simulator; **device 22:27**: map centred on campus, T Blok preview sheet shows status + lead reason + "9 gözlem" (screenshot IMG_7149) |
+| P03-T07 | DONE | `328ed55`; PlaceFeatureTests 9; extra-sections slot carries Phase 04's tour; **device 22:27** (IMG_7150): "Olmazsa olmazlarınız doğrulanamıyor", "Rampa eğimi henüz ölçülmedi", "Bu girişi kullanın: -1. kat girişi (B1)", "Kanıtlar 8 ihtiyacınızdan 4 tanesini yanıtlıyor" — identical to the engine via the API; reasons with tier and date (IMG_7147/7148) |
+| P03-T08 | DONE | Template picker, editor, Me list, `ProfileSwitcherChip`; `ProfilesUITests` with accessibility audits passes. Chip placement on Explore/detail comes with T06/T07 |
+| P03-T09 | DONE | Every key extracted by the build exists in its module catalog with EN and TR (script comparing `.stringsdata` with the catalogs: 0 missing). Plus in-app language choice (`6cd6ea2`, ADR-017 update); the device showed the app in Turkish on an English phone |
 | P03-T10 | DONE (API) | `ce25f18`: list with summary + cursor, put mine; reviews proven not to change results. iOS display with T07 |
 | P03-T11 | NOT_STARTED | P1; the endpoint lives under `/observations/{id}` (Phase 02's module) and maintains `observations.verification_level` — to agree with Phase 02 in Phase 05 |
 
@@ -89,4 +89,14 @@ API suite on `accesslens_test_p03`: **219/219** (all sessions' committed tests).
 - **Real data at T Blok (2026-11-27 21:40):** from the founder's photos (`~/Downloads/tur`, taken 21:18–21:23) Phase 03 listed only what is visible; the founder confirmed the list and answered the human-only questions (a step-free way in via the automatic-door entrance — via level/ramp not stated; the accessible elevator reaches -2 and was working). Published through the existing Phase 02/04 API as contributor `furkan-p03` (scan `01a21e50-980c-…`, `photo_only`, no media uploaded — classroom photos show identifiable people): 8 observations, no measurements. Result on the dev DB: manual wheelchair (80 cm) **CANNOT_CONFIRM** (R03 ramp/route unknown, R04 width not measured), walker **MEETS_MUST_HAVES**, stroller **MEETS_MUST_HAVES**, cane/crutches **NO_MUST_HAVES_SET** — switching profiles changes the real place's status as the engine specifies (API level; on the phone: pending the iOS screens).
 - **Correction made:** the publishing script first created 5 checkpoints that duplicated the ones Phase 04's tour loader had made at 18:31; the 8 observations (Phase 03's own rows) were moved onto the existing checkpoints by SQL and the 5 duplicates set to `archived` (no other rows touched). The outdoor stairs observation (handrail one side) sits on "-1. kata inen dış merdiven", the "no step-free route" answer on "T Blok zemin girişi".
 - To improve the real result: measure the B1 entrance door width and say whether the step-free way is level or a ramp (and its slope); confirm the -1 elevator corridor surface.
+
+### 9.3 Exit gate (2026-11-27 22:30)
+
+| Part | Result |
+|---|---|
+| Engine fixtures pass | ✅ 30/30 (all 08 §12 cases and invariants) |
+| On the device a real place shows evidence with tiers and dates | ✅ iPhone 13 (iOS 26.6, Tier B), Demo build over the ngrok tunnel, mobile data: T Blok shows its 8 published observations with "Katkıda bulunan kişi doğruladı" and dates |
+| Switching profiles changes its status with reasons matching the engine | ✅ on the real T Blok data through the API (manual wheelchair CANNOT_CONFIRM ↔ walker/stroller MEETS_MUST_HAVES); ✅ in the app on the simulator (`ExplorePlaceUITests`); the device card matches the engine for the active profile. **Open:** a device screenshot after switching to the walker profile |
+
+**Finding:** the ngrok local inspector (`127.0.0.1:4040`) keeps full request bodies, so evaluate requests (profiles) are visible there on the demo Mac. The API itself never logs them (tested). For demos run `ngrok http 127.0.0.1:3310 --inspect=false` or clear the inspector — to add to 05 §6 / 10 when the founder agrees.
 
