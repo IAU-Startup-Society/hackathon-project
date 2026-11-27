@@ -26,13 +26,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lens uses the camera to look for entrances, steps, ramps and doors around you. A photo leaves your phone only when you tap Analyze."
+            "value": "Lens uses the camera to find steps, doors, furniture and other things that may be in the way. Detection runs on your phone; a photo leaves it only when you tap Capture for review, or every few seconds if you turn on live cloud analysis."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lens, çevrenizdeki girişleri, basamakları, rampaları ve kapıları bulmak için kamerayı kullanır. Bir fotoğraf yalnızca Analiz Et'e dokunduğunuzda telefonunuzdan çıkar."
+            "value": "Lens, basamakları, kapıları, mobilyaları ve yolu kapatabilecek diğer şeyleri bulmak için kamerayı kullanır. Algılama telefonunuzda çalışır; bir fotoğraf telefonunuzdan yalnızca İncelemek için yakala'ya dokunduğunuzda ya da canlı bulut analizini açarsanız birkaç saniyede bir çıkar."
           }
         }
       }

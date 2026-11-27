@@ -31,3 +31,7 @@ pnpm-debug.log*
 # Editors
 .vscode/
 .idea/
+
+# Live 2.0 on-device model (fetched by accesslens-app/scripts/fetch-live-models.sh; licence/size: docs/live-2/01)
+/accesslens-app/AccessLens/LiveModels/*.mlpackage
+/accesslens-app/AccessLens/LiveModels/*.mlmodelc

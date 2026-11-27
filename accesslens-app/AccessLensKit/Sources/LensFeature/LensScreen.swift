@@ -389,6 +389,7 @@ struct PlacingBanner: View {
 
 struct PhotoStage: View {
     let model: LensModel
+    @Environment(\.activeProfile) private var activeProfile
 
     var body: some View {
         VStack {
@@ -398,6 +399,14 @@ struct PhotoStage: View {
                     .filter { $0.frameId == frameId }
                     .compactMap { item in item.finding.region.map { (item.id, $0, item.finding.reviewState.isConfirmed) } }
                 EvidenceImage(evidence: evidence, regions: regions)
+                    // Live 2.0: on-device object masks on the photo (image-only assessment, no distances).
+                    .overlay {
+                        PhotoSegmentationOverlay(
+                            evidence: evidence,
+                            needs: activeProfile.activeProfile.map { MobilityNeeds(profile: $0.body, name: $0.name) } ?? .unspecified
+                        )
+                        .allowsHitTesting(false)
+                    }
                     .padding(.horizontal, Spacing.m)
             } else {
                 VStack(spacing: Spacing.s) {
@@ -446,6 +455,18 @@ struct PhotoSourceButton: View {
                     }
                 }
             }
+            #if DEBUG
+            // Live 2.0 evaluation (Debug builds only): `-ALLensDemoPhotos <folder>` lists local test photos here.
+            if !debugPhotos.isEmpty {
+                Section("Debug photos") {
+                    ForEach(debugPhotos, id: \.self) { url in
+                        Button("Debug photo: \(url.lastPathComponent)") {
+                            analyze { try PhotoFrameEncoder.frame(PhotoFrameEncoder.encode(imageData: Data(contentsOf: url))) }
+                        }
+                    }
+                }
+            }
+            #endif
         } label: {
             Image(systemName: "camera.aperture")
                 .font(.title)
@@ -478,6 +499,15 @@ struct PhotoSourceButton: View {
             .ignoresSafeArea()
         }
     }
+
+    #if DEBUG
+    private var debugPhotos: [URL] {
+        guard let dir = UserDefaults.standard.string(forKey: "ALLensDemoPhotos"),
+              let files = try? FileManager.default.contentsOfDirectory(at: URL(fileURLWithPath: dir), includingPropertiesForKeys: nil)
+        else { return [] }
+        return files.filter { $0.pathExtension.lowercased() == "jpg" }.sorted { $0.lastPathComponent < $1.lastPathComponent }
+    }
+    #endif
 
     private func analyze(_ make: () throws -> CapturedFrame) {
         guard let frame = try? make() else { return }

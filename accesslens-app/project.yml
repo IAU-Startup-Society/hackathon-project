@@ -31,6 +31,13 @@ targets:
       - path: AccessLens
         excludes:
           - "Info.plist"
+          - "LiveModels"
+      # Live 2.0 on-device model (docs/live-2/07): a synchronized folder, so the build includes whatever
+      # scripts/fetch-live-models.sh put there and still succeeds without it (Lens then says it is not installed).
+      - path: AccessLens/LiveModels
+        type: syncedFolder
+        excludes:
+          - "*.md"
     configFiles:
       Debug: Config/Debug.xcconfig
       Demo: Config/Demo.xcconfig
@@ -45,6 +52,8 @@ targets:
         SUPPORTS_MACCATALYST: NO
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        # The live model is loaded by URL (LiveVisionPipeline); no generated Swift class.
+        COREML_CODEGEN_LANGUAGE: None
     dependencies:
       - package: AccessLensKit
         product: DesignSystem

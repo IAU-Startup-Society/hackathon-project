@@ -82,6 +82,10 @@ public final class ARSessionController: NSObject {
     /// Smoothed camera speed in m/s (not observed: changes every frame).
     @ObservationIgnored public private(set) var cameraSpeed: Float = 0
 
+    /// Live 2.0: called on the main thread for every AR frame (`LiveVisionPipeline`). The observer must not retain
+    /// the `ARFrame`; it copies what it needs (09 §3.2 step 2).
+    @ObservationIgnored public var frameObserver: (@MainActor (ARFrame) -> Void)?
+
     /// Keyframe encoder and 60 s context store.
     @ObservationIgnored public let keyframes = KeyframeCapture()
     public let markers: MarkerStore
@@ -309,6 +313,7 @@ extension ARSessionController: @preconcurrency ARSessionDelegate {
     public func session(_ session: ARSession, didUpdate frame: ARFrame) {
         // Read two values; the frame is not stored.
         handle(frameTime: frame.timestamp, cameraTransform: frame.camera.transform)
+        frameObserver?(frame)
     }
 
     public func session(_ session: ARSession, cameraDidChangeTrackingState camera: ARCamera) {

@@ -45,7 +45,7 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Lens uses the camera to look for entrances, steps, ramps and doors around you. A photo leaves your phone only when you tap Analyze.</string>
+	<string>Lens uses the camera to find steps, doors, furniture and other things that may be in the way. Detection runs on your phone; a photo leaves it only when you tap Capture for review, or every few seconds if you turn on live cloud analysis.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Your location is used to show accessibility information for places near you and to suggest the place you are adding information to.</string>
 	<key>UIApplicationSceneManifest</key>

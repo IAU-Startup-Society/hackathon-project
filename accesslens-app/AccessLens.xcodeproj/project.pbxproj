@@ -17,6 +17,7 @@
 		73E6D6FE0338B27F062C4F26 /* ProfilesUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4213B1F9E67A4C4023CDA393 /* ProfilesUITests.swift */; };
 		758E02750ECF5F8F825EBE57 /* ExplorePlaceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBADED8659B1694122265D08 /* ExplorePlaceUITests.swift */; };
 		7866FA41268240C612CF4D10 /* APIClient in Frameworks */ = {isa = PBXBuildFile; productRef = 396C1BBB85B0B906823B4C8D /* APIClient */; };
+		7F5BCDC65CB6789F5E9F38B2 /* LiveLensUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 614851E99417153DA707EF80 /* LiveLensUITests.swift */; };
 		8470664BB54C991B49561017 /* TourViewerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E1CE2E9A0400B888A9641D7 /* TourViewerUITests.swift */; };
 		90200B2162CBBFC44F19B360 /* CaptureFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 42AC2876D67C1EDC13AB3327 /* CaptureFeature */; };
 		96701F03744B826D06008678 /* ProfileFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 3A9CADD188EC8DBFA9508EDC /* ProfileFeature */; };
@@ -67,6 +68,7 @@
 		5E2CBC99F5543EF56C08A0E3 /* MeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeView.swift; sourceTree = "<group>"; };
 		5EF870216E64FBA57BAF5456 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		602F5FC198F3BADF46178DAB /* LensPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensPlaceholderView.swift; sourceTree = "<group>"; };
+		614851E99417153DA707EF80 /* LiveLensUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveLensUITests.swift; sourceTree = "<group>"; };
 		66D817BC901F13BDB0847F7E /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		84000735C40261AF38C21300 /* AccessLens.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AccessLens.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8D0ADA95228CCEC43AA53616 /* LensTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensTab.swift; sourceTree = "<group>"; };
@@ -83,6 +85,32 @@
 		F4527771EDDC6BE281824605 /* LanguageSetting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSetting.swift; sourceTree = "<group>"; };
 		FA03F7766888472091C7773A /* Demo.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Demo.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		985909EDFC802C68FDE02D73 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				README.md,
+			);
+			target = 7617B6A0174D7D42571A1575 /* AccessLens */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		F1E13F02622B7E097319BCD3 /* LiveModels */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				985909EDFC802C68FDE02D73 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			name = LiveModels;
+			path = LiveModels;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		E21E5C3C8628113CF5808EEE /* Frameworks */ = {
@@ -160,6 +188,7 @@
 				5E2CBC99F5543EF56C08A0E3 /* MeView.swift */,
 				CD795DF7423BFD989074C186 /* PrivacyInfo.xcprivacy */,
 				66D817BC901F13BDB0847F7E /* RootTabView.swift */,
+				F1E13F02622B7E097319BCD3 /* LiveModels */,
 			);
 			path = AccessLens;
 			sourceTree = "<group>";
@@ -169,6 +198,7 @@
 			children = (
 				4BAD7A12944DE7DDCEE5A8B1 /* AccessLensUITests.swift */,
 				EBADED8659B1694122265D08 /* ExplorePlaceUITests.swift */,
+				614851E99417153DA707EF80 /* LiveLensUITests.swift */,
 				4213B1F9E67A4C4023CDA393 /* ProfilesUITests.swift */,
 				1E1CE2E9A0400B888A9641D7 /* TourViewerUITests.swift */,
 			);
@@ -217,6 +247,9 @@
 			buildRules = (
 			);
 			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F1E13F02622B7E097319BCD3 /* LiveModels */,
 			);
 			name = AccessLens;
 			packageProductDependencies = (
@@ -325,6 +358,7 @@
 			files = (
 				A98AE7F8C0E581F5DB9534DC /* AccessLensUITests.swift in Sources */,
 				758E02750ECF5F8F825EBE57 /* ExplorePlaceUITests.swift in Sources */,
+				7F5BCDC65CB6789F5E9F38B2 /* LiveLensUITests.swift in Sources */,
 				73E6D6FE0338B27F062C4F26 /* ProfilesUITests.swift in Sources */,
 				8470664BB54C991B49561017 /* TourViewerUITests.swift in Sources */,
 			);
@@ -471,6 +505,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				COREML_CODEGEN_LANGUAGE = None;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = AccessLens/Info.plist;
@@ -680,6 +715,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				COREML_CODEGEN_LANGUAGE = None;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = AccessLens/Info.plist;
@@ -701,6 +737,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				COREML_CODEGEN_LANGUAGE = None;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = AccessLens/Info.plist;

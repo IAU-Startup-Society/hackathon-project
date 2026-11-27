@@ -73,11 +73,11 @@ enum ConsentText {
     static func body(for provider: AIProvider) -> String {
         switch provider {
         case .fixture:
-            L("Demo mode: no photo is sent to a third party; results are recorded demo results. When you tap Analyze, that one photo is sent to AccessLens and kept privately. Nothing is published unless you choose to.")
+            L("Demo mode: no photo is sent to a third party; results are recorded demo results. When you tap Capture for review, that one photo is sent to AccessLens and kept privately. Nothing is published unless you choose to.")
         case .gemini:
-            L("When you tap Analyze, that one photo is sent to AccessLens and processed by Google Gemini (an AI service) to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.")
+            L("When you tap Capture for review, that one photo is sent to AccessLens and processed by Google Gemini (an AI service) to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.")
         default:
-            L("When you tap Analyze, that one photo is sent to AccessLens and processed by \(LensText.providerName(provider)) (an AI service) to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.")
+            L("When you tap Capture for review, that one photo is sent to AccessLens and processed by \(LensText.providerName(provider)) (an AI service) to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.")
         }
     }
 }
@@ -153,7 +153,7 @@ struct SafetyCard: View {
                     .font(.callout)
                     .foregroundStyle(Color.al.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(L("Lens uses the camera. Nothing leaves your phone until you tap Analyze."))
+                Text(L("Lens uses the camera. On-device detection stays on your phone. A photo leaves it only when you tap Capture for review, or every few seconds if you turn on live cloud analysis."))
                     .font(.callout)
                     .foregroundStyle(Color.al.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)

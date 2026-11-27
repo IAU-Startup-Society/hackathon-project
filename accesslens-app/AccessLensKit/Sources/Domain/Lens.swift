@@ -782,6 +782,9 @@ public protocol LensService: Sendable {
     func recordAnchor(_ record: AnchorPlacementRecord) async throws
     /// Guests get `DomainError.server(code: "forbidden")`.
     func publish(_ request: PublishRequest) async throws -> PublishResult
+    /// Live 2.0: stateless live-frame semantic analysis (nothing stored). Default implementation in
+    /// `LiveSemantic.swift` throws `analysis_provider_unavailable`.
+    func analyzeLive(_ frame: LiveFrameUpload) async throws -> LiveSemanticResult
 }
 
 /// A place within the duplicate radius returned with `409 possible_duplicate`.
