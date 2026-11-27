@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
-import { CHECKPOINT_TYPES, PLACE_CATEGORIES } from '../db/enums.js';
+import { CHECKPOINT_TYPES, LOCATION_SOURCES, PLACE_CATEGORIES } from '../db/enums.js';
 
 const latLon = z.object({
   lat: z.number().min(-90).max(90),
@@ -25,6 +25,8 @@ const placeSchema = z.object({
   category: z.enum(PLACE_CATEGORIES),
   location: latLon,
   locationAccuracyM: z.number().nonnegative().optional(),
+  /** How the coordinate was obtained; defaults to a pin set on a map. */
+  locationSource: z.enum(LOCATION_SOURCES).optional(),
   addressText: z.string().trim().max(500).optional(),
   floors: z.array(z.object({ levelIndex: z.number().int(), label: z.string().trim().min(1).max(100) })).optional(),
   checkpoints: z.array(checkpointSchema),

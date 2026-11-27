@@ -1,7 +1,7 @@
 # AccessLens — Documentation
 
 > **See the world differently.** A native iOS app and independent backend that turn camera-captured, human-confirmed accessibility evidence into personal results — in AR on site, on a map before leaving, and inside venues through walkthroughs.
-> **Status (2026-11-27):** Phase 00 complete; Phase 01 (walking skeleton) built and its gate run on the iPhone with the fixture place — the real pilot place is pending. Live status: [STATUS.md](STATUS.md).
+> **Status (2026-11-27):** Phase 00 complete; Phase 01 (walking skeleton) **DONE** — the iPhone lists the real pilot place from the API over HTTPS. Phases 02–04 await founder approval. Live status: [STATUS.md](STATUS.md).
 
 ## Reading order
 

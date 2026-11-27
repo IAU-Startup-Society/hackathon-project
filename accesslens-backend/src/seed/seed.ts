@@ -67,11 +67,11 @@ async function upsertPlace(client: pg.PoolClient, place: SeedPlace, isFixture: b
   await client.query(
     `INSERT INTO places (id, name, category, location, location_accuracy_m, location_source,
                          address_text, status, is_fixture)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326)::geography, $6, 'map_pin', $7, 'active', $8)
+     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326)::geography, $6, $9, $7, 'active', $8)
      ON CONFLICT (id) DO UPDATE SET
        name = EXCLUDED.name, category = EXCLUDED.category, location = EXCLUDED.location,
-       location_accuracy_m = EXCLUDED.location_accuracy_m, address_text = EXCLUDED.address_text,
-       status = 'active', is_fixture = EXCLUDED.is_fixture, updated_at = now()`,
+       location_accuracy_m = EXCLUDED.location_accuracy_m, location_source = EXCLUDED.location_source,
+       address_text = EXCLUDED.address_text, status = 'active', is_fixture = EXCLUDED.is_fixture, updated_at = now()`,
     [
       placeId,
       place.name,
@@ -81,6 +81,7 @@ async function upsertPlace(client: pg.PoolClient, place: SeedPlace, isFixture: b
       place.locationAccuracyM ?? null,
       place.addressText ?? null,
       isFixture,
+      place.locationSource ?? 'map_pin',
     ],
   );
 

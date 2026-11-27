@@ -1,6 +1,6 @@
 # STATUS
 
-> **Last updated:** 2026-11-27 · **Current phase:** 01 — Foundation (**gate passed with the fixture place; real pilot place pending** — see §8) · Phase 00 DONE · Phases 02–04 need founder approval
+> **Last updated:** 2026-11-27 · **Current phase:** 01 — Foundation (**DONE** — exit gate passed with the real pilot place, see §8) · Phase 00 DONE · Phases 02–04 need founder approval
 
 ## 1. What was actually done in the planning run (2026-11-27)
 
@@ -57,14 +57,14 @@ Link check result (2026-11-27, script with GitHub heading-slug rules): **406 rel
 | AI provider key (paid tier) and budget cap set? | Not yet — founder is re-checking the provider choice; fixture provider meanwhile (ADR-005 unchanged) |
 | Hosting: deployed URL or tunnel | Tunnel (`cloudflared` quick tunnel) — founder decision 2026-11-27 |
 | Branch strategy | Commit directly to `main` (small path-scoped commits, no history rewrite, no force push; pushes approved by the founder) — founder decision 2026-11-27 |
-| Pilot place data | Pending from the founder (name, entrance/checkpoint names, coordinates); seed is parametric and loads only fixture FX-01 until then |
+| Pilot place data | **İAÜ Florya Kampüsü — T Blok**, floor -2, classroom 19 (the founder first named the Mor Salon, then switched to classroom 19). Coordinate 40.989583, 28.796667 from the founder's iPhone Compass app inside the building at floor -2 at 20:12 (40°59′22–23″ N, 28°47′48″ E over four readings); stored as `gps_capture`, accuracy 50 m (indoor reading, not verified against an outdoor fix). Entrances not yet named |
 | Capture permission (who, where, when) | — |
 | 360° camera available? | — |
 | Pitch format and language | — |
 
 ## 7. Next recommended action
 
-1. **Founder:** send the real pilot place (name, entrance/checkpoint names, coordinates set on a map) → fill `accesslens-backend/seed/pilot/pilot-place.json` (gitignored) → `pnpm seed` → repeat the gate run so the iPhone lists the real place. Until then the Phase 01 exit gate is met **with the fixture place only**.
+1. **Founder:** approve the push of the Phase 01 commits, then approve starting Phases 02–04.
 2. **Founder:** decide the AI provider (ADR-005 still Gemini) and get a paid key with a budget cap before Phase 02's live analysis.
 3. After founder approval: Phases 02, 03 and 04 can start in parallel ([12 §2](12-roadmap.md#2-dependencies-and-critical-path)).
 
@@ -80,11 +80,12 @@ Commits on `main` (local; pushed only with founder approval): `279bdec` contract
 | Contract (T05) | `pnpm --filter @accesslens/contracts test` and `check:openapi`; generator probe package `swift build` | ✅ 13/13; `openapi.json` 3.0.3 up to date; swift-openapi-generator 1.14.4 / runtime 1.13.4 / urlsession 1.4.0 build with no generator diagnostics |
 | iOS (T10–T12) | `xcodebuild test` on iPhone 17 simulator (iOS 26.4); live Debug run against the local API | ✅ package + app + UI tests (incl. accessibility audit) pass; simulator listed FX-01 through guest → Keychain → bearer → `listPlaces` |
 | HTTPS (T13) | ngrok tunnel `https://publisher-facing-congrats.ngrok-free.dev` → `127.0.0.1:3310`; Safari on the iPhone over **mobile data** got `{"status":"ok"}` from `/v1/health` (Wi-Fi on the phone not tested) | ✅ via ngrok; cloudflared quick tunnel failed (edge connection reset on port 7844; SNI filtering on the Mac's network) |
-| Gate run (T15) | **AccessLens Demo** build (Demo config, team `5YRAHLWP5R`) installed and launched on the iPhone 13 at 19:39; ngrok inspector shows `POST /v1/auth/guest` 201, `GET /v1/me` 200, `GET /v1/places?bbox=25.6,35.8,44.9,42.2` 200 with User-Agent `AccessLens/1 … Darwin/25.6`; the founder confirmed on the phone: Explore shows "Demo fixture · Fixture Hall (FX-01)" with the "Demo fixture" label, and Me shows the "DEMO · tunnel" badge with the ngrok host | ✅ chain works end to end (fixture place) |
+| Gate run (T15) | **AccessLens Demo** build (Demo config, team `5YRAHLWP5R`) installed and launched on the iPhone 13 at 19:39; ngrok inspector shows `POST /v1/auth/guest` 201, `GET /v1/me` 200, `GET /v1/places?bbox=25.6,35.8,44.9,42.2` 200 with User-Agent `AccessLens/1 … Darwin/25.6`; the founder confirmed on the phone: Explore shows "Demo fixture · Fixture Hall (FX-01)" with the "Demo fixture" label, and Me shows the "DEMO · tunnel" badge with the ngrok host | ✅ chain works end to end |
+| Gate with the real place (T09, T15) | `pnpm seed` loaded the pilot place; at 20:16 the founder's screenshot of Explore on the iPhone (mobile data) shows "İAÜ Florya Kampüsü — T Blok · Education · 0 observations" without a fixture label, plus "Demo fixture · Fixture Hall (FX-01)" with the "Demo fixture" label | ✅ **exit gate passed** |
 | Security smoke | Built app bundle searched for provider key prefixes; `.env`, `*.local.xcconfig`, `seed/pilot/pilot-place.json` gitignored; logs show no tokens | ✅ none found |
 
-**What the device listed:** only **"Demo fixture · Fixture Hall (FX-01)"** (`is_fixture = true`, placed in open water at 40.85, 28.85). **The real pilot place is not seeded yet** — so the gate condition "lists the seeded *real* place" is still open.
+**What the device lists:** the real place **"İAÜ Florya Kampüsü — T Blok"** (`is_fixture = false`) and **"Demo fixture · Fixture Hall (FX-01)"** (`is_fixture = true`, in open water at 40.85, 28.85, labelled in the app).
 
 **Not verified in Phase 01:** the app on the phone over Wi-Fi; a deployed (non-tunnel) URL; anything about AR, AI, latency or accessibility on the device beyond the simulator audit.
 
-**Carry forward:** base URL `https://publisher-facing-congrats.ngrok-free.dev` (in `accesslens-app/Config/Demo.local.xcconfig`); run `pnpm db:up && pnpm build && pnpm start` in `accesslens-backend/` and `ngrok http 127.0.0.1:3310`; invite codes via `pnpm invite:create` (codes are printed once and never stored in plain text); seed IDs are deterministic (FX-01 = `e8c85cf1-57ab-856b-bc34-2c197ae0461b`).
+**Carry forward:** base URL `https://publisher-facing-congrats.ngrok-free.dev` (in `accesslens-app/Config/Demo.local.xcconfig`); run `pnpm db:up && pnpm build && pnpm start` in `accesslens-backend/` and `ngrok http 127.0.0.1:3310`; invite codes via `pnpm invite:create` (codes are printed once and never stored in plain text); seed IDs are deterministic (FX-01 = `e8c85cf1-57ab-856b-bc34-2c197ae0461b`; T Blok = `53a2e98a-904e-8936-8ce6-27fb669542fa`). The pilot seed file is gitignored — keep a copy outside the repo or re-create it from §6.

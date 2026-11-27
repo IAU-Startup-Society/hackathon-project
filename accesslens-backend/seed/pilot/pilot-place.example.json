@@ -6,6 +6,7 @@
       "category": "education",
       "location": { "lat": 0, "lon": 0 },
       "locationAccuracyM": 5,
+      "locationSource": "map_pin",
       "addressText": "<REPLACE: optional, typed by the team — never copied from Apple Maps>",
       "floors": [
         { "levelIndex": 0, "label": "<REPLACE: e.g. Zemin kat>" }
