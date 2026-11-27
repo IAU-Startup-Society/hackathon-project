@@ -81,7 +81,7 @@ final class TourViewerUITests: XCTestCase {
             swipes += 1
         }
         XCTAssertTrue(last.isHittable, "last stop reachable by scrolling")
-        settle()
+        settle(seconds: 3) // momentum scrolling at AX3 runs long; the contrast check samples pixels
         attach(app, "text-tour-ax3-last-stop")
         try audit(app)
     }
@@ -127,8 +127,8 @@ final class TourViewerUITests: XCTestCase {
     }
 
     /// Lets scrolling finish before an audit (the contrast check samples pixels).
-    private func settle() {
-        _ = XCTWaiter.wait(for: [XCTestExpectation(description: "settle")], timeout: 1.0)
+    private func settle(seconds: TimeInterval = 1.0) {
+        _ = XCTWaiter.wait(for: [XCTestExpectation(description: "settle")], timeout: seconds)
     }
 
     private func attach(_ app: XCUIApplication, _ name: String) {

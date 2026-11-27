@@ -1,0 +1,299 @@
+{
+  "id": "01a21e24-2582-78f0-823c-4607c9c70d45",
+  "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+  "placeName": "Demo fixture · Fixture Hall (FX-01)",
+  "kind": "photo_walkthrough",
+  "title": {
+    "en": "Demo fixture · Sample walkthrough (FX-01)",
+    "tr": "Demo verisi · Örnek tur (FX-01)"
+  },
+  "status": "published",
+  "version": 2,
+  "startNodeId": "01a21e24-2667-7b3e-a1d6-6f1dfad92ed3",
+  "capturePermission": "Not a real capture: synthetic sample images for the FX-01 demo fixture",
+  "publishedAt": "2026-11-27T17:53:35.860Z",
+  "isFixture": true,
+  "nodes": [
+    {
+      "id": "01a21e24-2667-7b3e-a1d6-6f1dfad92ed3",
+      "sortIndex": 0,
+      "caption": {
+        "en": "Main entrance (north)",
+        "tr": "Ana giriş (kuzey)"
+      },
+      "checkpoint": {
+        "id": "0af8d124-263e-8cc0-ac90-f8b496d62ac2",
+        "type": "entrance",
+        "name": "E1 Main entrance (north)"
+      },
+      "floorLabel": "Ground floor",
+      "projection": "flat",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "horizontalFovDeg": null,
+      "northOffsetDeg": null,
+      "media": {
+        "mediaId": "01a21e24-2594-7b36-ad91-2e3ccfed1aff",
+        "url": "/v1/media/01a21e24-2594-7b36-ad91-2e3ccfed1aff/content?v=display&exp=1795804273&sig=WPYgRiIVv-rIIN9CPUr-TpgkVqEoIY1QIxR-nVCUUtE",
+        "thumbnailUrl": "/v1/media/01a21e24-2594-7b36-ad91-2e3ccfed1aff/content?v=thumb&exp=1795804273&sig=zcJQ3XLGrCij7B6uz0rBmpIi5cLE0T_QwWm8wCVdBt4",
+        "width": 1536,
+        "height": 2048,
+        "expiresAt": "2026-11-27T18:31:13.000Z"
+      },
+      "hotspots": [
+        {
+          "id": "01a21e24-2855-70e8-b5bc-7d8487f5b33e",
+          "kind": "info",
+          "anchor": {
+            "x": 0.5,
+            "y": 0.12,
+            "kind": "image"
+          },
+          "label": {
+            "en": "Sample image — not a real place",
+            "tr": "Örnek görüntü — gerçek bir yer değil"
+          },
+          "observation": null
+        },
+        {
+          "id": "01a21e24-2848-73ea-a2b2-f017eb66a87d",
+          "kind": "observation",
+          "anchor": {
+            "x": 0.62,
+            "y": 0.45,
+            "kind": "image"
+          },
+          "label": null,
+          "observation": {
+            "id": "01a21e24-251c-765a-a2a6-b7a2e2752305",
+            "featureType": "door",
+            "attributes": {
+              "doorOperation": "automatic_sliding"
+            },
+            "checkpointId": "0af8d124-263e-8cc0-ac90-f8b496d62ac2",
+            "verificationLevel": "contributor_confirmed",
+            "publicationState": "published",
+            "observedAt": "2026-11-27T17:53:35.004Z",
+            "publishedAt": "2026-11-27T17:53:35.067Z",
+            "isFixture": true
+          }
+        },
+        {
+          "id": "01a21e24-283b-789b-b940-dfd7c42e12ad",
+          "kind": "observation",
+          "anchor": {
+            "x": 0.5,
+            "y": 0.62,
+            "kind": "image"
+          },
+          "label": null,
+          "observation": {
+            "id": "01a21e24-250c-7a21-bf6a-fecc05ab76bf",
+            "featureType": "entrance",
+            "attributes": {
+              "stepFreeRoute": "yes",
+              "via": "ramp"
+            },
+            "checkpointId": "0af8d124-263e-8cc0-ac90-f8b496d62ac2",
+            "verificationLevel": "contributor_confirmed",
+            "publicationState": "published",
+            "observedAt": "2026-11-27T17:53:34.988Z",
+            "publishedAt": "2026-11-27T17:53:35.067Z",
+            "isFixture": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": "01a21e24-2803-72d5-a1b1-65a4da649ad7",
+          "toNodeId": "01a21e24-2738-738f-8406-f941a3a446ea",
+          "label": {
+            "en": "To the lobby elevator",
+            "tr": "Lobi asansörüne"
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.4,
+            "kind": "image"
+          },
+          "checkpointConnectionId": null,
+          "connectionMode": null
+        }
+      ],
+      "summary": {
+        "stopNumber": 1,
+        "stopCount": 3,
+        "observationHotspotCount": 2,
+        "infoHotspotCount": 1,
+        "exitCount": 1
+      }
+    },
+    {
+      "id": "01a21e24-2738-738f-8406-f941a3a446ea",
+      "sortIndex": 1,
+      "caption": {
+        "en": "Lobby elevator",
+        "tr": "Lobi asansörü"
+      },
+      "checkpoint": {
+        "id": "0f1e17ee-c8c9-8a7e-8840-8b27c9a73d6d",
+        "type": "elevator",
+        "name": "L1 Lobby elevator"
+      },
+      "floorLabel": "Ground floor",
+      "projection": "flat",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "horizontalFovDeg": null,
+      "northOffsetDeg": null,
+      "media": {
+        "mediaId": "01a21e24-2683-7661-9de4-6dd3f33d62fd",
+        "url": "/v1/media/01a21e24-2683-7661-9de4-6dd3f33d62fd/content?v=display&exp=1795804273&sig=RHORbS4IQNgCkQ3zdaaMeA_VEEwzo-s5B-E-XKsMx7Y",
+        "thumbnailUrl": "/v1/media/01a21e24-2683-7661-9de4-6dd3f33d62fd/content?v=thumb&exp=1795804273&sig=lcPbWjU15mZ88-krXfAW45KPzL_4e0FygMD7_BDQKvM",
+        "width": 1536,
+        "height": 2048,
+        "expiresAt": "2026-11-27T18:31:13.000Z"
+      },
+      "hotspots": [
+        {
+          "id": "01a21e24-2861-7ab1-9967-86f063cdb82f",
+          "kind": "observation",
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5,
+            "kind": "image"
+          },
+          "label": null,
+          "observation": {
+            "id": "01a21e24-2529-7949-a186-a34ad6a3bfce",
+            "featureType": "elevator",
+            "attributes": {
+              "status": "operational"
+            },
+            "checkpointId": "0f1e17ee-c8c9-8a7e-8840-8b27c9a73d6d",
+            "verificationLevel": "contributor_confirmed",
+            "publicationState": "published",
+            "observedAt": "2026-11-27T17:53:35.017Z",
+            "publishedAt": "2026-11-27T17:53:35.067Z",
+            "isFixture": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": "01a21e24-2815-7a30-a73e-14137c645278",
+          "toNodeId": "01a21e24-2667-7b3e-a1d6-6f1dfad92ed3",
+          "label": {
+            "en": "Back to the entrance",
+            "tr": "Girişe dön"
+          },
+          "anchor": {
+            "x": 0.15,
+            "y": 0.6,
+            "kind": "image"
+          },
+          "checkpointConnectionId": null,
+          "connectionMode": null
+        },
+        {
+          "id": "01a21e24-2820-7b07-a056-48e83517797f",
+          "toNodeId": "01a21e24-27f2-7848-b67d-f5907236feda",
+          "label": {
+            "en": "To the corridor",
+            "tr": "Koridora"
+          },
+          "anchor": {
+            "x": 0.85,
+            "y": 0.6,
+            "kind": "image"
+          },
+          "checkpointConnectionId": null,
+          "connectionMode": null
+        }
+      ],
+      "summary": {
+        "stopNumber": 2,
+        "stopCount": 3,
+        "observationHotspotCount": 1,
+        "infoHotspotCount": 0,
+        "exitCount": 2
+      }
+    },
+    {
+      "id": "01a21e24-27f2-7848-b67d-f5907236feda",
+      "sortIndex": 2,
+      "caption": {
+        "en": "Ground-floor corridor",
+        "tr": "Zemin kat koridoru"
+      },
+      "checkpoint": {
+        "id": "ca648c19-d16b-88ba-a1c2-4ebba838640b",
+        "type": "corridor",
+        "name": "C1 Ground-floor corridor"
+      },
+      "floorLabel": "Ground floor",
+      "projection": "flat",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "horizontalFovDeg": null,
+      "northOffsetDeg": null,
+      "media": {
+        "mediaId": "01a21e24-2742-7d1b-b3ce-22a867be6064",
+        "url": "/v1/media/01a21e24-2742-7d1b-b3ce-22a867be6064/content?v=display&exp=1795804273&sig=8ifx9wzv3iIeSMjT_uaGHWOqsPNalyJN3ycaj2laet4",
+        "thumbnailUrl": "/v1/media/01a21e24-2742-7d1b-b3ce-22a867be6064/content?v=thumb&exp=1795804273&sig=Aq6IK4kKN4tG1SjW-uPT14HYYtEz3X4LvmLaOq_5dKg",
+        "width": 1536,
+        "height": 2048,
+        "expiresAt": "2026-11-27T18:31:13.000Z"
+      },
+      "hotspots": [
+        {
+          "id": "01a21e24-286d-71ec-8bec-2c13dab4f07e",
+          "kind": "observation",
+          "anchor": {
+            "x": 0.4,
+            "y": 0.8,
+            "kind": "image"
+          },
+          "label": null,
+          "observation": {
+            "id": "01a21e24-2547-72cc-8469-796d3877eb83",
+            "featureType": "surface",
+            "attributes": {
+              "condition": "firm_even"
+            },
+            "checkpointId": "ca648c19-d16b-88ba-a1c2-4ebba838640b",
+            "verificationLevel": "contributor_confirmed",
+            "publicationState": "published",
+            "observedAt": "2026-11-27T17:53:35.047Z",
+            "publishedAt": "2026-11-27T17:53:35.067Z",
+            "isFixture": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": "01a21e24-282d-70dd-a829-1212837385a8",
+          "toNodeId": "01a21e24-2738-738f-8406-f941a3a446ea",
+          "label": {
+            "en": "Back to the elevator",
+            "tr": "Asansöre dön"
+          },
+          "anchor": {
+            "x": 0.2,
+            "y": 0.55,
+            "kind": "image"
+          },
+          "checkpointConnectionId": null,
+          "connectionMode": null
+        }
+      ],
+      "summary": {
+        "stopNumber": 3,
+        "stopCount": 3,
+        "observationHotspotCount": 1,
+        "infoHotspotCount": 0,
+        "exitCount": 1
+      }
+    }
+  ]
+}

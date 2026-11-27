@@ -88,6 +88,33 @@ struct TourMappingTests {
         #expect(transport.count("createGuestSession") == 1)
     }
 
+    @Test("Recorded fixture tour (Phase 04 API on :3340, 2026-11-27) decodes and maps completely")
+    func recordedDetail() async throws {
+        let body = try Recorded.data("tour-detail.recorded")
+        let (tours, _) = makeTours { op, _, _ in
+            op == "createGuestSession" ? (201, json, Recorded.guestSession(access: "a1")) : (200, json, body)
+        }
+        let tour = try await tours.tour(id: UUID(uuidString: "01a21e24-2582-78f0-823c-4607c9c70d45")!)
+        #expect(tour.isFixture, "the recorded tour is the labelled FX-01 fixture")
+        #expect(tour.kind == .photoWalkthrough)
+        #expect(tour.nodes.count == 3)
+        #expect(tour.nodes.map(\.summary.stopNumber) == [1, 2, 3])
+        #expect(tour.nodes.flatMap(\.hotspots).count == 5)
+        #expect(tour.nodes.flatMap(\.links).count == 4)
+        for node in tour.nodes {
+            #expect(node.summary.exitCount == node.links.count)
+            #expect(node.summary.observationHotspotCount == node.hotspots.filter { $0.kind == .observation }.count)
+            #expect(node.hotspots.compactMap(\.observation).allSatisfy { $0.isFixture && $0.publicationState == "published" })
+            for link in node.links { #expect(tour.node(id: link.toNodeID) != nil) }
+            guard case .remote(let url, _, _, _) = node.image else {
+                Issue.record("expected a remote image")
+                continue
+            }
+            #expect(url.absoluteString.hasPrefix("http://127.0.0.1:3310/v1/media/"))
+            #expect(url.query?.contains("sig=") == true)
+        }
+    }
+
     @Test("TourList decodes and maps every summary")
     func list() async throws {
         let body = try Recorded.data("tour-list.handwritten")
