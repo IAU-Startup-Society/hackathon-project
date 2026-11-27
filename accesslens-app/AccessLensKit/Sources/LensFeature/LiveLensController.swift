@@ -72,6 +72,7 @@ public final class LiveLensController {
     @ObservationIgnored private var request: Task<Void, Never>?
     @ObservationIgnored private var baseConsentAllowed = false
     @ObservationIgnored private var alerted: [Int: TimeInterval] = [:]
+    @ObservationIgnored private var lastPassageBlocked: Bool?
     @ObservationIgnored private var lastAlertAt: TimeInterval = 0
     @ObservationIgnored private let haptic = UINotificationFeedbackGenerator()
     @ObservationIgnored private var engineResult: Result<SegmentationEngine, SegmentationError>?
@@ -101,6 +102,7 @@ public final class LiveLensController {
         spokenAlertsEnabled = defaults.object(forKey: Keys.spoken) as? Bool ?? false
         liveCloudConsent = LiveCloudConsent(rawValue: defaults.string(forKey: Keys.cloudConsent) ?? "") ?? .undecided
         showMeasurements = defaults.bool(forKey: Keys.measurements)
+        applyNeeds() // wheelchair default until a profile or a choice arrives
     }
 
     // MARK: Status
@@ -155,6 +157,7 @@ public final class LiveLensController {
         recorder?.close()
         recorder = nil
         alerted = [:]
+        lastPassageBlocked = nil
         if cloud == .analysing { cloud = .idle }
     }
 
@@ -203,9 +206,18 @@ public final class LiveLensController {
     // MARK: Needs
 
     public func setProfile(_ body: NeedsProfileBody?, name: String?) {
-        profileNeeds = body.map { MobilityNeeds(profile: $0, name: name) } ?? .unspecified
+        // Readable label: the template a profile was made from ("Manual wheelchair"), else the profile's own name.
+        let label = body.flatMap { b in b.template.flatMap { $0 == .custom ? nil : LiveText.templateName($0) } } ?? name
+        profileNeeds = body.map { MobilityNeeds(profile: $0, name: label) } ?? .unspecified
+        hasActiveProfile = body != nil
         applyNeeds()
     }
+
+    /// Whether the person has an active AccessDNA profile (else Lens assesses for the wheelchair default).
+    public private(set) var hasActiveProfile = false
+    /// Path first: with no profile and no choice, Lens assesses for a manual wheelchair (template defaults, labelled
+    /// "default" — nothing is assumed about the person's own device or body).
+    public var usesWheelchairDefault: Bool { overrideTemplate == nil && !hasActiveProfile }
 
     /// "Assess for…" in Lens: a template's defaults (editable in Me → profiles), or nil for the active profile.
     public func setOverride(_ key: ProfileTemplateKey?) {
@@ -214,7 +226,9 @@ public final class LiveLensController {
     }
 
     private func applyNeeds() {
-        if let key = overrideTemplate {
+        if usesWheelchairDefault {
+            pipeline.needs = MobilityNeeds(profile: ProfileTemplate.template(.manualWheelchair).makeBody(), name: L("Wheelchair (default)"))
+        } else if let key = overrideTemplate {
             pipeline.needs = MobilityNeeds(profile: ProfileTemplate.template(key).makeBody(), name: LiveText.templateName(key))
         } else {
             pipeline.needs = profileNeeds
@@ -327,6 +341,23 @@ public final class LiveLensController {
     private func alertIfNeeded() {
         guard !isPaused, hapticsEnabled || spokenAlertsEnabled else { return }
         let now = ProcessInfo.processInfo.systemUptime
+        // Path first: one notice when the passage state changes in a way that matters (candidate ↔ blocked), at most
+        // every 4 s — never every frame.
+        let blocked: Bool? = switch pipeline.passage {
+        case .candidate: false
+        case .blocked: true
+        default: nil
+        }
+        if let blocked, blocked != lastPassageBlocked, now - lastAlertAt >= 4 {
+            let wasKnown = lastPassageBlocked != nil
+            lastPassageBlocked = blocked
+            if wasKnown || blocked {
+                lastAlertAt = now
+                if hapticsEnabled { haptic.notificationOccurred(blocked ? .warning : .success) }
+                if spokenAlertsEnabled { announce(PassageSummary.make(pipeline.passage, status: status, needs: needs).title) }
+                return
+            }
+        }
         guard now - lastAlertAt >= 4 else { return }
         let fresh = pipeline.items.first { item in
             item.track.assessment?.state == .observedObstruction && (alerted[item.id].map { now - $0 > 20 } ?? true)

@@ -12,7 +12,7 @@ xcrun coremlcompiler compile "$app/AccessLens/LiveModels/DETRResnet50SemanticSeg
 swiftc -emit-library -emit-module -module-name Domain -parse-as-library -o "$out/libDomain.dylib" \
   -emit-module-path "$out/Domain.swiftmodule" "$src"/Domain/*.swift
 sk=$(ls "$src"/SpatialKit/SpatialKit.swift "$src"/SpatialKit/Geometry/*.swift "$src"/SpatialKit/Capture/UprightJPEGEncoder.swift \
-  "$src"/SpatialKit/Live/*.swift | grep -v LiveVisionPipeline)
+  "$src"/SpatialKit/Live/*.swift "$src"/SpatialKit/Path/*.swift | grep -v LiveVisionPipeline)
 # shellcheck disable=SC2086
 swiftc -emit-library -emit-module -module-name SpatialKit -parse-as-library -I "$out" -L "$out" -lDomain \
   -o "$out/libSpatialKit.dylib" -emit-module-path "$out/SpatialKit.swiftmodule" $sk

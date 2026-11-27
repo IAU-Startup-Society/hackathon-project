@@ -54,11 +54,20 @@ struct LiveLensControllerTests {
 
     @Test func profileAndOverrideDriveTheNeeds() {
         let c = make(freshDefaults())
+        // Path first: no profile → wheelchair default (labelled default), step-free required.
+        #expect(c.usesWheelchairDefault && c.needs.stepFreeRequired && c.needs.profileName != nil)
         c.setProfile(ProfileTemplate.template(.cane).makeBody(), name: "Dad")
-        #expect(c.needs.profileName == "Dad" && !c.needs.stepFreeRequired)
+        // The chip shows the readable template name, not the profile's own name.
+        let caneLabel = c.needs.profileName
+        #expect(caneLabel != nil && caneLabel != "Dad" && !c.needs.stepFreeRequired && !c.usesWheelchairDefault)
         c.setOverride(.manualWheelchair)
         #expect(c.needs.stepFreeRequired)
         c.setOverride(nil)
+        #expect(c.needs.profileName == caneLabel)
+        // A custom profile keeps its own name.
+        var custom = ProfileTemplate.template(.cane).makeBody()
+        custom.templateKey = ProfileTemplateKey.custom.rawValue
+        c.setProfile(custom, name: "Dad")
         #expect(c.needs.profileName == "Dad")
     }
 

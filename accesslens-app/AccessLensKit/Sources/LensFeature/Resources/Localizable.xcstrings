@@ -1,6 +1,102 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ (not your measurement)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (not your measurement)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (sizin ölçünüz değil)"
+          }
+        }
+      }
+    },
+    "%@ candidate ahead — %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ candidate ahead — %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önde olası %@ — %@"
+          }
+        }
+      }
+    },
+    "%@ candidate on the left — %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ candidate on the left — %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solda olası %@ — %@"
+          }
+        }
+      }
+    },
+    "%@ candidate on the right — %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ candidate on the right — %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağda olası %@ — %@"
+          }
+        }
+      }
+    },
+    "%@ candidate seen — %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ candidate seen — %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olası %@ görüldü — %@"
+          }
+        }
+      }
+    },
+    "%@ from your profile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ from your profile"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "profilinizden %@"
+          }
+        }
+      }
+    },
     "%@ in the estimated path": {
       "localizations": {
         "en": {
@@ -125,6 +221,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld görünen basamak"
+          }
+        }
+      }
+    },
+    "A doorway is visible ahead.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A doorway is visible ahead."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önde bir kapı görünüyor."
+          }
+        }
+      }
+    },
+    "A person is in the way at about %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A person is in the way at about %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık %@ ileride yolda biri var."
           }
         }
       }
@@ -399,6 +527,22 @@
         }
       }
     },
+    "Analysis width": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analysis width"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analiz genişliği"
+          }
+        }
+      }
+    },
     "Analyze a photo": {
       "localizations": {
         "tr": {
@@ -473,6 +617,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ için değerlendiriliyor"
+          }
+        }
+      }
+    },
+    "At about %@. Scan left and right for another way.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At about %@. Scan left and right for another way."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık %@ ileride. Başka bir yol için sağa ve sola bakın."
           }
         }
       }
@@ -789,6 +949,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fotoğraf seç"
+          }
+        }
+      }
+    },
+    "Choose whose needs the passage is checked for.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose whose needs the passage is checked for."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçişin kimin ihtiyaçlarına göre değerlendirileceğini seçin."
           }
         }
       }
@@ -1211,6 +1387,38 @@
         }
       }
     },
+    "Details": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntılar"
+          }
+        }
+      }
+    },
+    "Developer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Developer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geliştirici"
+          }
+        }
+      }
+    },
     "Digital level": {
       "localizations": {
         "tr": {
@@ -1267,6 +1475,38 @@
         }
       }
     },
+    "Doorway ahead — not checked": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doorway ahead — not checked"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önde kapı — kontrol edilmedi"
+          }
+        }
+      }
+    },
+    "Doorway at about %@ — its width and door are not checked.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doorway at about %@ — its width and door are not checked."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık %@ ileride kapı — genişliği ve kapının durumu kontrol edilmedi."
+          }
+        }
+      }
+    },
     "Edit": {
       "localizations": {
         "tr": {
@@ -1313,6 +1553,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yürüyen merdiven"
+          }
+        }
+      }
+    },
+    "Estimated floor plane (rough)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimated floor plane (rough)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahmini zemin düzlemi (kaba)"
           }
         }
       }
@@ -1399,6 +1655,134 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sağlam ve düz"
+          }
+        }
+      }
+    },
+    "Floor first seen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floor first seen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeminin ilk görüldüğü yer"
+          }
+        }
+      }
+    },
+    "Floor not seen further": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floor not seen further"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin daha ileride görülmüyor"
+          }
+        }
+      }
+    },
+    "Floor not visible": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floor not visible"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin görünmüyor"
+          }
+        }
+      }
+    },
+    "Floor plane found by ARKit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floor plane found by ARKit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ARKit'in bulduğu zemin düzlemi"
+          }
+        }
+      }
+    },
+    "Floor reference": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floor reference"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin referansı"
+          }
+        }
+      }
+    },
+    "Floor seen ahead": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floor seen ahead"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önde zemin görülüyor"
+          }
+        }
+      }
+    },
+    "Floor seen beyond %@. Width not verified.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floor seen beyond %@. Width not verified."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin %@ ötesine kadar görülüyor. Genişlik doğrulanmadı."
+          }
+        }
+      }
+    },
+    "Floor seen to about %@. Width not verified.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floor seen to about %@. Width not verified."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin yaklaşık %@ ileriye kadar görülüyor. Genişlik doğrulanmadı."
           }
         }
       }
@@ -1499,6 +1883,22 @@
         }
       }
     },
+    "Horizontal plane found by ARKit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horizontal plane found by ARKit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ARKit'in bulduğu yatay düzlem"
+          }
+        }
+      }
+    },
     "How did you measure?": {
       "localizations": {
         "tr": {
@@ -1551,6 +1951,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anladım"
+          }
+        }
+      }
+    },
+    "In or at the end of the passage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In or at the end of the passage"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçişte veya geçişin sonunda"
           }
         }
       }
@@ -1763,6 +2179,38 @@
         }
       }
     },
+    "Level change ahead": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level change ahead"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önde seviye farkı"
+          }
+        }
+      }
+    },
+    "Level change at about %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level change at about %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık %@ ileride seviye farkı."
+          }
+        }
+      }
+    },
     "Licence": {
       "localizations": {
         "en": {
@@ -1859,6 +2307,22 @@
         }
       }
     },
+    "Live observations are not saved. Use Capture for review to save something to a place.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live observations are not saved. Use Capture for review to save something to a place."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı gözlemler kaydedilmez. Bir yere kaydetmek için İnceleme için yakala'yı kullanın."
+          }
+        }
+      }
+    },
     "Live scanning unavailable": {
       "localizations": {
         "en": {
@@ -1871,6 +2335,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Canlı tarama kullanılamıyor"
+          }
+        }
+      }
+    },
+    "Looking for the floor…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for the floor…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin aranıyor…"
           }
         }
       }
@@ -1997,6 +2477,22 @@
         }
       }
     },
+    "May be several objects close together.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "May be several objects close together."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birbirine yakın birden fazla nesne olabilir."
+          }
+        }
+      }
+    },
     "Measurement added": {
       "localizations": {
         "tr": {
@@ -2057,6 +2553,22 @@
         }
       }
     },
+    "Move the phone slowly so the floor can be measured.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the phone slowly so the floor can be measured."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeminin ölçülebilmesi için telefonu yavaş hareket ettirin."
+          }
+        }
+      }
+    },
     "Move the phone slowly.": {
       "localizations": {
         "en": {
@@ -2069,6 +2581,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Telefonu yavaş hareket ettirin."
+          }
+        }
+      }
+    },
+    "Move the phone slowly. No passage is shown until tracking recovers.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the phone slowly. No passage is shown until tracking recovers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonu yavaş hareket ettirin. Takip düzelene kadar geçiş gösterilmez."
           }
         }
       }
@@ -2099,6 +2627,38 @@
         }
       }
     },
+    "Narrowest observed width": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Narrowest observed width"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gözlenen en dar genişlik"
+          }
+        }
+      }
+    },
+    "Narrows at about %@ — may be narrower than %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Narrows at about %@ — may be narrower than %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık %@ ileride daralıyor — %@ değerinden dar olabilir."
+          }
+        }
+      }
+    },
     "No": {
       "localizations": {
         "tr": {
@@ -2121,6 +2681,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bağlantı yok: cihaz içi algılama sürüyor; bulut açıklamaları duraklatıldı."
+          }
+        }
+      }
+    },
+    "No distances until the floor is measured.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No distances until the floor is measured."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin ölçülene kadar mesafe yok."
+          }
+        }
+      }
+    },
+    "No floor seen near you yet. Tilt the phone down a little.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No floor seen near you yet. Tilt the phone down a little."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakınınızda henüz zemin görülmedi. Telefonu biraz aşağı eğin."
+          }
+        }
+      }
+    },
+    "No passage analysis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No passage analysis"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçiş analizi yok"
           }
         }
       }
@@ -2391,6 +2999,22 @@
         }
       }
     },
+    "Nothing is analysed while paused.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is analysed while paused."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldığında hiçbir şey analiz edilmez."
+          }
+        }
+      }
+    },
     "Number of steps": {
       "localizations": {
         "tr": {
@@ -2413,6 +3037,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nesne"
+          }
+        }
+      }
+    },
+    "Observed candidate — not a verified route": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Observed candidate — not a verified route"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gözlenen olası geçiş — doğrulanmış rota değil"
           }
         }
       }
@@ -2539,6 +3179,22 @@
         }
       }
     },
+    "On-device floor analysis is not available on this phone or build.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device floor analysis is not available on this phone or build."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonda veya sürümde cihaz içi zemin analizi kullanılamıyor."
+          }
+        }
+      }
+    },
     "On-device model": {
       "localizations": {
         "en": {
@@ -2613,6 +3269,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Açılışı belirsiz"
+          }
+        }
+      }
+    },
+    "Opens details": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens details"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntıları açar"
           }
         }
       }
@@ -2801,6 +3473,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taramayı duraklat"
+          }
+        }
+      }
+    },
+    "Paused": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı"
           }
         }
       }
@@ -2999,6 +3687,38 @@
         }
       }
     },
+    "Point the camera at the floor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Point the camera at the floor"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamerayı zemine doğrultun"
+          }
+        }
+      }
+    },
+    "Point the camera at the floor ahead.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Point the camera at the floor ahead."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamerayı öndeki zemine doğrultun."
+          }
+        }
+      }
+    },
     "Position judged from the image only; distance unknown.": {
       "localizations": {
         "en": {
@@ -3043,6 +3763,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Konum zeminden kabaca tahmin edildi."
+          }
+        }
+      }
+    },
+    "Possible passage ahead": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Possible passage ahead"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önde olası geçiş"
+          }
+        }
+      }
+    },
+    "Possible passage ahead, bending left": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Possible passage ahead, bending left"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önde olası geçiş, sola kıvrılıyor"
+          }
+        }
+      }
+    },
+    "Possible passage ahead, bending right": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Possible passage ahead, bending right"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önde olası geçiş, sağa kıvrılıyor"
+          }
+        }
+      }
+    },
+    "Possibly helpful features": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Possibly helpful features"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı olabilecek özellikler"
           }
         }
       }
@@ -3243,6 +4027,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taramayı sürdür"
+          }
+        }
+      }
+    },
+    "Review (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review (%lld)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İncele (%lld)"
           }
         }
       }
@@ -3551,6 +4351,54 @@
         }
       }
     },
+    "Someone is in the way": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone is in the way"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yolda biri var"
+          }
+        }
+      }
+    },
+    "Something stands in the way at about %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something stands in the way at about %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık %@ ileride yolda bir şey duruyor."
+          }
+        }
+      }
+    },
+    "Something stands on the floor ahead.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something stands on the floor ahead."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önde zeminde bir şey duruyor."
+          }
+        }
+      }
+    },
     "Something went wrong. Try again or add features manually.": {
       "localizations": {
         "tr": {
@@ -3577,12 +4425,76 @@
         }
       }
     },
+    "Speak changes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speak changes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklikleri sesli söyle"
+          }
+        }
+      }
+    },
     "Stairs": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Merdiven"
+          }
+        }
+      }
+    },
+    "Stairs ahead — not step-free": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stairs ahead — not step-free"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önde merdiven — basamaksız değil"
+          }
+        }
+      }
+    },
+    "Stairs are visible ahead.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stairs are visible ahead."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önde merdiven görünüyor."
+          }
+        }
+      }
+    },
+    "Stairs at about %@ — not step-free.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stairs at about %@ — not step-free."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık %@ ileride merdiven — basamaksız değil."
           }
         }
       }
@@ -3665,6 +4577,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zemin"
+          }
+        }
+      }
+    },
+    "Switch to photo mode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch to photo mode"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf moduna geç"
           }
         }
       }
@@ -3815,6 +4743,22 @@
         }
       }
     },
+    "The way ahead is blocked": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The way ahead is blocked"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önündeki yol kapalı"
+          }
+        }
+      }
+    },
     "Then tap the feature in the camera view.": {
       "localizations": {
         "tr": {
@@ -3871,6 +4815,22 @@
         }
       }
     },
+    "This is a passage the camera observed, not a verified route. It stops where the floor is not seen. Nothing flagged does not mean the way is clear. Stop in a safe place before checking.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a passage the camera observed, not a verified route. It stops where the floor is not seen. Nothing flagged does not mean the way is clear. Stop in a safe place before checking."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, kameranın gözlediği bir geçiştir, doğrulanmış bir rota değildir. Zeminin görülmediği yerde biter. Bir şey işaretlenmemesi yolun açık olduğu anlamına gelmez. Kontrol etmeden önce güvenli bir yerde durun."
+          }
+        }
+      }
+    },
     "This photo doesn't seem to show a place to check.": {
       "localizations": {
         "tr": {
@@ -3897,6 +4857,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eşik yüksekliği"
+          }
+        }
+      }
+    },
+    "Tilt the camera down toward the floor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilt the camera down toward the floor."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamerayı zemine doğru eğin."
           }
         }
       }
@@ -3951,6 +4927,22 @@
         }
       }
     },
+    "Too narrow ahead for %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too narrow ahead for %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önü %@ için fazla dar"
+          }
+        }
+      }
+    },
     "Tracking is limited.": {
       "localizations": {
         "en": {
@@ -3963,6 +4955,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Takip sınırlı."
+          }
+        }
+      }
+    },
+    "Tracking limited": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracking limited"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takip sınırlı"
           }
         }
       }
@@ -4109,6 +5117,22 @@
         }
       }
     },
+    "Vibrate when the way is blocked": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibrate when the way is blocked"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yol kapanınca titreşim"
+          }
+        }
+      }
+    },
     "Visibility not stated": {
       "localizations": {
         "tr": {
@@ -4247,6 +5271,22 @@
         }
       }
     },
+    "Wheelchair (default)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wheelchair (default)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekerlekli sandalye (varsayılan)"
+          }
+        }
+      }
+    },
     "When you tap Capture for review, that one photo is sent to AccessLens and processed by %@ (an AI service) to suggest features. Nothing is published unless you choose to. Faces should not appear in the photo.": {
       "localizations": {
         "en": {
@@ -4335,6 +5375,22 @@
         }
       }
     },
+    "about %@ ahead": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "about %@ ahead"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yaklaşık %@ ileride"
+          }
+        }
+      }
+    },
     "about %@ m": {
       "localizations": {
         "en": {
@@ -4347,6 +5403,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "yaklaşık %@ m"
+          }
+        }
+      }
+    },
+    "about %lld cm (camera estimate, not a measurement)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "about %lld cm (camera estimate, not a measurement)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yaklaşık %lld cm (kamera tahmini, ölçüm değil)"
           }
         }
       }
@@ -4461,6 +5533,22 @@
         }
       }
     },
+    "not verified": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not verified"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "doğrulanmadı"
+          }
+        }
+      }
+    },
     "outside the estimated path": {
       "localizations": {
         "en": {
@@ -4519,12 +5607,44 @@
         }
       }
     },
+    "slope and width not verified": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "slope and width not verified"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "eğim ve genişlik doğrulanmadı"
+          }
+        }
+      }
+    },
     "steps": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "basamak"
+          }
+        }
+      }
+    },
+    "whether it works is not verified": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "whether it works is not verified"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "çalışıp çalışmadığı doğrulanmadı"
           }
         }
       }

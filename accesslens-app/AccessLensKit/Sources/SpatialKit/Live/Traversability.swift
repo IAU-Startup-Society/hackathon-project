@@ -194,6 +194,8 @@ public enum AssessmentReason: String, Sendable, Hashable, CaseIterable {
     case cloudSaysInWalkway, cloudSaysAtEdge, cloudSaysAwayFromWalkway, cloudSaysPositive
     case metricFromPlane, roughMetricFromEstimatedPlane, imageOnly, notOnFloor
     case clearanceNotMeasured, directionFromCameraOnly, trackingLimited, notYetConfirmed
+    /// Path first (docs/path-first/05 §2.4): judged against the observed candidate passage.
+    case inObservedPassage, endsObservedPassage, outsideObservedPassage
 }
 
 public struct Assessment: Sendable, Equatable {
@@ -217,11 +219,15 @@ public struct TraversabilityInput: Sendable, Equatable {
     /// The track has been seen in enough frames to be shown as solid.
     public var confirmed: Bool
     public var trackingNormal: Bool
+    /// Relation to the observed candidate passage, when one exists. Replaces the camera-heading corridor band:
+    /// objects beside the passage are quiet, objects that end it are relevant.
+    public var passageRelation: PassageRelation?
 
     public init(
         objectClass: LiveObjectClass, ground: GroundRelation?, footprint: GroundFootprint?, floorContact: Double,
-        semantic: SemanticHint?, confirmed: Bool, trackingNormal: Bool
+        semantic: SemanticHint?, confirmed: Bool, trackingNormal: Bool, passageRelation: PassageRelation? = nil
     ) {
+        self.passageRelation = passageRelation
         self.objectClass = objectClass
         self.ground = ground
         self.footprint = footprint
@@ -319,6 +325,15 @@ public struct TraversabilityEngine: Sendable {
                 case (.unknown, .away), (.atEdge, .away): relation = .outside
                 default: break
                 }
+            }
+        }
+
+        // Path first: the observed passage decides relevance when there is one (no "edge of the heading band" amber).
+        if let pr = input.passageRelation {
+            switch pr {
+            case .inPassage: relation = .inPath; reasons.append(.inObservedPassage)
+            case .endsPassage: relation = .inPath; reasons.append(.endsObservedPassage)
+            case .outside: relation = .outside; reasons.append(.outsideObservedPassage)
             }
         }
 

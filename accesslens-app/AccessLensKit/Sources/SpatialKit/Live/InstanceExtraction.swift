@@ -83,6 +83,16 @@ public struct SegmentedInstance: Sendable, Equatable {
     public let footprint: GroundFootprint
     /// Region touches the image border (partially out of frame).
     public let touchesBorder: Bool
+    /// Separate runs of columns where the region meets the floor (path-first audit, docs/path-first/01 §3): a
+    /// semantic model returns touching chairs as one region, so two or more runs mean "possibly several objects".
+    /// Never used to invent separate outlines.
+    public var contactRuns: Int = 0
+
+    /// Possibly more than one chair merged into one region (semantic segmentation has no instances): separate bases
+    /// on the floor *and* a region much wider than tall. A hedge for the details text only — never a count.
+    public var mayBeGroup: Bool {
+        objectClass == .chair && contactRuns >= 2 && rect.width >= 1.6 * rect.height
+    }
 
     public var rect: UprightRect { mask.rect }
     /// Area as a fraction of the image.
@@ -100,8 +110,12 @@ public struct InstanceExtractor: Sendable {
     public var unknownMaxExtent: Double = 0.6
     /// Pixels searched below a region's bottom edge for walkable ground.
     public var contactSearchDepth = 3
-    /// Same-label fragments closer than this (fraction of the image) are merged into one object.
+    /// Same-label fragments closer than this (fraction of the image) are merged into one object — only when they
+    /// are stacked vertically (an object cut by a horizontal occluder such as a table edge). Side-by-side fragments
+    /// are usually separate objects (two chairs) and are no longer merged (path-first audit, IMG_7165).
     public var mergeGap = 0.02
+    /// Minimum horizontal overlap (share of the narrower fragment's width) for a merge.
+    public var mergeMinHorizontalOverlap = 0.5
 
     public init(labelMap: SegmentationLabelMap) {
         self.labelMap = labelMap
@@ -160,7 +174,17 @@ public struct InstanceExtractor: Sendable {
             outer: for i in comps.indices {
                 for j in comps.indices where j > i && comps[j].label == comps[i].label {
                     let a = comps[i], b = comps[j]
-                    if a.minX - gx <= b.maxX, b.minX - gx <= a.maxX, a.minY - gy <= b.maxY, b.minY - gy <= a.maxY {
+                    let overlapX = min(a.maxX, b.maxX) - max(a.minX, b.minX) + 1
+                    let narrower = min(a.maxX - a.minX + 1, b.maxX - b.minX + 1)
+                    let overlapY = min(a.maxY, b.maxY) - max(a.minY, b.minY) + 1
+                    let shorter = min(a.maxY - a.minY + 1, b.maxY - b.minY + 1)
+                    // Stacked (cut by a horizontal occluder), or side by side across a hair-thin vertical occluder
+                    // with the same vertical extent and the same floor line (one object behind a door frame).
+                    let stacked = Double(overlapX) >= mergeMinHorizontalOverlap * Double(narrower)
+                    let sameObjectBehindFrame = overlapX >= -max(1, gx / 2) && Double(overlapY) >= 0.8 * Double(shorter)
+                        && abs(a.maxY - b.maxY) <= max(1, gy / 2)
+                    if a.minX - gx <= b.maxX, b.minX - gx <= a.maxX, a.minY - gy <= b.maxY, b.minY - gy <= a.maxY,
+                       mergeMinHorizontalOverlap <= 0 || stacked || sameObjectBehindFrame {
                         comps[i].pixels += b.pixels
                         comps[i].minX = min(a.minX, b.minX); comps[i].maxX = max(a.maxX, b.maxX)
                         comps[i].minY = min(a.minY, b.minY); comps[i].maxY = max(a.maxY, b.maxY)
@@ -190,13 +214,27 @@ public struct InstanceExtractor: Sendable {
                 if y > bottoms[x] { bottoms[x] = y }
             }
             var edgeColumns = 0, contactColumns = 0
-            for (i, by) in bottoms.enumerated() where by >= 0 {
-                edgeColumns += 1
-                let x = minX + i
-                var y = by + 1
-                while y < min(h, by + 1 + contactSearchDepth) {
-                    if walkable[Int(map.at(x, y))] { contactColumns += 1; break }
-                    y += 1
+            var runs = 0, inRun = false, gap = 0
+            let footLineForRuns = maxY - max(1, bh / 4)
+            for (i, by) in bottoms.enumerated() {
+                var contact = false
+                if by >= 0 {
+                    edgeColumns += 1
+                    let x = minX + i
+                    var y = by + 1
+                    while y < min(h, by + 1 + contactSearchDepth) {
+                        if walkable[Int(map.at(x, y))] { contactColumns += 1; contact = true; break }
+                        y += 1
+                    }
+                }
+                // Count runs of columns that meet the floor at the foot line, separated by ≥ ~2 % of the image width.
+                if contact && by >= footLineForRuns {
+                    if !inRun && (runs == 0 || gap >= max(2, w / 50)) { runs += 1 }
+                    inRun = true
+                    gap = 0
+                } else {
+                    inRun = false
+                    gap += 1
                 }
             }
             let floorContact = edgeColumns > 0 ? Double(contactColumns) / Double(edgeColumns) : 0
@@ -220,11 +258,13 @@ public struct InstanceExtractor: Sendable {
             let right = toNorm(minX + fr, bottoms[fr] < 0 ? maxY : bottoms[fr])
             let center = UprightPoint((left.x + right.x) / 2, Double(maxY + 1) / Double(h))
 
-            out.append(SegmentedInstance(
+            var instance = SegmentedInstance(
                 objectClass: cls, label: labelMap.label(of: label), classIndex: label, mask: mask,
                 floorContact: floorContact, footprint: GroundFootprint(left: left, right: right, center: center),
                 touchesBorder: touchesBorder
-            ))
+            )
+            instance.contactRuns = runs
+            out.append(instance)
         }
         return out.sorted { $0.mask.pixelCount > $1.mask.pixelCount }
     }

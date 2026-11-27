@@ -43,6 +43,7 @@ struct LensContent<CaptureFlow: View>: View {
     @State private var trayPresented = false
     @State private var addPresented = false
     @State private var cameraDenied = false
+    @State private var detailsPresented = false
     @Environment(\.scenePhase) private var scenePhase
     // Live 2.0: continuous scanning (docs/live-2). Created for AR mode once onboarding is done.
     @State private var live: LiveLensController?
@@ -58,10 +59,16 @@ struct LensContent<CaptureFlow: View>: View {
                 PhotoStage(model: model)
             }
             VStack(spacing: Spacing.s) {
-                topBar
-                if let live, model.mode == .ar { LiveStatusRow(live: live) }
+                // Path first (docs/path-first/03 §2): one top bar, one bottom card, details on demand.
+                if let live, model.mode == .ar, let ar = model.camera as? ARLensCamera {
+                    PathTopBar(live: live, model: model, restartTracking: { ar.controller.reset() }, showDetails: { detailsPresented = true })
+                } else {
+                    topBar
+                }
                 Spacer()
-                if let live, model.mode == .ar, model.placingFindingID == nil { LiveSummary(live: live) }
+                if let live, model.mode == .ar, model.placingFindingID == nil {
+                    PassageCard(live: live, showDetails: { detailsPresented = true })
+                }
                 statusArea
                 bottomBar
             }
@@ -111,6 +118,13 @@ struct LensContent<CaptureFlow: View>: View {
                 .presentationBackground(Color(uiColor: .systemGroupedBackground))
         }
         .sheet(isPresented: $addPresented) { AddFeatureSheet(model: model) }
+        .sheet(isPresented: $detailsPresented) {
+            if let live {
+                PassageDetailsSheet(live: live)
+                    .presentationDetents([.medium, .large])
+                    .presentationBackground(Color(uiColor: .systemGroupedBackground))
+            }
+        }
     }
 
     // MARK: Live 2.0
@@ -213,7 +227,8 @@ struct LensContent<CaptureFlow: View>: View {
 
     private var bottomBar: some View {
         VStack(spacing: Spacing.s) {
-            if model.camera.supportsAnchoring {
+            // In live AR mode the photo switch lives in the options menu (fewer controls over the camera).
+            if model.camera.supportsAnchoring, !(model.mode == .ar && live != nil) {
                 Picker(L("Mode"), selection: Binding(get: { model.mode }, set: { model.setMode($0) })) {
                     Text(L("AR")).tag(LensModel.Mode.ar)
                     Text(L("Photo")).tag(LensModel.Mode.photo)
@@ -226,7 +241,8 @@ struct LensContent<CaptureFlow: View>: View {
                 Button { trayPresented = true } label: {
                     VStack(spacing: 2) {
                         Image(systemName: "list.bullet.rectangle").font(.title2)
-                        Text(L("Findings (\(model.findingCount))")).font(.caption.weight(.semibold))
+                        // Saved/captured items for review — not the live observations on the camera.
+                        Text(L("Review (\(model.findingCount))")).font(.caption.weight(.semibold))
                     }
                     .frame(minWidth: 76, minHeight: 56)
                     .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Radius.card))

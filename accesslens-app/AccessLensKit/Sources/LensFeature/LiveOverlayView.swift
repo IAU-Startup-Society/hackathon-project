@@ -1,3 +1,5 @@
+import DesignSystem
+import simd
 import SpatialKit
 import SwiftUI
 import UIKit
@@ -21,23 +23,28 @@ struct LiveOverlay: UIViewRepresentable {
     static func dismantleUIView(_ view: LiveOverlayUIView, coordinator: ()) {}
 }
 
-/// Core Animation renderer (docs/live-2/phases/phase-03). No per-pixel views, no SwiftUI re-layout per frame:
-/// - one `CALayer` whose contents is the RGBA mask of all drawn objects at model resolution, transformed into the view
-///   with the rotation-compensated projection (linear filtering gives smooth edges);
-/// - one `CAShapeLayer` per style for outlines (solid red = in the path, dashed amber = possible, green = may help,
-///   dashed grey = unclear / approximate);
-/// - a few small label views.
-/// A camera-aligned 2D overlay — not a 3D mesh, and labelled as such in the docs.
+/// Core Animation renderer — path first (docs/path-first/03 §3, founder feedback 2026-11-28: "one general indicator
+/// instead of painting the whole area"). By default it draws only:
+/// - the **observed candidate passage** as one thin dashed line on the floor (world-anchored, re-projected every AR
+///   frame), ending in a short stop bar whose colour/shape says why it stops;
+/// - at most **one** relevant object: a line along where it meets the floor, plus a short name.
+/// No filled masks, no outlines of furniture beside the passage, no cloud boxes. The developer view
+/// ("Show objects outside the path") still draws masks, outlines and approximate cloud boxes for diagnosis.
 final class LiveOverlayUIView: UIView {
     var highContrast = false
 
+    // Path first (default).
+    private let passageGlow = CAShapeLayer()
+    private let passageLine = CAShapeLayer()
+    private let endBar = CAShapeLayer()
+    private let footprintLayer = CAShapeLayer()
+    private let footprintPotential = CAShapeLayer()
+    private let label = LabelPill()
+    // Developer view.
     private let maskLayer = CALayer()
     private var outlineLayers: [OverlayStyle: CAShapeLayer] = [:]
     private let approximateLayer = CAShapeLayer()
-    /// Objects missed in the latest inference: one faint outline, then gone (fade-out, never a stale filled mask).
     private let fadingLayer = CAShapeLayer()
-    private var labels: [Int: LabelPill] = [:]
-    private var approxLabels: [UUID: LabelPill] = [:]
     private var generation = -1
     private var mapSize = PixelSize(width: 1, height: 1)
 
@@ -48,13 +55,11 @@ final class LiveOverlayUIView: UIView {
         maskLayer.anchorPoint = .zero
         maskLayer.position = .zero
         maskLayer.magnificationFilter = .linear
-        maskLayer.minificationFilter = .linear
         layer.addSublayer(maskLayer)
         for style in [OverlayStyle.neutral, .unknown, .positive, .potential, .obstruction] {
             let l = CAShapeLayer()
             l.fillColor = nil
             l.lineJoin = .round
-            l.lineCap = .round
             layer.addSublayer(l)
             outlineLayers[style] = l
         }
@@ -65,8 +70,29 @@ final class LiveOverlayUIView: UIView {
         fadingLayer.lineDashPattern = [4, 4]
         fadingLayer.strokeColor = UIColor.white.cgColor
         fadingLayer.opacity = 0.35
-        layer.insertSublayer(fadingLayer, above: maskLayer)
-        accessibilityElementsHidden = true // the summary panel carries the same information for VoiceOver
+        layer.addSublayer(fadingLayer)
+
+        let lime = UIColor(Color.al.brand)
+        for l in [passageGlow, passageLine, endBar, footprintLayer, footprintPotential] {
+            l.fillColor = nil
+            l.lineCap = .round
+            l.lineJoin = .round
+            l.shadowColor = UIColor.black.cgColor
+            l.shadowOpacity = 0.5
+            l.shadowRadius = 2
+            l.shadowOffset = .zero
+            layer.addSublayer(l)
+        }
+        passageGlow.strokeColor = lime.withAlphaComponent(0.22).cgColor
+        passageGlow.shadowOpacity = 0
+        passageLine.strokeColor = lime.cgColor
+        passageLine.lineDashPattern = [10, 9]
+        footprintLayer.strokeColor = UIColor.systemRed.cgColor
+        footprintPotential.strokeColor = UIColor.systemOrange.cgColor
+        footprintPotential.lineDashPattern = [6, 5]
+        label.isHidden = true
+        addSubview(label)
+        accessibilityElementsHidden = true // the bottom card carries the same information for VoiceOver
     }
 
     @available(*, unavailable)
@@ -76,7 +102,86 @@ final class LiveOverlayUIView: UIView {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         defer { CATransaction.commit() }
+        drawPassage(frame)
+        drawRelevantObject(frame)
+        drawDiagnostics(frame)
+    }
 
+    // MARK: Passage — one line on the floor
+
+    private func drawPassage(_ frame: LiveRenderFrame) {
+        guard let p = frame.passage.passage, let ground = frame.ground, p.points.count > 1 else {
+            passageLine.path = nil; passageGlow.path = nil; endBar.path = nil
+            return
+        }
+        let line = CGMutablePath()
+        for piece in ground.projectPolyline(p.points) { line.addLines(between: piece) }
+        passageLine.path = line
+        passageGlow.path = line
+        passageLine.lineWidth = highContrast ? 5 : 3.5
+        passageGlow.lineWidth = highContrast ? 18 : 14
+
+        // Stop bar across the end, as wide as the analysis width.
+        let n = p.points.count
+        let a = p.points[n - 2], b = p.points[n - 1]
+        var d = SIMD3<Float>(b.x - a.x, 0, b.z - a.z)
+        let len = simd_length(d)
+        d = len > 1e-4 ? d / len : SIMD3(0, 0, -1)
+        let right = SIMD3<Float>(-d.z, 0, d.x)
+        let h = p.halfWidths.last ?? 0.45
+        let bar = CGMutablePath()
+        for piece in ground.projectPolyline([b - right * h, b + right * h]) { bar.addLines(between: piece) }
+        endBar.path = bar
+        endBar.lineWidth = highContrast ? 5 : 4
+        switch p.end {
+        case .notObservedFurther, .rangeLimit:
+            endBar.strokeColor = UIColor.white.withAlphaComponent(0.8).cgColor; endBar.lineDashPattern = [3, 5]
+        case .obstacle, .person, .levelChange:
+            endBar.strokeColor = UIColor.systemRed.cgColor; endBar.lineDashPattern = nil
+        case .doorway, .narrowing:
+            endBar.strokeColor = UIColor.systemOrange.cgColor; endBar.lineDashPattern = [8, 4]
+        }
+    }
+
+    // MARK: One relevant object — where it meets the floor
+
+    private func drawRelevantObject(_ frame: LiveRenderFrame) {
+        let relevant = frame.items.first { $0.style == .obstruction || $0.style == .potential }
+        guard let item = relevant else {
+            footprintLayer.path = nil; footprintPotential.path = nil; label.isHidden = true
+            return
+        }
+        let f = item.track.instance.footprint
+        let l = frame.projection.apply(f.left), r = frame.projection.apply(f.right)
+        guard l.x.isFinite, l.y.isFinite, r.x.isFinite, r.y.isFinite else { label.isHidden = true; return }
+        let path = CGMutablePath()
+        path.addLines(between: [l, r])
+        let solid = item.style == .obstruction
+        footprintLayer.path = solid ? path : nil
+        footprintPotential.path = solid ? nil : path
+        footprintLayer.lineWidth = highContrast ? 6 : 5
+        footprintPotential.lineWidth = highContrast ? 5 : 4
+
+        label.configure(text: LiveText.name(item.track), style: item.style)
+        var rect = CGRect(origin: .zero, size: label.fittingSize(maxWidth: bounds.width * 0.5))
+        rect.origin = CGPoint(x: (l.x + r.x) / 2 - rect.width / 2, y: max(l.y, r.y) + 8)
+        rect.origin.x = min(max(12, rect.origin.x), bounds.width - rect.width - 12)
+        rect.origin.y = min(max(safeAreaInsets.top + 64, rect.origin.y), bounds.height * 0.62)
+        label.frame = rect
+        label.isHidden = false
+    }
+
+    // MARK: Developer view (masks, outlines, cloud boxes)
+
+    private func drawDiagnostics(_ frame: LiveRenderFrame) {
+        guard frame.diagnostic else {
+            maskLayer.contents = nil
+            for l in outlineLayers.values { l.path = nil }
+            fadingLayer.path = nil
+            approximateLayer.path = nil
+            generation = -1
+            return
+        }
         if frame.generation != generation {
             generation = frame.generation
             mapSize = frame.mapSize
@@ -88,15 +193,12 @@ final class LiveOverlayUIView: UIView {
             m11: c[0], m12: c[1], m13: c[2], m14: c[3], m21: c[4], m22: c[5], m23: c[6], m24: c[7],
             m31: c[8], m32: c[9], m33: c[10], m34: c[11], m41: c[12], m42: c[13], m43: c[14], m44: c[15]
         )
-
-        // Outlines, re-projected every frame so they stay on the object while the phone turns.
         var paths: [OverlayStyle: CGMutablePath] = [:]
         let w = Double(mapSize.width), h = Double(mapSize.height)
         for item in frame.items {
             let path = paths[item.style] ?? CGMutablePath()
             for loop in item.contours where loop.count > 2 {
-                let pts = loop.map { frame.projection.apply(UprightPoint($0.x / w, $0.y / h)) }
-                path.addLines(between: pts)
+                path.addLines(between: loop.map { frame.projection.apply(UprightPoint($0.x / w, $0.y / h)) })
                 path.closeSubpath()
             }
             paths[item.style] = path
@@ -105,7 +207,6 @@ final class LiveOverlayUIView: UIView {
             layer.path = paths[style]
             Self.style(layer, style, highContrast: highContrast)
         }
-
         let fadePath = CGMutablePath()
         for (item, projection) in frame.fading {
             for loop in item.contours where loop.count > 2 {
@@ -114,78 +215,34 @@ final class LiveOverlayUIView: UIView {
             }
         }
         fadingLayer.path = fadePath
-        fadingLayer.lineWidth = highContrast ? 2.5 : 1.5
-
-        // Labels: at most 4, most relevant first, nudged apart vertically.
-        var placed: [CGRect] = []
-        var seen = Set<Int>()
-        for item in frame.items.prefix(4) {
-            let r = item.track.smoothedRect
-            let anchor = frame.projection.apply(UprightPoint((r.x0 + r.x1) / 2, r.y0))
-            let pill = labels[item.id] ?? LabelPill()
-            if pill.superview == nil { addSubview(pill); labels[item.id] = pill }
-            pill.configure(text: LiveText.label(item), style: item.style)
-            var rect = CGRect(origin: .zero, size: pill.fittingSize(maxWidth: bounds.width * 0.7))
-            rect.origin = CGPoint(x: anchor.x - rect.width / 2, y: anchor.y - rect.height - 6)
-            rect.origin.x = min(max(8, rect.origin.x), bounds.width - rect.width - 8)
-            rect.origin.y = min(max(safeAreaInsets.top + 52, rect.origin.y), bounds.height - rect.height - 8)
-            while placed.contains(where: { $0.insetBy(dx: -2, dy: -2).intersects(rect) }) { rect.origin.y += rect.height + 4 }
-            pill.frame = rect
-            pill.isHidden = !(anchor.x.isFinite && anchor.y.isFinite)
-            placed.append(rect)
-            seen.insert(item.id)
-        }
-        for (id, pill) in labels where !seen.contains(id) {
-            pill.removeFromSuperview()
-            labels[id] = nil
-        }
-
-        // Cloud-only approximate boxes (dashed, labelled "approximate"), only while the camera barely turned.
         let approxPath = CGMutablePath()
-        var seenApprox = Set<UUID>()
         for (obs, projection) in frame.approximate {
             guard let b = obs.box else { continue }
-            let corners = [UprightPoint(b.x0, b.y0), UprightPoint(b.x1, b.y0), UprightPoint(b.x1, b.y1), UprightPoint(b.x0, b.y1)].map(projection.apply)
-            approxPath.addLines(between: corners)
+            approxPath.addLines(between: [UprightPoint(b.x0, b.y0), UprightPoint(b.x1, b.y0), UprightPoint(b.x1, b.y1), UprightPoint(b.x0, b.y1)].map(projection.apply))
             approxPath.closeSubpath()
-            let pill = approxLabels[obs.id] ?? LabelPill()
-            if pill.superview == nil { addSubview(pill); approxLabels[obs.id] = pill }
-            pill.configure(text: LiveText.cloudCategoryName(obs.observation.category) + " · " + L("approximate"), style: .unknown)
-            var rect = CGRect(origin: .zero, size: pill.fittingSize(maxWidth: bounds.width * 0.6))
-            rect.origin = CGPoint(x: min(corners[0].x, bounds.width - rect.width - 8), y: max(safeAreaInsets.top + 52, corners[0].y - rect.height - 4))
-            pill.frame = rect
-            seenApprox.insert(obs.id)
         }
         approximateLayer.path = approxPath
         approximateLayer.strokeColor = UIColor.white.withAlphaComponent(0.85).cgColor
-        approximateLayer.lineWidth = highContrast ? 2.5 : 1.5
-        for (id, pill) in approxLabels where !seenApprox.contains(id) {
-            pill.removeFromSuperview()
-            approxLabels[id] = nil
-        }
+        approximateLayer.lineWidth = 1.5
     }
 
     private static func style(_ layer: CAShapeLayer, _ style: OverlayStyle, highContrast: Bool) {
-        let width: CGFloat = highContrast ? 3.5 : 2.5
+        let width: CGFloat = highContrast ? 3 : 2
         switch style {
         case .obstruction:
             layer.strokeColor = UIColor.systemRed.cgColor; layer.lineWidth = width; layer.lineDashPattern = nil
         case .potential:
             layer.strokeColor = UIColor.systemOrange.cgColor; layer.lineWidth = width; layer.lineDashPattern = [8, 5]
         case .positive:
-            layer.strokeColor = UIColor.systemGreen.cgColor; layer.lineWidth = width - 0.5; layer.lineDashPattern = nil
+            layer.strokeColor = UIColor.systemGreen.cgColor; layer.lineWidth = width; layer.lineDashPattern = nil
         case .unknown:
-            layer.strokeColor = UIColor.white.withAlphaComponent(0.85).cgColor; layer.lineWidth = width - 0.5; layer.lineDashPattern = [3, 4]
+            layer.strokeColor = UIColor.white.withAlphaComponent(0.85).cgColor; layer.lineWidth = width; layer.lineDashPattern = [3, 4]
         case .neutral:
             layer.strokeColor = UIColor.systemGray.withAlphaComponent(0.8).cgColor; layer.lineWidth = 1; layer.lineDashPattern = [2, 4]
         }
-        layer.shadowColor = UIColor.black.cgColor
-        layer.shadowOpacity = 0.6
-        layer.shadowRadius = 1.5
-        layer.shadowOffset = .zero
     }
 
-    /// RGBA (premultiplied) mask at model resolution: actual segmentation pixels of every drawn object.
+    /// RGBA (premultiplied) mask at model resolution (developer view only).
     static func maskImage(items: [LiveRenderItem], size: PixelSize, highContrast: Bool) -> CGImage? {
         let w = size.width, h = size.height
         guard w > 1, h > 1, !items.isEmpty else { return nil }
@@ -193,10 +250,10 @@ final class LiveOverlayUIView: UIView {
         for item in items {
             let (r, g, b, a): (Double, Double, Double, Double)
             switch item.style {
-            case .obstruction: (r, g, b, a) = (1.0, 0.23, 0.19, highContrast ? 0.5 : 0.4)
-            case .potential: (r, g, b, a) = (1.0, 0.62, 0.04, highContrast ? 0.4 : 0.3)
+            case .obstruction: (r, g, b, a) = (1.0, 0.23, 0.19, 0.3)
+            case .potential: (r, g, b, a) = (1.0, 0.62, 0.04, 0.25)
             case .neutral: (r, g, b, a) = (0.6, 0.6, 0.6, 0.15)
-            case .positive, .unknown: continue // outline only
+            case .positive, .unknown: continue
             }
             let m = item.track.instance.mask
             guard m.mapWidth == w, m.mapHeight == h else { continue }
@@ -208,8 +265,7 @@ final class LiveOverlayUIView: UIView {
                 }
             }
         }
-        let data = Data(px) as CFData
-        guard let provider = CGDataProvider(data: data) else { return nil }
+        guard let provider = CGDataProvider(data: Data(px) as CFData) else { return nil }
         return CGImage(
             width: w, height: h, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: w * 4,
             space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),

@@ -58,6 +58,11 @@ public struct LiveRenderFrame: Sendable {
     public var fading: [(LiveRenderItem, OverlayProjection)] = []
     /// Approximate cloud-only boxes (dashed, labelled) with their own projection.
     public var approximate: [(CloudOnlyObservation, OverlayProjection)]
+    /// Path first: the observed candidate passage (world space) and the projection of the floor into the current view.
+    public var passage: PassageAssessment = .unavailable
+    public var ground: GroundOverlayProjection?
+    /// Developer view: object outlines, masks and cloud boxes are drawn too.
+    public var diagnostic = false
 }
 
 /// Measured pipeline numbers (shown in the diagnostics panel and written by the metrics recorder). These are
@@ -127,6 +132,10 @@ public final class LiveVisionPipeline {
     /// Assessed, drawable tracks of the latest inference (observation-driven UI: summary, accessibility).
     public private(set) var items: [LiveRenderItem] = []
     public private(set) var cloudOnly: [CloudOnlyObservation] = []
+    /// Path first (docs/path-first/04, 05): the locally observed candidate passage, updated at inference rate.
+    public private(set) var passage: PassageAssessment = .unavailable
+    /// How the floor used for the passage was found (nil = image only).
+    public private(set) var floorSupport: FloorSupport?
     /// Updated about once per second (not per frame) to keep SwiftUI work low.
     public private(set) var stats = LiveStats()
     public private(set) var trackingState: TrackingStateCode = .notAvailable
@@ -168,6 +177,19 @@ public final class LiveVisionPipeline {
     @ObservationIgnored private var shownIDs: Set<Int> = []
     @ObservationIgnored private var fading: [LiveRenderItem] = []
     @ObservationIgnored private var pending = LiveStats()
+    // Path first.
+    @ObservationIgnored private var groundGrid = GroundGrid()
+    @ObservationIgnored private var gridSession: UUID?
+    @ObservationIgnored private let planner = PassagePlanner()
+    @ObservationIgnored private let projector = GroundProjector()
+    @ObservationIgnored private let imageAnalyzer = ImagePassageAnalyzer()
+    @ObservationIgnored private var imagePassage: (ImagePassage, LiveFrameContext)?
+    @ObservationIgnored private var floorY: Float?
+    @ObservationIgnored private var currentIntrinsics = CameraIntrinsics(fx: 1, fy: 1, cx: 0, cy: 0)
+    @ObservationIgnored private var currentSensorSize = PixelSize(width: 1, height: 1)
+    /// A different kind of passage result must repeat once before it replaces the shown one — except a blockage,
+    /// which is shown at once (invalidation beats visual stability).
+    @ObservationIgnored private var pendingPassageKind: Int?
 
     /// Fastest local inference pacing (≈12 Hz). A target, not a measurement; `AdaptiveInferenceRate` slows it down.
     @ObservationIgnored public var minInferenceInterval: TimeInterval = 1.0 / 12 {
@@ -272,6 +294,7 @@ public final class LiveVisionPipeline {
     public func pause() {
         guard status != .arUnavailable else { return }
         if engine != nil { status = .paused }
+        resetPassage()
         tracker.reset()
         items = []
         fading = []
@@ -294,6 +317,7 @@ public final class LiveVisionPipeline {
     }
 
     private func reset() {
+        resetPassage()
         tracker.reset()
         items = []
         fading = []
@@ -304,6 +328,16 @@ public final class LiveVisionPipeline {
         inFlight = false
         rate = AdaptiveInferenceRate()
         rate.minInterval = minInferenceInterval
+    }
+
+    private func resetPassage() {
+        groundGrid.reset()
+        gridSession = nil
+        imagePassage = nil
+        floorY = nil
+        pendingPassageKind = nil
+        if passage != .unavailable { passage = .unavailable }
+        if floorSupport != nil { floorSupport = nil }
     }
 
     private func publishEmpty() {
@@ -319,6 +353,8 @@ public final class LiveVisionPipeline {
         let tracking = TrackingStateCode(frame.camera.trackingState)
         if tracking != trackingState { trackingState = tracking }
         currentCamera = frame.camera.transform
+        currentIntrinsics = CameraIntrinsics(frame.camera.intrinsics)
+        currentSensorSize = PixelSize(width: Int(frame.camera.imageResolution.width), height: Int(frame.camera.imageResolution.height))
         viewSize = controller.arView.bounds.size
         let interface = controller.arView.window?.windowScene?.effectiveGeometry.interfaceOrientation ?? .portrait
         currentDisplay = frame.displayTransform(for: interface, viewportSize: viewSize)
@@ -426,6 +462,7 @@ public final class LiveVisionPipeline {
         tracker.update(instances: r.instances, frame: r.frame, predict: predict)
         lastTrackID = max(lastTrackID, tracker.tracks.map(\.id).max() ?? 0)
         locateOnFloor(frame: r.frame)
+        updatePassage(r)
         reassess(immediate: false)
         expireCloudOnly(now: r.frame.timestamp)
     }
@@ -472,7 +509,8 @@ public final class LiveVisionPipeline {
             tracker.setGround(ground, for: t.id)
             let raw = traversal.assess(TraversabilityInput(
                 objectClass: t.objectClass, ground: ground, footprint: t.instance.footprint, floorContact: t.instance.floorContact,
-                semantic: t.semantic, confirmed: tracker.isConfirmed(t), trackingNormal: trackingNormal
+                semantic: t.semantic, confirmed: tracker.isConfirmed(t), trackingNormal: trackingNormal,
+                passageRelation: passageRelation(for: t)
             ), needs: needs)
             let a = tracker.filteredAssessment(raw, for: t.id, immediate: immediate)
             switch a.geometry {
@@ -526,11 +564,110 @@ public final class LiveVisionPipeline {
             guard c.box != nil, OverlayProjection.rotationAngle(from: c.frame.cameraTransform, to: currentCamera) < 0.09 else { return nil }
             return (c, currentProjection(for: c.frame))
         }
-        renderTick(LiveRenderFrame(
+        var frame = LiveRenderFrame(
             generation: generation, viewSize: viewSize, projection: currentProjection(for: maskFrame),
             mapSize: lastMapSize, items: items, fading: fading.map { ($0, currentProjection(for: $0.track.frame)) }, approximate: approx
-        ))
+        )
+        frame.passage = trackingState.isNormal ? passage : .unavailable
+        frame.diagnostic = diagnosticMode
+        if passage.passage != nil, viewSize.width > 0 {
+            frame.ground = GroundOverlayProjection(
+                cameraTransform: currentCamera, intrinsics: currentIntrinsics, sensorSize: currentSensorSize,
+                displayTransform: currentDisplay, viewSize: viewSize
+            )
+        }
+        renderTick(frame)
     }
+
+    // MARK: Path first (docs/path-first/04 §3–5)
+
+    /// Ground evidence from this inference → session ground grid → local candidate passage. Falls back to the
+    /// image-space band when there is no trustworthy floor plane or tracking is limited (no metric claim then).
+    private func updatePassage(_ r: LocalInferenceResult) {
+        guard let engine else { return }
+        let grid = GroundClassGrid(map: r.map, labelMap: engine.adapter.labelMap)
+        let image = imageAnalyzer.analyze(grid)
+        if case .passage(let p) = image { imagePassage = (p, r.frame) } else { imagePassage = nil }
+        if gridSession != r.frame.sessionID { groundGrid.reset(); gridSession = r.frame.sessionID }
+
+        guard r.frame.trackingState.isNormal, trackingState.isNormal, let floor = estimateFloor() else {
+            floorSupport = nil
+            setPassage(.imageOnly(image))
+            return
+        }
+        floorSupport = floor.support
+        let obs = projector.observations(grid: grid, frame: r.frame, floor: floor)
+        let cam = SIMD3(currentCamera.columns.3.x, currentCamera.columns.3.y, currentCamera.columns.3.z)
+        groundGrid.integrate(obs, floor: floor, now: r.frame.timestamp, camera: cam)
+        let planned = planner.plan(grid: groundGrid, cameraTransform: currentCamera, now: r.frame.timestamp, analysisWidthM: needs.corridorWidthM)
+        // Floor seen only in the image (no projected ground near the person): keep the honest image-only state.
+        if planned == .noObservedStart || planned == .unavailable, case .passage = image {
+            setPassage(.imageOnly(image))
+        } else {
+            setPassage(planned)
+        }
+    }
+
+    private func setPassage(_ new: PassageAssessment) {
+        func kind(_ a: PassageAssessment) -> Int {
+            switch a {
+            case .candidate: 0
+            case .blocked: 1
+            case .noObservedStart: 2
+            case .imageOnly: 3
+            case .unavailable: 4
+            }
+        }
+        let k = kind(new)
+        if k == kind(passage) || k == 1 || passage == .unavailable || pendingPassageKind == k {
+            pendingPassageKind = nil
+            passage = new
+        } else {
+            pendingPassageKind = k
+        }
+    }
+
+    /// The floor plane from ARKit's horizontal plane anchors (classified floor first), smoothed; else ARKit's
+    /// estimated plane under the image centre-bottom (rough). nil = no trustworthy floor.
+    private func estimateFloor() -> FloorPlane? {
+        let camY = currentCamera.columns.3.y
+        let anchors = controller.session.currentFrame?.anchors.compactMap { $0 as? ARPlaneAnchor } ?? []
+        let candidates = anchors.filter { $0.alignment == .horizontal }.map { a in
+            PlaneCandidate(
+                y: a.transform.columns.3.y + a.center.y, area: a.planeExtent.width * a.planeExtent.height,
+                classifiedFloor: ARPlaneAnchor.isClassificationSupported && a.classification == .floor
+            )
+        }
+        var plane = FloorPlaneEstimator.select(candidates, cameraY: camY)
+        if plane == nil, viewSize.width > 0 {
+            let points = [0.35, 0.5, 0.65].map { CGPoint(x: viewSize.width * $0, y: viewSize.height * 0.85) }
+            let ys = points.compactMap { controller.arView.raycast(from: $0, allowing: .estimatedPlane, alignment: .horizontal).first }
+                .map { $0.worldTransform.columns.3.y }
+                .filter { camY - $0 >= FloorPlaneEstimator.minCameraHeight }
+                .sorted()
+            if ys.count >= 2 { plane = FloorPlane(y: ys[ys.count / 2], support: .estimatedPlane) }
+        }
+        guard var p = plane else { return nil }
+        if let old = floorY, abs(old - p.y) < 0.15 { p.y = old + (p.y - old) * 0.3 }
+        floorY = p.y
+        return p
+    }
+
+    /// Relation of a track to the current passage (nil = no passage: the Live 2.0 heading band applies).
+    private func passageRelation(for t: LiveTrack) -> PassageRelation? {
+        if let p = passage.passage, let g = t.groundPoints {
+            let half = Float(needs.corridorWidthM) / 2 + planner.marginM
+            return PassageRelevance.relation(groundPoints: [g.left, g.right], passage: p, halfNeed: half)
+        }
+        if case .imageOnly = passage, let (ip, _) = imagePassage, t.instance.floorContact >= traversal.minFloorContact {
+            return PassageRelevance.relation(footprint: t.instance.footprint, passage: ip)
+        }
+        if passage.passage != nil { return .outside } // not on the floor: not part of the passage question
+        return nil
+    }
+
+    /// The image-space band of the latest analysed frame (for the "image only" state), with its frame.
+    public var currentImagePassage: (ImagePassage, LiveFrameContext)? { imagePassage }
 
     // MARK: Cloud hand-off
 

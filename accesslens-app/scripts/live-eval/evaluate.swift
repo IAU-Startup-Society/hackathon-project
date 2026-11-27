@@ -21,7 +21,9 @@ let root = URL(fileURLWithPath: args[2])
 let modelURL = URL(fileURLWithPath: args[3])
 let units: MLComputeUnits = ProcessInfo.processInfo.environment["CU"] == "cpu" ? .cpuOnly : .all
 let model = try CoreMLSemanticSegmenter(modelURL: modelURL, computeUnits: units)
-let extractor = InstanceExtractor(labelMap: model.labelMap)
+var extractor = InstanceExtractor(labelMap: model.labelMap)
+// Path-first audit: AL_MERGE_OVERLAP=0 reproduces the Live 2.0 merge rule (side-by-side fragments merged).
+if let v = ProcessInfo.processInfo.environment["AL_MERGE_OVERLAP"], let d = Double(v) { extractor.mergeMinHorizontalOverlap = d }
 let engine = TraversabilityEngine()
 let ctx = CIContext()
 
