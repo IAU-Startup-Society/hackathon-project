@@ -14,6 +14,7 @@ import * as capture from './capture.js';
 import * as tours from './tours.js';
 import * as catalog from './catalog.js';
 import * as suitability from './suitability.js';
+import * as reviews from './reviews.js';
 import { ROUTES, type OperationId } from './routes.js';
 
 export const CONTRACT_VERSION = '0.1.0';
@@ -324,6 +325,19 @@ export function buildOpenApiDocument(): OpenApiDocument {
     summary: 'Deterministic personal results (status + reasons + coverage; no score) for up to 50 places. The profile is never stored or logged.',
     request: { body: { required: true, content: { 'application/json': { schema: suitability.EvaluateSuitabilityRequest } } } },
     responses: { '200': json(suitability.EvaluateSuitabilityResponse, 'One result per visible place'), ...errors('400', '401', '429') },
+  });
+
+  route('listPlaceReviews', {
+    tags: ['places'],
+    summary: 'Structured visitor reviews, newest first, with a summary. Shown apart from facts; never used by the engine.',
+    request: { params: places.PlaceIdParams, query: reviews.ListReviewsQuery },
+    responses: { '200': json(reviews.ReviewList, 'Reviews'), ...errors('400', '401', '404', '429') },
+  });
+  route('putMyReview', {
+    tags: ['places'],
+    summary: 'Create or replace my review of a place (one per user and place)',
+    request: { params: places.PlaceIdParams, body: { required: true, content: { 'application/json': { schema: reviews.PutMyReviewRequest } } } },
+    responses: { '200': json(reviews.Review, 'My review'), ...errors('400', '401', '404', '429') },
   });
 
   const generator = new OpenApiGeneratorV3(r.definitions);

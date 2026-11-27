@@ -14,6 +14,8 @@ import {
   PlaceDetail,
   PlaceList,
   QueryPlacesResponse,
+  Review,
+  ReviewList,
   REASON_CODES,
   REQUIREMENT_IDS,
   SUITABILITY_STATUSES,
@@ -280,6 +282,42 @@ describe.skipIf(!url)('suitability API (integration)', () => {
       expect(prod.hasTour).toBe(true);
       const prodList = expectContract(PlaceList, (await get('/v1/places?bbox=20,10,30,45', injectProd, prodToken)).json());
       expect(prodList.items.map((i) => i.id)).not.toContain(FX_ID);
+    });
+  });
+
+  describe('reviews (P1): visitor experience, apart from facts', () => {
+    const put = (placeId: string, payload: unknown, t = token) => inject({ method: 'PUT', url: `/v1/places/${placeId}/reviews/me`, payload: payload as object, headers: auth(t) });
+
+    it('one review per user and place; listing has a summary and cursor paging; results do not change', async () => {
+      const before = (await evaluate([REAL_ID], template('walker_rollator'))).results[0]!;
+      const first = expectContract(Review, (await put(REAL_ID, { answers: { stepFreeEntry: 'no' }, body: 'Two steps, no ramp.', language: 'en', visitDate: '2026-11-20' })).json());
+      expect(first).toMatchObject({ isMine: true, authorHandle: null, answers: { stepFreeEntry: 'no', passageQuality: null, restroomUsable: 'not_checked' }, visitDate: '2026-11-20' });
+      const again = expectContract(Review, (await put(REAL_ID, { answers: { stepFreeEntry: 'partly', overall: 3 } })).json());
+      expect(again.id).toBe(first.id);
+      expect(again.body).toBeNull();
+      const others = await Promise.all([1, 2].map(async () => expectContract(GuestSession, (await inject({ method: 'POST', url: '/v1/auth/guest' })).json()).accessToken));
+      for (const t of others) expect((await put(REAL_ID, { answers: { stepFreeEntry: 'yes', restSpots: 'yes' } }, t)).statusCode).toBe(200);
+
+      const page1 = expectContract(ReviewList, (await get(`/v1/places/${REAL_ID}/reviews?limit=2`)).json());
+      expect(page1.summary).toEqual({ count: 3, stepFreeEntry: { yes: 2, no: 0, partly: 1 }, restroomUsable: { yes: 0, no: 0, not_applicable: 0 }, restSpots: { yes: 2, no: 0 } });
+      expect(page1.items).toHaveLength(2);
+      expect(page1.nextCursor).not.toBeNull();
+      const page2 = expectContract(ReviewList, (await get(`/v1/places/${REAL_ID}/reviews?limit=2&cursor=${page1.nextCursor}`)).json());
+      expect(page2.items).toHaveLength(1);
+      expect(page2.nextCursor).toBeNull();
+      expect(page2.items[0]!.isMine).toBe(true);
+      expect(new Set([...page1.items, ...page2.items].map((r) => r.id)).size).toBe(3);
+
+      // Reviews never feed the engine.
+      expect((await evaluate([REAL_ID], template('walker_rollator'))).results[0]).toEqual(before);
+    });
+
+    it('rejects bad input and unknown places', async () => {
+      expectProblem(await put(REAL_ID, { answers: { stepFreeEntry: 'maybe' } }), 400, 'validation_failed');
+      expectProblem(await put(REAL_ID, { answers: {}, body: 'x'.repeat(2001) }), 400, 'validation_failed');
+      expectProblem(await put(uuidv7(), { answers: {} }), 404, 'not_found');
+      expectProblem(await get(`/v1/places/${REAL_ID}/reviews?cursor=bad`), 400, 'validation_failed');
+      expectProblem(await get(`/v1/places/${FX_ID}/reviews`, injectProd, prodToken), 404, 'not_found');
     });
   });
 

@@ -17,6 +17,7 @@ import { loggerParams } from './logging/logger.js';
 import { PlacesModule } from './places/places.module.js';
 import { CatalogModule } from './catalog/catalog.module.js';
 import { SuitabilityModule } from './suitability/suitability.module.js';
+import { ReviewsModule } from './reviews/reviews.module.js';
 import { ScansModule } from './scans/scans.module.js';
 import { StorageModule } from './storage/storage.module.js';
 
@@ -50,6 +51,7 @@ export class AppModule {
         PlacesModule,
         CatalogModule,
         SuitabilityModule,
+        ReviewsModule,
         ScansModule,
         CheckpointsModule,
         UploadsModule,

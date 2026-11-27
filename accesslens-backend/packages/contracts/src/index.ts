@@ -16,4 +16,5 @@ export * from './tours.js';
 export * from './capture.js';
 export * from './suitability.js';
 export * from './catalog.js';
+export * from './reviews.js';
 export * from './facts.js';

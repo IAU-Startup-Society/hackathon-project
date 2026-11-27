@@ -4390,6 +4390,288 @@
           "profile"
         ],
         "additionalProperties": false
+      },
+      "ReviewList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Review"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true
+          },
+          "summary": {
+            "$ref": "#/components/schemas/ReviewSummary"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor",
+          "summary"
+        ]
+      },
+      "Review": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "authorHandle": {
+            "type": "string",
+            "nullable": true
+          },
+          "isMine": {
+            "type": "boolean"
+          },
+          "visitDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date"
+          },
+          "answers": {
+            "type": "object",
+            "properties": {
+              "stepFreeEntry": {
+                "type": "string",
+                "enum": [
+                  "yes",
+                  "no",
+                  "partly",
+                  "not_checked"
+                ]
+              },
+              "passageQuality": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 1,
+                "maximum": 5
+              },
+              "restroomUsable": {
+                "type": "string",
+                "enum": [
+                  "yes",
+                  "no",
+                  "not_applicable",
+                  "not_checked"
+                ]
+              },
+              "restSpots": {
+                "type": "string",
+                "enum": [
+                  "yes",
+                  "no",
+                  "not_checked"
+                ]
+              },
+              "overall": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 1,
+                "maximum": 5
+              }
+            },
+            "required": [
+              "stepFreeEntry",
+              "passageQuality",
+              "restroomUsable",
+              "restSpots",
+              "overall"
+            ]
+          },
+          "body": {
+            "type": "string",
+            "nullable": true
+          },
+          "language": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "en",
+              "tr",
+              null
+            ]
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "placeId",
+          "authorHandle",
+          "isMine",
+          "visitDate",
+          "answers",
+          "body",
+          "language",
+          "updatedAt"
+        ]
+      },
+      "ReviewSummary": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stepFreeEntry": {
+            "type": "object",
+            "properties": {
+              "yes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "no": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "partly": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "yes",
+              "no",
+              "partly"
+            ]
+          },
+          "restroomUsable": {
+            "type": "object",
+            "properties": {
+              "yes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "no": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "not_applicable": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "yes",
+              "no",
+              "not_applicable"
+            ]
+          },
+          "restSpots": {
+            "type": "object",
+            "properties": {
+              "yes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "no": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "yes",
+              "no"
+            ]
+          }
+        },
+        "required": [
+          "count",
+          "stepFreeEntry",
+          "restroomUsable",
+          "restSpots"
+        ]
+      },
+      "PutMyReviewRequest": {
+        "type": "object",
+        "properties": {
+          "visitDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date"
+          },
+          "answers": {
+            "$ref": "#/components/schemas/ReviewAnswers"
+          },
+          "body": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2000
+          },
+          "language": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "en",
+              "tr",
+              null
+            ]
+          }
+        },
+        "required": [
+          "answers"
+        ],
+        "additionalProperties": false
+      },
+      "ReviewAnswers": {
+        "type": "object",
+        "properties": {
+          "stepFreeEntry": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "partly",
+              "not_checked"
+            ],
+            "default": "not_checked"
+          },
+          "passageQuality": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 5,
+            "default": null
+          },
+          "restroomUsable": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "not_applicable",
+              "not_checked"
+            ],
+            "default": "not_checked"
+          },
+          "restSpots": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "not_checked"
+            ],
+            "default": "not_checked"
+          },
+          "overall": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 5,
+            "default": null
+          }
+        },
+        "additionalProperties": false
       }
     },
     "parameters": {}
@@ -7328,6 +7610,199 @@
           },
           "401": {
             "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{placeId}/reviews": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "Structured visitor reviews, newest first, with a summary. Shown apart from facts; never used by the engine.",
+        "operationId": "listPlaceReviews",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "cursor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reviews",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{placeId}/reviews/me": {
+      "put": {
+        "tags": [
+          "places"
+        ],
+        "summary": "Create or replace my review of a place (one per user and place)",
+        "operationId": "putMyReview",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutMyReviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "My review",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Review"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
             "content": {
               "application/problem+json": {
                 "schema": {
