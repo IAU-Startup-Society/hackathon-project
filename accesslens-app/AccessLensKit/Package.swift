@@ -48,7 +48,7 @@ let package = Package(
             resources: [.process("Resources")]
         ),
         .target(name: "PlaceFeature", dependencies: ["DesignSystem", "Domain", "APIClient"]),
-        .target(name: "ProfileFeature", dependencies: ["DesignSystem", "Domain"]),
+        .target(name: "ProfileFeature", dependencies: ["DesignSystem", "Domain"], resources: [.process("Resources")]),
         .target(
             name: "TourFeature",
             dependencies: ["DesignSystem", "Domain", "APIClient"],
@@ -64,6 +64,7 @@ let package = Package(
         ),
         .testTarget(name: "ExploreFeatureTests", dependencies: ["ExploreFeature", "Domain"]),
         .testTarget(name: "TourFeatureTests", dependencies: ["TourFeature", "Domain"]),
+        .testTarget(name: "ProfileFeatureTests", dependencies: ["ProfileFeature", "Domain"]),
         .testTarget(name: "SpatialKitTests", dependencies: ["SpatialKit"]),
     ]
 )

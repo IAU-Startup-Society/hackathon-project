@@ -1,4 +1,5 @@
 import APIClient
+import ProfileFeature
 import SwiftUI
 
 @main
@@ -12,6 +13,7 @@ struct AccessLensApp: App {
                 .environment(\.toursService, dependencies.toursService)
                 .environment(\.placesService, dependencies.placesService)
                 .environment(\.authService, dependencies.authService)
+                .environment(dependencies.profiles)
                 // First launch creates a guest session silently (phase-01 §5); failures surface in Explore.
                 .task { _ = try? await dependencies.authService.ensureSession() }
         }

@@ -1,6 +1,7 @@
 import APIClient
 import DesignSystem
 import Domain
+import ProfileFeature
 import SwiftUI
 
 /// Me tab, Phase 01: session info and the build badge (05 §6). Profiles and settings arrive in Phase 03.
@@ -26,6 +27,9 @@ struct MeView: View {
                 } header: {
                     Text("This build").foregroundStyle(Color.al.inkSecondary)
                 }
+
+                // Phase 03. Placed last for now: see the hand-off note on the Me-tab audit tolerance.
+                NeedsProfilesSection()
             }
             .navigationTitle("Me")
             .scrollContentBackground(.hidden)

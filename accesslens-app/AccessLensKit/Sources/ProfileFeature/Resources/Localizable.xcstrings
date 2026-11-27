@@ -1,0 +1,1194 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%lld door types accepted": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld door type accepted"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld door types accepted"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kapı türü uygun"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Accessible restroom": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir tuvalet"
+          }
+        }
+      }
+    },
+    "Accessible restroom door wide enough": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir tuvalet kapısı yeterince geniş"
+          }
+        }
+      }
+    },
+    "Active": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkin"
+          }
+        }
+      }
+    },
+    "Add profile": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil ekle"
+          }
+        }
+      }
+    },
+    "Automatic or powered door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik veya butonla açılan kapı"
+          }
+        }
+      }
+    },
+    "Automatic sliding door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik sürgülü kapı"
+          }
+        }
+      }
+    },
+    "Automatic swing door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik açılır kapı"
+          }
+        }
+      }
+    },
+    "Based on: %@ template": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç şablonu: %@"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "Cane": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baston"
+          }
+        }
+      }
+    },
+    "Choose a starting point": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir başlangıç noktası seçin"
+          }
+        }
+      }
+    },
+    "Couldn't save. Unlock your phone and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilemedi. Telefonunuzun kilidini açıp tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Crutches": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koltuk değneği"
+          }
+        }
+      }
+    },
+    "Custom": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özel"
+          }
+        }
+      }
+    },
+    "Delete profile": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profili sil"
+          }
+        }
+      }
+    },
+    "Delete “%@”?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” silinsin mi?"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
+          }
+        }
+      }
+    },
+    "Door with an opening button": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Butonla açılan kapı"
+          }
+        }
+      }
+    },
+    "Doors I can use": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanabildiğim kapılar"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenle"
+          }
+        }
+      }
+    },
+    "Edit %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ profilini düzenle"
+          }
+        }
+      }
+    },
+    "Edit profile": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profili düzenle"
+          }
+        }
+      }
+    },
+    "Elevator to other floors": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer katlara asansör"
+          }
+        }
+      }
+    },
+    "Enter a diameter from %@ to %@ cm.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ile %2$@ cm arasında bir çap girin."
+          }
+        }
+      }
+    },
+    "Enter a number of steps from %@ to %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ile %2$@ arasında bir basamak sayısı girin."
+          }
+        }
+      }
+    },
+    "Enter a number.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sayı girin."
+          }
+        }
+      }
+    },
+    "Enter a slope from %@ to %@ percent.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüzde %1$@ ile %2$@ arasında bir eğim girin."
+          }
+        }
+      }
+    },
+    "Enter a whole number.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam sayı girin."
+          }
+        }
+      }
+    },
+    "Enter a width from %@ to %@ cm.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ile %2$@ cm arasında bir genişlik girin."
+          }
+        }
+      }
+    },
+    "Enter your width under “Entrance door wide enough”.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genişliğinizi “Giriş kapısı yeterince geniş” altında girin."
+          }
+        }
+      }
+    },
+    "Entrance door wide enough": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş kapısı yeterince geniş"
+          }
+        }
+      }
+    },
+    "Entrances whose only door is one you can't use count as a barrier for “Not a revolving-only entrance”.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek kapısı kullanamadığınız türde olan girişler, “Yalnızca döner kapılı giriş olmasın” için engel sayılır."
+          }
+        }
+      }
+    },
+    "Facilities": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olanaklar"
+          }
+        }
+      }
+    },
+    "Firm, even surfaces on the main route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana güzergâhta sağlam ve düz zemin"
+          }
+        }
+      }
+    },
+    "For example “Me” or “With Dad”. Only you see this name.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örneğin “Ben” veya “Babamla”. Bu adı yalnızca siz görürsünüz."
+          }
+        }
+      }
+    },
+    "For: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil: %@"
+          }
+        }
+      }
+    },
+    "Getting in": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçeri girerken"
+          }
+        }
+      }
+    },
+    "Give this profile a name, for example “Me”.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu profile bir ad verin, örneğin “Ben”."
+          }
+        }
+      }
+    },
+    "Handrail needed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gereken tırabzan"
+          }
+        }
+      }
+    },
+    "Handrail on entrance steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş basamaklarında tırabzan"
+          }
+        }
+      }
+    },
+    "Important": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önemli"
+          }
+        }
+      }
+    },
+    "Limited stamina or balance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırlı dayanıklılık veya denge"
+          }
+        }
+      }
+    },
+    "Makes this the active profile.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu etkin profil yapar."
+          }
+        }
+      }
+    },
+    "Manage needs profiles": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyaç profillerini yönet"
+          }
+        }
+      }
+    },
+    "Manual sliding door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle sürgülü kapı"
+          }
+        }
+      }
+    },
+    "Manual swing door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle açılan kapı"
+          }
+        }
+      }
+    },
+    "Manual wheelchair": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manuel tekerlekli sandalye"
+          }
+        }
+      }
+    },
+    "Maximum %lld steps": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Maximum %lld step"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Maximum %lld steps"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "En fazla %lld basamak"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Maximum slope %@ percent": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En fazla eğim yüzde %@"
+          }
+        }
+      }
+    },
+    "Me": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ben"
+          }
+        }
+      }
+    },
+    "Moving inside": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçeride dolaşırken"
+          }
+        }
+      }
+    },
+    "Must-have": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olmazsa olmaz"
+          }
+        }
+      }
+    },
+    "My maximum ramp slope": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampa için en fazla eğimim"
+          }
+        }
+      }
+    },
+    "My width": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genişliğim"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad"
+          }
+        }
+      }
+    },
+    "Needs a setting": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir ayar gerekli"
+          }
+        }
+      }
+    },
+    "Needs profiles": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyaç profilleri"
+          }
+        }
+      }
+    },
+    "Needs your number of steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamak sayınız gerekli"
+          }
+        }
+      }
+    },
+    "Needs your slope limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eğim sınırınız gerekli"
+          }
+        }
+      }
+    },
+    "Needs your turning space": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dönüş alanınız gerekli"
+          }
+        }
+      }
+    },
+    "Needs your width": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genişliğiniz gerekli"
+          }
+        }
+      }
+    },
+    "New profile": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni profil"
+          }
+        }
+      }
+    },
+    "Nice to have": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olsa iyi olur"
+          }
+        }
+      }
+    },
+    "No door (open entrance)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapı yok (açık giriş)"
+          }
+        }
+      }
+    },
+    "No reported obstructions on the main route, recently checked": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana güzergâhta bildirilmiş engel yok (yakın zamanda kontrol edildi)"
+          }
+        }
+      }
+    },
+    "Not a revolving-only entrance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca döner kapılı giriş olmasın"
+          }
+        }
+      }
+    },
+    "Not needed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerekmiyor"
+          }
+        }
+      }
+    },
+    "Not set": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belirlenmedi"
+          }
+        }
+      }
+    },
+    "Not set up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlanmadı"
+          }
+        }
+      }
+    },
+    "Number of steps not set": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamak sayısı belirlenmedi"
+          }
+        }
+      }
+    },
+    "On at least one side": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En az bir tarafta"
+          }
+        }
+      }
+    },
+    "On both sides": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki tarafta da"
+          }
+        }
+      }
+    },
+    "Opens the editor with this starting point.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenleyiciyi bu başlangıç noktasıyla açar."
+          }
+        }
+      }
+    },
+    "Passages wide enough on the main route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana güzergâhta geçişler yeterince geniş"
+          }
+        }
+      }
+    },
+    "Pick the starting point closest to how you get around. You'll see and can change every need before saving.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl hareket ettiğinize en yakın başlangıç noktasını seçin. Kaydetmeden önce her ihtiyacı görebilir ve değiştirebilirsiniz."
+          }
+        }
+      }
+    },
+    "Powered wheelchair": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akülü tekerlekli sandalye"
+          }
+        }
+      }
+    },
+    "Profile": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil"
+          }
+        }
+      }
+    },
+    "Profile %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil %lld"
+          }
+        }
+      }
+    },
+    "Profile name": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil adı"
+          }
+        }
+      }
+    },
+    "Ramp no steeper than my limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampa eğimi sınırımı aşmasın"
+          }
+        }
+      }
+    },
+    "Ramp slope references": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampa eğimi referansları"
+          }
+        }
+      }
+    },
+    "Reference values for ramp slopes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampa eğimi için referans değerler"
+          }
+        }
+      }
+    },
+    "Requirement not available in this app version": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu gereksinim uygulamanın bu sürümünde yok"
+          }
+        }
+      }
+    },
+    "Revolving door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Döner kapı"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
+          }
+        }
+      }
+    },
+    "Seating to rest": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinlenmek için oturma yeri"
+          }
+        }
+      }
+    },
+    "Set up a needs profile for personal results.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişisel sonuçlar için bir ihtiyaç profili oluşturun."
+          }
+        }
+      }
+    },
+    "Set your needs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyaçlarınızı belirleyin"
+          }
+        }
+      }
+    },
+    "Start with everything set to Not needed and choose yourself.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her şey “Gerekmiyor” olarak başlar, gerisini siz seçersiniz."
+          }
+        }
+      }
+    },
+    "Steps I can manage": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkabileceğim basamak"
+          }
+        }
+      }
+    },
+    "Steps I can manage at the entrance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girişte çıkabileceğim basamak sayısı"
+          }
+        }
+      }
+    },
+    "Stored only on this phone. Change it anytime.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca bu telefonda saklanır. İstediğiniz zaman değiştirebilirsiniz."
+          }
+        }
+      }
+    },
+    "Stroller": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bebek arabası"
+          }
+        }
+      }
+    },
+    "Swipe up or down to change how much this matters.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne kadar önemli olduğunu değiştirmek için yukarı veya aşağı kaydırın."
+          }
+        }
+      }
+    },
+    "Switch the profile used for personal results.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişisel sonuçlar için kullanılan profili değiştirin."
+          }
+        }
+      }
+    },
+    "The active profile is used for personal results on the map and on place pages. Stored only on this phone.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkin profil, haritadaki ve mekân sayfalarındaki kişisel sonuçlar için kullanılır. Yalnızca bu telefonda saklanır."
+          }
+        }
+      }
+    },
+    "These are reference values, not a guarantee of what you can use.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunlar referans değerlerdir; kullanabileceğinizin garantisi değildir."
+          }
+        }
+      }
+    },
+    "This removes the profile from this phone. It can't be undone.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, profili bu telefondan kaldırır. Geri alınamaz."
+          }
+        }
+      }
+    },
+    "Turning space %@ cm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dönüş alanı %@ cm"
+          }
+        }
+      }
+    },
+    "Turning space I need (diameter)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyacım olan dönüş alanı (çap)"
+          }
+        }
+      }
+    },
+    "Turning space in the accessible restroom": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir tuvalette dönüş alanı"
+          }
+        }
+      }
+    },
+    "Türkiye, zoning regulation (Planlı Alanlar İmar Yönetmeliği): the maximum depends on the ramp's rise — 1:12 up to 15 cm, 1:14 up to 50 cm, 1:16 up to 1 m, and 1:20 above 1 m.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Türkiye, Planlı Alanlar İmar Yönetmeliği: en fazla eğim rampanın yüksekliğine bağlıdır — 15 cm'ye kadar 1:12, 50 cm'ye kadar 1:14, 1 m'ye kadar 1:16, 1 m üzerinde 1:20."
+          }
+        }
+      }
+    },
+    "US 2010 ADA Standards: maximum running slope 1:12 (8.33 %).": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ABD 2010 ADA Standartları: en fazla eğim 1:12 (%8,33)."
+          }
+        }
+      }
+    },
+    "Uses your width: %@ cm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genişliğiniz kullanılır: %@ cm"
+          }
+        }
+      }
+    },
+    "Walker or rollator": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüteç veya tekerlekli yürüteç"
+          }
+        }
+      }
+    },
+    "Your mobility aid's width plus room for your hands. Measure at the widest point (often the wheels or hand rims) and add a few centimetres on each side.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareket yardımcınızın genişliği ve elleriniz için pay. En geniş noktasından ölçün (genellikle tekerlekler veya itme çemberleri) ve iki yana birkaç santimetre ekleyin."
+          }
+        }
+      }
+    },
+    "Your needs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyaçlarınız"
+          }
+        }
+      }
+    },
+    "Your needs describe your body's access needs. They stay on this phone and are sent only to calculate results, never stored on our server. Templates are starting points, not medical advice.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyaçlarınız, bedeninizin erişim ihtiyaçlarını anlatır. Bu telefonda kalır, yalnızca sonuçları hesaplamak için gönderilir ve sunucumuzda asla saklanmaz. Şablonlar başlangıç noktasıdır, tıbbi tavsiye değildir."
+          }
+        }
+      }
+    },
+    "Your width %@ cm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genişliğiniz %@ cm"
+          }
+        }
+      }
+    },
+    "centimetres": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "santimetre"
+          }
+        }
+      }
+    },
+    "percent": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yüzde"
+          }
+        }
+      }
+    },
+    "steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "basamak"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

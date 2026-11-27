@@ -1,6 +1,7 @@
 import APIClient
 import Domain
 import Foundation
+import ProfileFeature
 
 /// Composition root: builds the services the features receive through the SwiftUI environment.
 @MainActor
@@ -12,9 +13,12 @@ final class AppDependencies {
     let authService: any AuthService
     let toursService: any ToursService
     let dataSource: DataSource
+    /// Needs profiles, on this phone only (ADR-014).
+    let profiles: ProfilesModel
 
     init(configuration: AppConfiguration = .current) {
         self.configuration = configuration
+        profiles = ProfilesModel(store: Self.makeProfileStore())
         let tokenStore = KeychainTokenStore(service: (Bundle.main.bundleIdentifier ?? "accesslens") + ".session")
         if !Self.forceFixtures,
            let url = configuration.apiBaseURL,
@@ -35,6 +39,15 @@ final class AppDependencies {
             toursService = FakeToursService()
             dataSource = .fixtures
         }
+    }
+
+    /// Profiles file under Application Support; UI tests pass `-ALInMemoryProfiles YES` (Debug only) to start empty.
+    private static func makeProfileStore() -> any ProfileStore {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "ALInMemoryProfiles") { return InMemoryProfileStore() }
+        #endif
+        guard let url = try? FileProfileStore.defaultFileURL() else { return InMemoryProfileStore() }
+        return FileProfileStore(fileURL: url)
     }
 
     /// UI tests pass `-ALUseFixtureServices YES` to run without a backend. Honoured in Debug builds only.

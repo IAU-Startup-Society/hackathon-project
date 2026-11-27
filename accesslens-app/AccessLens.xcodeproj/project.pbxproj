@@ -12,6 +12,7 @@
 		281A72F3322C1E47335B80B1 /* ExploreFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 2C74D195C254793E5F316F72 /* ExploreFeature */; };
 		4B11BE5F30D102E393096E92 /* SpatialKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4B839E1B67968A7334B25F70 /* SpatialKit */; };
 		5C1845473D0D119AC26744EF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5EF870216E64FBA57BAF5456 /* Assets.xcassets */; };
+		73E6D6FE0338B27F062C4F26 /* ProfilesUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4213B1F9E67A4C4023CDA393 /* ProfilesUITests.swift */; };
 		7866FA41268240C612CF4D10 /* APIClient in Frameworks */ = {isa = PBXBuildFile; productRef = 396C1BBB85B0B906823B4C8D /* APIClient */; };
 		8470664BB54C991B49561017 /* TourViewerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E1CE2E9A0400B888A9641D7 /* TourViewerUITests.swift */; };
 		96701F03744B826D06008678 /* ProfileFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 3A9CADD188EC8DBFA9508EDC /* ProfileFeature */; };
@@ -53,6 +54,7 @@
 		1E1CE2E9A0400B888A9641D7 /* TourViewerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TourViewerUITests.swift; sourceTree = "<group>"; };
 		2D3CEB8C04723D0A88A856F4 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		36373CD44E11BEAD4E5516C8 /* AccessLensUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AccessLensUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4213B1F9E67A4C4023CDA393 /* ProfilesUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilesUITests.swift; sourceTree = "<group>"; };
 		469CA2505D89AFDA1F5D4F7A /* AppConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfigurationTests.swift; sourceTree = "<group>"; };
 		4BAD7A12944DE7DDCEE5A8B1 /* AccessLensUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessLensUITests.swift; sourceTree = "<group>"; };
 		4F7DF73943FB2272A00E803B /* AccessLensTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AccessLensTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -151,6 +153,7 @@
 			isa = PBXGroup;
 			children = (
 				4BAD7A12944DE7DDCEE5A8B1 /* AccessLensUITests.swift */,
+				4213B1F9E67A4C4023CDA393 /* ProfilesUITests.swift */,
 				1E1CE2E9A0400B888A9641D7 /* TourViewerUITests.swift */,
 			);
 			path = AccessLensUITests;
@@ -303,6 +306,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A98AE7F8C0E581F5DB9534DC /* AccessLensUITests.swift in Sources */,
+				73E6D6FE0338B27F062C4F26 /* ProfilesUITests.swift in Sources */,
 				8470664BB54C991B49561017 /* TourViewerUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

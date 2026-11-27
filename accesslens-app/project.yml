@@ -105,6 +105,7 @@ schemes:
         - package: AccessLensKit/APIClientTests
         - package: AccessLensKit/ExploreFeatureTests
         - package: AccessLensKit/TourFeatureTests
+        - package: AccessLensKit/ProfileFeatureTests
     profile:
       config: Release
     analyze:
