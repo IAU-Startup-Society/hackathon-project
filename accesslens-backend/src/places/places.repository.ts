@@ -79,6 +79,20 @@ export class PlacesRepository {
     return rows;
   }
 
+  /**
+   * Places (of `ids`) with at least one published tour. Reads the Phase 04 `tours` table directly
+   * (no ToursModule import, which would be circular); fixture tours are hidden in production.
+   */
+  async withPublishedTour(ids: readonly string[], includeFixtures: boolean): Promise<Set<string>> {
+    if (ids.length === 0) return new Set();
+    const { rows } = await this.pool.query<{ place_id: string }>(
+      `SELECT DISTINCT t.place_id FROM tours t
+       WHERE t.place_id = ANY($1::uuid[]) AND t.status = 'published' AND ($2::boolean OR NOT t.is_fixture)`,
+      [[...ids], includeFixtures],
+    );
+    return new Set(rows.map((r) => r.place_id));
+  }
+
   /** Visible places by id (hidden places and, in production, fixtures are left out). */
   async findManyByIds(ids: readonly string[], includeFixtures: boolean): Promise<PlaceRow[]> {
     if (ids.length === 0) return [];

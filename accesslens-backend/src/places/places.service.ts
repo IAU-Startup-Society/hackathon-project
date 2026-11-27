@@ -63,18 +63,22 @@ export class PlacesService {
   }
 
   async summaries(rows: readonly PlaceRow[], asOf: Date): Promise<PlaceSummary[]> {
-    const loaded = await this.loadFacts(rows);
-    return rows.map((r) => toSummary(r, evidenceOf(loaded.get(r.id), asOf)));
+    const [loaded, tours] = await Promise.all([
+      this.loadFacts(rows),
+      this.repo.withPublishedTour(rows.map((r) => r.id), this.includeFixtures),
+    ]);
+    return rows.map((r) => toSummary(r, evidenceOf(loaded.get(r.id), asOf), tours.has(r.id)));
   }
 
   async detail(placeId: string): Promise<PlaceDetail> {
     const place = await this.repo.findById(placeId, this.includeFixtures);
     if (!place) throw new ProblemException('not_found', 'No such place.');
     const asOf = new Date();
-    const [floors, checkpoints, loaded] = await Promise.all([
+    const [floors, checkpoints, loaded, tours] = await Promise.all([
       this.repo.floorsOf(placeId),
       this.repo.checkpointsOf(placeId),
       this.loadFacts([place]),
+      this.repo.withPublishedTour([placeId], this.includeFixtures),
     ]);
     const facts = loaded.get(placeId);
     const general = facts ? describeFacts(facts.facts, asOf.toISOString()) : [];
@@ -94,7 +98,7 @@ export class PlacesService {
       floors: floors.map((f) => ({ id: f.id, levelIndex: f.level_index, label: f.label })),
       checkpoints: checkpoints.map(toCheckpoint),
       evidence: evidenceOf(facts, asOf),
-      hasTour: false,
+      hasTour: tours.has(placeId),
       lastUpdatedAt: place.updated_at.toISOString(),
       isFixture: place.is_fixture,
       facts: general.map(
@@ -129,14 +133,14 @@ function evidenceOf(loaded: LoadedFacts | undefined, asOf: Date): PlaceEvidenceS
   return { publishedObservations: s.observations, checkpointsWithEvidence: s.checkpoints, lastObservedAt: s.lastObservedAt ? new Date(s.lastObservedAt).toISOString() : null };
 }
 
-export function toSummary(r: PlaceRow, evidence: PlaceEvidenceSummary): PlaceSummary {
+export function toSummary(r: PlaceRow, evidence: PlaceEvidenceSummary, hasTour: boolean): PlaceSummary {
   return {
     id: r.id,
     name: r.name,
     category: r.category as PlaceCategory,
     location: { lat: r.lat, lon: r.lon },
     evidence,
-    hasTour: false,
+    hasTour,
     isFixture: r.is_fixture,
   };
 }

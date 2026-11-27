@@ -257,6 +257,32 @@ describe.skipIf(!url)('suitability API (integration)', () => {
     });
   });
 
+  describe('hasTour (Phase 04 tours table)', () => {
+    let version = 0;
+    const tour = (placeId: string, status: string, isFixture: boolean) =>
+      pool.query(
+        `INSERT INTO tours (id, place_id, kind, title, status, version, capture_permission, is_fixture, published_at)
+         VALUES ($1, $2, 'photo_walkthrough', '{"en":"Walkthrough","tr":"Gezinti"}', $3, $5, 'test permission', $4, CASE WHEN $3 = 'published' THEN now() END)`,
+        [uuidv7(), placeId, status, isFixture, ++version],
+      );
+
+    it('is true only with a published tour; fixture tours are hidden in production', async () => {
+      await tour(REAL_ID, 'draft', false);
+      const before = expectContract(PlaceDetail, (await get(`/v1/places/${REAL_ID}`)).json());
+      expect(before.hasTour).toBe(false);
+      await tour(REAL_ID, 'published', false);
+      await tour(FX_ID, 'published', true);
+      expect(expectContract(PlaceDetail, (await get(`/v1/places/${REAL_ID}`)).json()).hasTour).toBe(true);
+      const list = expectContract(PlaceList, (await get('/v1/places?bbox=20,10,30,45')).json());
+      expect(list.items.find((i) => i.id === REAL_ID)!.hasTour).toBe(true);
+      expect(list.items.find((i) => i.id === FX_ID)!.hasTour).toBe(true);
+      const prod = expectContract(PlaceDetail, (await get(`/v1/places/${REAL_ID}`, injectProd, prodToken)).json());
+      expect(prod.hasTour).toBe(true);
+      const prodList = expectContract(PlaceList, (await get('/v1/places?bbox=20,10,30,45', injectProd, prodToken)).json());
+      expect(prodList.items.map((i) => i.id)).not.toContain(FX_ID);
+    });
+  });
+
   describe('search', () => {
     it('finds places by name, tolerates typos and LIKE wildcards', async () => {
       const hit = expectContract(PlaceList, (await get('/v1/places/search?q=fixture%20hall')).json());
