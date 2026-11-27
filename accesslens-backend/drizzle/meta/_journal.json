@@ -36,6 +36,13 @@
       "when": 1795800450239,
       "tag": "0004_p02_lens",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795800992967,
+      "tag": "0005_p04_tours",
+      "breakpoints": true
     }
   ]
 }
