@@ -96,6 +96,6 @@ Started in parallel on 2026-11-27 under [PARALLEL-WORK.md](PARALLEL-WORK.md). Ea
 
 | Phase | Session state | Tasks done (with evidence in the phase file) | Blocked on |
 |---|---|---|---|
-| 02 — Lens + AI | NOT_STARTED | — | AI provider decision and key (fixture provider until then); iOS versions of iPhone 15 / 18 Pro Max |
+| 02 — Lens + AI | IN_PROGRESS | T01, T02 (backend), T03 (no live call), T04, T05, T06 — see [phase-02 §9](phases/phase-02-live-ar-and-ai.md#9-task-status-and-evidence-2026-11-27); T19 backend (`POST /v1/places`) done | AI key (fixture until then); iPhone 15 / 18 Pro Max not yet connected (iOS versions unknown); checkpoint creation endpoint from Phase 04 |
 | 03 — Map + AccessDNA | NOT_STARTED | — | — |
 | 04 — Tours + Capture | IN_PROGRESS (2026-11-27) | T01 plan (photos pending), T02 migration `0005`; checkpoints/connections API (`2e64664`); T09 moved to Phase 02 (ADR-021) | Walkthrough photos (T Blok, ≥ 3 stops) from the founder → `~/dev/accesslens-media/tours/iau-florya-t-blok/`; P02 publish (hotspots → published observations) |

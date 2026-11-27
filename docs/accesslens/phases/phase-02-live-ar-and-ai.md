@@ -1,6 +1,6 @@
 # Phase 02 — Live AR + AI Vertical Slice
 
-> **Phase status:** NOT_STARTED — requires founder approval · **Last updated:** 2026-11-27
+> **Phase status:** IN_PROGRESS (started 2026-11-27 under [PARALLEL-WORK](../PARALLEL-WORK.md)) · **Last updated:** 2026-11-27
 > **Read first:** [12 Roadmap](../12-roadmap.md) → this file → [09 Spatial experience](../09-spatial-experience.md) · [07 API & AI §4.6–§5](../07-api-and-ai-contracts.md#46-scans-and-keyframe-analysis) · [04 UX §5.5–5.7](../04-ux-and-design-system.md#55-lens-live-ar) · [10 Security & trust](../10-security-privacy-and-trust.md) · [STATUS](../STATUS.md).
 
 ---
@@ -43,6 +43,7 @@ On a real iPhone at a real, permitted location: open Lens, analyse a keyframe th
 | P02-T16 | Photo mode (camera or library) with 2D overlays; Simulator development path with fixture images | P0 | iOS | 0.5–1 | T12 | — |
 | P02-T17 | Device run: ≥ 10 trials of the [11 §5](../11-testing-and-evaluation.md#5-real-device-ar-protocol) protocol on the iPhone 13; record auto-placement rate and failures in STATUS | P0 | iOS + Data | 0.5 | all | — |
 | P02-T18 | A/B `gemini-4-hydrogen` vs `gemini-3.5-flash-lite` on 20–30 permitted frames (box usefulness, latency, cost) — informs ADR-005 | P1 | Backend | 0.5–1 | T03 | — |
+| P02-T19 | Places at capture time ([ADR-021](../17-decisions-and-open-questions.md#adr-021--places-are-created-at-capture-time-not-entered-by-hand)): Save-to-place takes the phone's fix (`gps_capture` + accuracy), lists nearby AccessLens places (~150 m viewport), offers "Add this place" (`POST /v1/places`: typed name + category, fix adjustable on a map → `map_pin`, optional Apple Place ID as `externalRef`, `409 possible_duplicate` within 75 m); floor and checkpoint chosen or created in the same flow (checkpoint creation via Phase 04's `POST /v1/places/{id}/checkpoints`) | P0 | Backend + iOS | 1.5–2 | T15, P04 checkpoints | — |
 
 ## 5. Expected behaviour and non-happy paths
 
@@ -72,3 +73,20 @@ On a real iPhone at a real, permitted location: open Lens, analyse a keyframe th
 | Provider key/billing late | Fixture provider; manual entry |
 | Swift 6 concurrency friction | Swift 5 mode for `SpatialKit` only |
 | Privacy of bystanders | Capture without people; P1 on-device face blur |
+
+## 9. Task status and evidence (2026-11-27)
+
+| ID | Status | Evidence |
+|---|---|---|
+| P02-T01 | DONE | Migration `0004_p02_lens` (`fb0c5a0`, pushed) + `0006_p02_ai_fields` (`2f641a3`): six tables, 06 §5 trust constraints; `test/integration/lens-schema.test.ts` (30 tests: every enum CHECK equals the contract registry; `ai_suggestions_stay_private`, `rejected_not_published`, `published_needs_place_and_confirmer`, `public_media_is_clean` reject violations); applied to dev DB `accesslens` and `accesslens_test_p02`. `observations.connection_id` FK added by Phase 04 (`0005`) |
+| P02-T02 | DONE (backend) | `b175dbc` media pipeline (sniff JPEG/PNG, HEIC refused, byte/pixel limits, sharp autoOrient re-encode without EXIF/GPS/XMP/ICC, opaque key, private object) and `5f688c0` DB-backed scans/frames, idempotent by `(scanId, clientFrameId)`; tests `test/unit/media.test.ts`, `test/integration/media.test.ts`, `lens-api.test.ts` (stored keyframe has no EXIF; the camera make written into the test JPEG is absent). Device location is deliberately not stored |
+| P02-T03 | DONE (unverified against the live API) | `4b680b0` Gemini adapter (`box_2d` → canonical, attribute filtering, one repair, one retry, safety → empty), prompt `kf-2026.11-1` as a TS module; 32 unit tests with mocked fetch; wired in `5f688c0` for `AI_PROVIDER=gemini` (default stays `fixture`). **No live call made — no key.** Claude Haiku adapter (P1) not started |
+| P02-T04 | DONE | `5f688c0`: post-rules (invalid/tiny boxes → null, IoU > 0.7 merged, human-only and non-applicable attributes dropped), suggestions persisted private with model visibility and limitations, failures recorded with status; `notSeenInFrame` + notices server-side |
+| P02-T05 | DONE | `5f688c0`: per-minute (6) and per-day (guest 20 / contributor 200) limits from `ai_analyses`, global daily budget `AI_DAILY_BUDGET_USD` (estimate; fixture costs 0), one concurrent analysis; 429 with `Retry-After` tested |
+| P02-T06 | DONE | `5f688c0`: PATCH confirm/correct/reject (owner only, published → 409), manual entry, anchors (`ar_session` only), publish (contributors; skips `not_reviewed`, `rejected`, `no_place`, `checkpoint_mismatch`, `fixture_data` — fixture suggestions never reach a real place), GET/DELETE scan; `lens-api.test.ts` 9 tests |
+| P02-T19 | IN_PROGRESS | Backend `dcfc03d`: `POST /v1/places` (contributor, 75 m duplicates, Apple Place ID only as reference); `test/integration/places-write.test.ts` 4 tests. iOS flow and checkpoint creation (Phase 04 endpoint) pending |
+| P02-T07, T09–T11, T13, T14 | IN_PROGRESS | SpatialKit being built (commits `ios(spatial): …`); simulator unit tests only — nothing verified on a device yet |
+| P02-T08, T12, T15–T18 | NOT_STARTED | — |
+
+Full backend suite on `accesslens_test_p02` at `dcfc03d`: **215/215 passed** (whole working tree, incl. other sessions' files).
+
