@@ -15,7 +15,7 @@
 
 | Area | Phase 02 (Lens + AI) | Phase 03 (Map + AccessDNA) | Phase 04 (Tours + Capture) |
 |---|---|---|---|
-| Backend modules (`accesslens-backend/src/`) | `scans/`, `analysis/` (incl. `prompts/`), `observations/` (new), `media/` (new — creates the sharp re-encode + storage pipeline) | `places/` (from Phase 01 — now owned by 03), `catalog/`, `suitability/`, `reviews/` | `tours/` (new), `checkpoints/` (new: create checkpoint, connections), `media/uploads*` files inside `media/` **after** Phase 02 has committed `media/`, `places/places-write.*` (create place) as separate files |
+| Backend modules (`accesslens-backend/src/`) | `scans/`, `analysis/` (incl. `prompts/`), `observations/` (new), `media/` (new — creates the sharp re-encode + storage pipeline), `places/places-write.*` (create place, [ADR-021](17-decisions-and-open-questions.md#adr-021--places-are-created-at-capture-time-not-entered-by-hand)) as separate files | `places/` (from Phase 01 — now owned by 03), `catalog/`, `suitability/`, `reviews/` | `tours/` (new), `checkpoints/` (new: create checkpoint, connections), `media/uploads*` files inside `media/` **after** Phase 02 has committed `media/` |
 | Tables (migrations) | `scans`, `media_assets`, `scan_frames`, `ai_analyses`, `observations`, `spatial_anchors` | `measurements`, `verifications`, `reviews` | `checkpoint_connections`, `tours`, `tour_nodes`, `tour_links`, `hotspots` |
 | Drizzle table definitions | `src/db/schema-lens.ts` (new) | `src/db/schema-facts.ts` (new) | `src/db/schema-tours.ts` (new) |
 | Contracts (`packages/contracts/src/`) | `analysis.ts`, `observations.ts` (new), `media.ts` (new) | `places.ts` (additive), `catalog.ts`, `suitability.ts` (new) | `tours.ts`, `capture.ts` (new) |
@@ -80,7 +80,8 @@ Anything not listed (e.g. `app.module.ts`, `src/db/schema.ts`, `Package.swift`, 
 |---|---|---|
 | Phase 03 facts from observations (P03-T03) | Phase 02 `observations` migration (P02-T01) — **Phase 02 does this first and commits it early** | Engine, catalog, profiles and map work need nothing from 02; use clearly labelled fixture facts |
 | Phase 04 presigned uploads (P04-T03) | Phase 02 `media/` pipeline (P02-T02) | Tour tables, tour API, viewer and photos first |
-| Phase 04 capture flow (P04-T09) | Phase 02 save-to-place (P02-T15) | Do it last |
+| ~~Phase 04 capture flow (P04-T09)~~ | Moved to Phase 02 as P02-T19 by [ADR-021](17-decisions-and-open-questions.md#adr-021--places-are-created-at-capture-time-not-entered-by-hand) (2026-11-27): place + floor + checkpoint creation at capture time | Phase 04 does not build the iOS flow; P04-T11 connections still use Phase 04's `checkpoints/` |
+| Phase 02 capture flow creating a checkpoint/floor (P02-T19) | Phase 04 `checkpoints/` backend: `POST /v1/places/{id}/checkpoints` (with floor by `floorLevelIndex`, [07 §4.5](07-api-and-ai-contracts.md#45-checkpoints-and-connections)) — **Phase 04 commits this early** | Phase 02 builds place creation (`POST /v1/places`) and the iOS flow first; checkpoint creation joins when the endpoint lands |
 | Phase 04 measurements (P04-T10, P1) | Phase 03 `measurements` table (P03-T03) | Skip until it lands |
 | Phase 04 hotspots → published observations | Phase 02 publish (P02-T06) | Author hotspots against fixture observations, labelled; relink in Phase 05 |
 

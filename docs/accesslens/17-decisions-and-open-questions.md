@@ -32,6 +32,7 @@ On 2026-11-27 the founder accepted ADR-002, 003, 004 (Drizzle), 005 (Gemini), 00
 | 018 | Product and module names | **Open — founder decision** | Pitch |
 | 019 | Native RealityKit panorama viewer | Recommended | 04 (P1) |
 | 020 | Privacy posture for the hackathon vs public launch | Recommended | 02 |
+| 021 | Places are created at capture time, not entered by hand | **Accepted 2026-11-27** (founder) | 02 |
 
 ## 2. Architecture decision records
 
@@ -119,6 +120,10 @@ On 2026-11-27 the founder accepted ADR-002, 003, 004 (Drizzle), 005 (Gemini), 00
 ### ADR-020 — Privacy posture for the hackathon vs public launch
 
 **Context:** KVKK requires a transfer mechanism for routine transfers abroad (standard contract notified to the Authority within 5 business days; explicit consent fits only occasional transfers); provider DPAs do not mention Türkiye; Principle Decision 2026/347 requires separate notice and consent texts [PRV-01–PRV-07, PRV-20–PRV-22]. **Decision:** **Hackathon:** only team members use the app; capture only at permitted locations with no identifiable people; profiles on device; consent screen naming the provider before the first upload; paid provider tier; short retention. **Public launch / pilot:** blocked until counsel confirms the controller, lawful bases, transfer mechanism (signed standard contract or an in-country/EU processing route), DPIA, notice texts and VERBİS status ([10 §10](10-security-privacy-and-trust.md#10-questions-for-legal-counsel)). **Reversibility:** n/a (governance).
+
+### ADR-021 — Places are created at capture time, not entered by hand
+
+**Context (2026-11-27):** Phase 01 seeded the pilot place from a hand-typed coordinate. The founder's product intent: the first person who scans a place defines it; everyone after sees it already there; nobody types coordinates per place. **Decision (accepted by the founder):** the Phase 02 "save to place" flow takes the phone's location at capture (`location_source = gps_capture`, with its accuracy) and offers **nearby AccessLens places** (viewport query around the fix, ~150 m) plus **"Add this place"**. Creating a place uses `POST /v1/places` ([07 §4.3](07-api-and-ai-contracts.md#43-places)): a contributor-entered name and category, the GPS fix (adjustable on a map when indoor accuracy is poor → `map_pin`), an optional Apple Place ID as `externalRef` — never stored MapKit names or other MapKit data ([ADR-011](#adr-011--map-and-place-data-strategy)) — and `409 possible_duplicate` candidates within 75 m. Floor and checkpoint are chosen or created by the contributor in the same flow (indoors GPS cannot tell floors or rooms). This moves place/checkpoint creation from P04-T09 into Phase 02 (new task P02-T19); the seeded T Blok stays as the demo's known place. **Clarifications recorded with the decision:** no model is trained per place — the multimodal model is used as-is and what accumulates per place is human-confirmed data; persistent AR anchors so a later visitor sees markers at the same physical spot (ARWorldMap relocalisation) stay in Phase 07 — the founder chose not to add them to the hackathon. **Reversibility:** high. **Reconsider if:** duplicate places become a moderation problem (Phase 06 merging).
 
 ## 3. Assumptions
 
