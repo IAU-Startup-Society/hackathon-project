@@ -12,7 +12,8 @@ Upgrade of the existing Lens (not a new app): continuous on-device segmentation 
 | [05 Tests & performance](05-test-and-performance-report.md) | What ran, numbers, device checklist |
 | [06 Limitations & risks](06-known-limitations-and-risk-register.md) | What not to claim |
 | [07 Demo & runbook](07-demo-and-runbook.md) | Setup, env var names, demo script |
-| [DECISIONS](DECISIONS.md) | D-L2-01 … 13 |
+| [DECISIONS](DECISIONS.md) | D-L2-01 … 20 |
+| [eval/](eval/) | Labelled evaluation set (annotations only) |
 | [phases/](phases/) | 01 detection+autoscan · 02 segmentation+tracking · 03 rendering · 04 traversability · 05 cloud fusion · 06 LiDAR (deferred) · 07 product integration · 08 validation |
 
 Related main docs: [../accesslens/09-spatial-experience.md](../accesslens/09-spatial-experience.md), [../accesslens/08-accessibility-engine.md](../accesslens/08-accessibility-engine.md), [../accesslens/10-security-privacy-and-trust.md](../accesslens/10-security-privacy-and-trust.md).

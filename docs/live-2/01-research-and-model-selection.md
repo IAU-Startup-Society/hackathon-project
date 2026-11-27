@@ -47,3 +47,19 @@ Apple: 26 ms on iPhone 16 Pro. Relative (not metric) depth; could support geomet
 ## 5. Decision
 
 DETR F16P8 via Core ML + Vision, behind `SegmentationModelAdapter`, delivered by a verified fetch script into a synchronized Xcode folder (builds without it; the Lens says "Live detection not installed"). Gemini stays the semantic layer at low frequency. See DECISIONS.md D-L2-01…04.
+
+## 6. Licence verification of the distributed file (2026-11-28)
+
+| Check | Finding |
+|---|---|
+| Package metadata (`model.mlmodel`) | "Apache 2. Please, see the original model for details: https://huggingface.co/facebook/detr-resnet-50-panoptic"; author line cites Carion et al. |
+| Upstream model card | `facebook/detr-resnet-50-panoptic` — licence tag apache-2.0; trained on COCO 2017 panoptic |
+| Apple's Hugging Face distribution of the same conversion family | `apple/coreml-detr-semantic-segmentation` — apache-2.0 (lists F32/F16; P8 quantised variants mentioned without file names) |
+| Code licence | `facebookresearch/detr` LICENSE = Apache-2.0 (SPDX via GitHub API), "Copyright 2020 - present, Facebook, Inc."; **no NOTICE file** in the repo |
+| Obligations (Apache-2.0 §4) | ship a copy of the licence ✔ (`AccessLens/LiveModels/THIRD-PARTY-NOTICES.txt`, bundled); keep attribution ✔ (notice + in-app *About live detection*); state modifications — the conversion/quantisation is Apple's and stated; AccessLens does not modify the file ✔; no NOTICE to propagate |
+
+Not legal advice; COCO annotations (CC BY 4.0) concern the training data, not the shipped weights.
+
+## 7. Actual label taxonomy (from the model metadata)
+
+201 slots, 133 named (COCO-panoptic). **Present and used:** chair, couch, bench, dining table / table, backpack, handbag, suitcase, cardboard, potted plant, bicycle, motorcycle, person, stairs, door, fire hydrant; walkable: floor (wood/other), rug, pavement, road, gravel, dirt, sand, grass, platform, playingfield, railroad, snow; small things counted only when on the floor: bottle, cup, book, umbrella, sports ball, teddy bear, frisbee, kite. **Absent:** cable, threshold, curb, ramp, handrail, box (only "cardboard"), bin, cart, narrow passage, wet/uneven surface, step. These can only come from the cloud prompt (as coded hints without outlines) — stated in the app's *About live detection* sheet.

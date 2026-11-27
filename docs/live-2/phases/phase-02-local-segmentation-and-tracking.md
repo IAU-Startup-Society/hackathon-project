@@ -20,3 +20,5 @@
 **Acceptance.** One mask per instance region ✅ (touching same-class objects merge — documented); no stale mask after one missed frame (tracks hidden at `consecutiveMisses > 0`) ✅ tests; transform tests ✅; 5–12 Hz on device ⏳.
 
 **Fallback.** DeepLabV3 adapter (no floor) or lower rate. **Risks.** R-02, R-03.
+
+**Stabilisation pass (2026-11-28).** Fragment merging (≤ 2 % gap), world-space floor smoothing, hysteresis (2 frames), adaptive pacing, compute-unit choice + on-device benchmark, metrics recorder. Evaluation on 11 labelled frames: recall 63 % strict / 79 % lenient (05 §2). Taxonomy checked against the model metadata (01 §7). Device latency still **not measured**.

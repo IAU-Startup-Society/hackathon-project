@@ -1,0 +1,566 @@
+{
+ "version": 1,
+ "created": "2026-11-28",
+ "annotator": "Claude (visual, from grid overlays) \u2014 boxes approximate, no pixel masks",
+ "coordinates": "[x0,y0,x1,y1] upright-normalised, top-left origin",
+ "imageRoot": "accesslens-backend/var/storage/media (gitignored; files identified by sha256)",
+ "rules": {
+  "optional": "not counted as missed if undetected; detections on it are not false positives",
+  "ignore": "people: never scored, never sent to the cloud for evaluation",
+  "unsupported": "category absent from the on-device model's labels: listed to measure what the cloud must cover",
+  "path": "in = in the walkway ahead, edge = at the side of the walkway, away = clearly off it"
+ },
+ "frames": [
+  {
+   "id": "f3",
+   "file": "keyframe/3afe80e7e6c9446b980f3dd8412031d7.jpg",
+   "sha256": "9fb1189dfce0e5672ebc7ca64bfce7b5b427fd223dca23faa10b9b041e9270bb",
+   "lighting": "indoor artificial",
+   "objects": [
+    {
+     "class": "chair",
+     "box": [
+      0.4,
+      0.08,
+      0.58,
+      0.3
+     ],
+     "path": "away"
+    },
+    {
+     "class": "chair",
+     "box": [
+      0.55,
+      0.06,
+      0.82,
+      0.27
+     ],
+     "path": "away"
+    },
+    {
+     "class": "chair",
+     "box": [
+      0.2,
+      0.07,
+      0.32,
+      0.22
+     ],
+     "path": "away"
+    },
+    {
+     "class": "table",
+     "box": [
+      0.12,
+      0.05,
+      0.75,
+      0.17
+     ],
+     "optional": true
+    },
+    {
+     "class": "person",
+     "box": [
+      0.1,
+      0.0,
+      0.4,
+      0.07
+     ],
+     "ignore": true
+    },
+    {
+     "class": "door",
+     "box": [
+      0.78,
+      0.0,
+      1.0,
+      0.72
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "f5",
+   "file": "keyframe/4d90d3fe589a18d76194938b5035c95f.jpg",
+   "sha256": "8f01a2fc2a6057fd23e27c1dc46c349338cdcfa0261fa951a21c76661071cae3",
+   "lighting": "indoor artificial",
+   "objects": [
+    {
+     "class": "chair",
+     "box": [
+      0.3,
+      0.3,
+      0.52,
+      0.48
+     ],
+     "path": "away"
+    },
+    {
+     "class": "door",
+     "box": [
+      0.08,
+      0.0,
+      0.55,
+      1.0
+     ],
+     "optional": true
+    },
+    {
+     "class": "table",
+     "box": [
+      0.0,
+      0.28,
+      0.3,
+      0.43
+     ],
+     "optional": true
+    },
+    {
+     "class": "table",
+     "box": [
+      0.84,
+      0.28,
+      1.0,
+      0.48
+     ],
+     "optional": true
+    },
+    {
+     "class": "person",
+     "box": [
+      0.28,
+      0.28,
+      0.4,
+      0.42
+     ],
+     "ignore": true
+    }
+   ]
+  },
+  {
+   "id": "f7",
+   "file": "keyframe/5a2a1d6a2f15743bb83f22e797c1492c.jpg",
+   "sha256": "e72cd57915e7087df54b8a4efdda5c332b3cf0ca0e07b9e2b1b5d52923654277",
+   "lighting": "indoor artificial",
+   "objects": []
+  },
+  {
+   "id": "f14",
+   "file": "keyframe/83fc00fcdb789cfb4768af535fd18a6f.jpg",
+   "sha256": "63953f8f57c96cf954093d242eeb2b2f0f2608bb07e64ee9d26747fdb21301d9",
+   "lighting": "indoor artificial",
+   "objects": [
+    {
+     "class": "unknown_object",
+     "box": [
+      0.38,
+      0.33,
+      0.46,
+      0.52
+     ],
+     "path": "edge",
+     "note": "broom and dustpan in a corner"
+    },
+    {
+     "class": "door",
+     "box": [
+      0.54,
+      0.08,
+      0.7,
+      0.5
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "f15",
+   "file": "keyframe/84250a893c4fef3410173bd6dd4f1d39.jpg",
+   "sha256": "f5c3b7edcc768628128ae06a23a522d5a609cb1ee80b5a8cdd6029563415bd94",
+   "lighting": "indoor artificial",
+   "objects": [
+    {
+     "class": "chair",
+     "box": [
+      0.38,
+      0.46,
+      0.62,
+      0.75
+     ],
+     "path": "in"
+    },
+    {
+     "class": "chair",
+     "box": [
+      0.75,
+      0.46,
+      0.98,
+      0.71
+     ],
+     "path": "edge"
+    },
+    {
+     "class": "chair",
+     "box": [
+      0.3,
+      0.4,
+      0.42,
+      0.56
+     ],
+     "path": "away"
+    },
+    {
+     "class": "table",
+     "box": [
+      0.0,
+      0.36,
+      1.0,
+      0.6
+     ],
+     "optional": true
+    },
+    {
+     "class": "person",
+     "box": [
+      0.05,
+      0.36,
+      0.2,
+      0.42
+     ],
+     "ignore": true
+    },
+    {
+     "class": "person",
+     "box": [
+      0.65,
+      0.35,
+      0.75,
+      0.39
+     ],
+     "ignore": true
+    }
+   ]
+  },
+  {
+   "id": "f19",
+   "file": "keyframe/c56419fc4fa233258ddf98fb07f9d20d.jpg",
+   "sha256": "182573fb3521f69b682d5b6d8cd804d503c4e0947c771e0d02a524a583c6a611",
+   "lighting": "indoor artificial",
+   "objects": [
+    {
+     "class": "chair",
+     "box": [
+      0.3,
+      0.17,
+      0.52,
+      0.45
+     ],
+     "path": "edge"
+    },
+    {
+     "class": "chair",
+     "box": [
+      0.44,
+      0.13,
+      0.62,
+      0.37
+     ],
+     "path": "away"
+    },
+    {
+     "class": "chair",
+     "box": [
+      0.53,
+      0.13,
+      0.78,
+      0.4
+     ],
+     "path": "away"
+    },
+    {
+     "class": "table",
+     "box": [
+      0.0,
+      0.05,
+      1.0,
+      0.37
+     ],
+     "optional": true
+    },
+    {
+     "class": "person",
+     "box": [
+      0.56,
+      0.05,
+      0.62,
+      0.1
+     ],
+     "ignore": true
+    },
+    {
+     "class": "threshold",
+     "box": [
+      0.18,
+      0.42,
+      1.0,
+      1.0
+     ],
+     "unsupported": true,
+     "note": "raised floor edge strip"
+    }
+   ]
+  },
+  {
+   "id": "f22",
+   "file": "keyframe/e99ec6cac11e48e000b76ea54a92e53a.jpg",
+   "sha256": "d7fd5f96e181521bda629354d2676a59db3215951ee668e92ad04ad5bdc4217b",
+   "lighting": "indoor artificial",
+   "objects": [
+    {
+     "class": "chair",
+     "box": [
+      0.5,
+      0.13,
+      0.68,
+      0.39
+     ],
+     "path": "away"
+    },
+    {
+     "class": "chair",
+     "box": [
+      0.7,
+      0.14,
+      0.92,
+      0.38
+     ],
+     "path": "away"
+    },
+    {
+     "class": "chair",
+     "box": [
+      0.82,
+      0.12,
+      0.99,
+      0.32
+     ],
+     "path": "away"
+    },
+    {
+     "class": "table",
+     "box": [
+      0.0,
+      0.05,
+      1.0,
+      0.35
+     ],
+     "optional": true
+    },
+    {
+     "class": "person",
+     "box": [
+      0.0,
+      0.0,
+      1.0,
+      0.08
+     ],
+     "ignore": true
+    },
+    {
+     "class": "threshold",
+     "box": [
+      0.38,
+      0.36,
+      1.0,
+      0.92
+     ],
+     "unsupported": true,
+     "note": "raised floor edge strip"
+    }
+   ]
+  },
+  {
+   "id": "f23",
+   "file": "keyframe/eb1c138aad6e86b8b86e4a8d54da5ac2.jpg",
+   "sha256": "9f83bdef9dd7529279a1d50181fee14abcc215a4656e36051548a16c29a5c599",
+   "lighting": "indoor artificial",
+   "objects": [
+    {
+     "class": "chair",
+     "box": [
+      0.1,
+      0.04,
+      0.32,
+      0.31
+     ],
+     "path": "away"
+    },
+    {
+     "class": "chair",
+     "box": [
+      0.43,
+      0.0,
+      0.6,
+      0.27
+     ],
+     "path": "away"
+    },
+    {
+     "class": "table",
+     "box": [
+      0.15,
+      0.0,
+      0.65,
+      0.12
+     ],
+     "optional": true
+    },
+    {
+     "class": "person",
+     "box": [
+      0.0,
+      0.0,
+      0.05,
+      0.2
+     ],
+     "ignore": true
+    },
+    {
+     "class": "cable",
+     "box": [
+      0.82,
+      0.62,
+      0.98,
+      0.75
+     ],
+     "unsupported": true
+    },
+    {
+     "class": "threshold",
+     "box": [
+      0.0,
+      0.28,
+      0.45,
+      1.0
+     ],
+     "unsupported": true,
+     "note": "raised floor edge strip"
+    }
+   ]
+  },
+  {
+   "id": "f37",
+   "file": "photo/4ef8f72f16c9b8f9b0f490a5c1ca97df.jpg",
+   "sha256": "0a4584cf61b0506876d3476a4a7c77fb653124c69622ddb383f51fa13d89eb5a",
+   "lighting": "indoor artificial",
+   "objects": [
+    {
+     "class": "stairs",
+     "box": [
+      0.08,
+      0.58,
+      1.0,
+      0.82
+     ],
+     "path": "in",
+     "note": "descending flight ahead"
+    },
+    {
+     "class": "handrail",
+     "box": [
+      0.0,
+      0.5,
+      0.35,
+      0.78
+     ],
+     "unsupported": true
+    },
+    {
+     "class": "stairs",
+     "box": [
+      0.0,
+      0.0,
+      0.15,
+      0.25
+     ],
+     "optional": true,
+     "note": "upper flight; added after review (annotation omission)"
+    },
+    {
+     "class": "unknown_object",
+     "box": [
+      0.92,
+      0.8,
+      1.0,
+      0.92
+     ],
+     "path": "edge",
+     "note": "metal bin by the wall; added after review (annotation omission)"
+    }
+   ]
+  },
+  {
+   "id": "f39",
+   "file": "photo/5f29c9aa877284360cf8c014e8efdf22.jpg",
+   "sha256": "7515c4a977b9a9620bdf34f47d117b9b9901599e7dba12921f7dfcee71fb5c73",
+   "lighting": "indoor artificial",
+   "objects": [
+    {
+     "class": "door",
+     "box": [
+      0.0,
+      0.0,
+      0.36,
+      1.0
+     ],
+     "optional": true,
+     "note": "open fire door"
+    },
+    {
+     "class": "narrow_passage",
+     "box": [
+      0.28,
+      0.05,
+      0.75,
+      0.82
+     ],
+     "unsupported": true
+    },
+    {
+     "class": "door",
+     "box": [
+      0.28,
+      0.05,
+      0.77,
+      0.84
+     ],
+     "optional": true,
+     "note": "doorway opening; added after review"
+    }
+   ]
+  },
+  {
+   "id": "f33",
+   "file": "photo/13b078b70a572bc8c3986710a0ea1005.jpg",
+   "sha256": "0d8362942b78cf70f5609db7aef4ef3a710d6485767c504a7ffe7a18ec50fd0e",
+   "lighting": "dark",
+   "objects": [
+    {
+     "class": "stairs",
+     "box": [
+      0.0,
+      0.1,
+      1.0,
+      1.0
+     ],
+     "path": "in",
+     "lighting": "dark",
+     "note": "outdoor steps at night"
+    }
+   ]
+  }
+ ],
+ "revisions": [
+  "2026-11-28: 3 objects added to f37/f39 after reviewing the first run's false positives (annotation omissions); the first run's numbers are kept in docs/live-2/05 for transparency."
+ ]
+}

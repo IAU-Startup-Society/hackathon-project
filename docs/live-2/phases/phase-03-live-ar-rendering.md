@@ -16,3 +16,5 @@
 **Not done (by design).** World-space labels for dynamic objects (they move; 2D tracking instead). Existing RealityKit markers remain for reviewed findings only.
 
 **Evidence.** Simulator screenshots (xcresult attachments): stairs silhouette amber with "level change ahead"; chairs drawn neutral "outside the estimated path".
+
+**Stabilisation pass (2026-11-28).** One-frame faint fade-out outline for missed objects; "position unclear" drawn only in the lower-central area; diagnostics panel (*Show measurements*); *About live detection* sheet with model, limits and licence; empty-state copy fixed. Alignment on the phone still **not verified**.
