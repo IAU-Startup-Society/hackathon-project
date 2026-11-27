@@ -70,16 +70,16 @@ Task status: `NOT_STARTED` · `IN_PROGRESS` · `BLOCKED (reason)` · `DONE (evid
 | ID | Status | Evidence / notes |
 |---|---|---|
 | P04-T01 | IN_PROGRESS — plan done, photos pending | Plan and permission below (§9.1) |
-| P04-T02 | NOT_STARTED | Waits for P02-T01 (`media_assets`, `observations` are FK targets) |
+| P04-T02 | DONE | Migration `0005_p04_tours` (`5df3b60`): five tables + FK `observations.connection_id`; `test/integration/tours-schema.test.ts` 13/13 on `accesslens_test_p04`; applied to the dev DB; full suite 120/120 at that commit |
 | P04-T03 | NOT_STARTED | Waits for P02-T02 (`media/` pipeline) |
 | P04-T04 | NOT_STARTED | |
 | P04-T05 | NOT_STARTED | |
 | P04-T06 | NOT_STARTED | |
 | P04-T07 | NOT_STARTED | |
 | P04-T08 | SKIPPED (no 360° camera — founder, 2026-11-27) | Revisit only if real spherical images become available |
-| P04-T09 | NOT_STARTED | Waits for P02-T15 (save-to-place) |
+| P04-T09 | MOVED to Phase 02 (P02-T19) — [ADR-021](../17-decisions-and-open-questions.md#adr-021--places-are-created-at-capture-time-not-entered-by-hand), 2026-11-27 | Place and in-app checkpoint creation now belong to Phase 02. Phase 04 supplies the backend `POST /v1/places/{id}/checkpoints` (with `floorLevelIndex`), committed early in `2e64664` (5/5 integration tests, `test/integration/checkpoints.test.ts`); the `POST /v1/places` contract already in `capture.ts` is left for Phase 02 to implement |
 | P04-T10 | NOT_STARTED | Waits for P03-T03 (`measurements`) |
-| P04-T11 | NOT_STARTED | |
+| P04-T11 | IN_PROGRESS | Backend done in `2e64664` (`GET/POST /v1/places/{id}/connections`, tests); iOS UI not started |
 
 ### 9.1 Capture plan — İAÜ Florya T Blok (P04-T01)
 

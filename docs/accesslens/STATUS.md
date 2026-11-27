@@ -98,4 +98,4 @@ Started in parallel on 2026-11-27 under [PARALLEL-WORK.md](PARALLEL-WORK.md). Ea
 |---|---|---|---|
 | 02 — Lens + AI | NOT_STARTED | — | AI provider decision and key (fixture provider until then); iOS versions of iPhone 15 / 18 Pro Max |
 | 03 — Map + AccessDNA | NOT_STARTED | — | — |
-| 04 — Tours + Capture | IN_PROGRESS (2026-11-27) | T01 plan done (photos pending) | Walkthrough photos (T Blok, ≥ 3 stops) from the founder → `~/dev/accesslens-media/tours/iau-florya-t-blok/`; P02-T01 migration (FKs to `media_assets`, `observations`); P02 `media/` (uploads); P02 publish (hotspots) |
+| 04 — Tours + Capture | IN_PROGRESS (2026-11-27) | T01 plan (photos pending), T02 migration `0005`; checkpoints/connections API (`2e64664`); T09 moved to Phase 02 (ADR-021) | Walkthrough photos (T Blok, ≥ 3 stops) from the founder → `~/dev/accesslens-media/tours/iau-florya-t-blok/`; P02 publish (hotspots → published observations) |
