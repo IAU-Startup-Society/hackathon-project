@@ -118,7 +118,7 @@ Templates only prefill settings. Users see every requirement and can change any 
 | R14 turning space | off | preferred (150 cm) | off | off | off | off | off | off |
 
 - `aidClearWidthCm` starts **empty** in every template, so the width requirements stay inactive until the user enters their own width. We do not guess wheelchair widths.
-- The 8.33 % prefill corresponds to a 1:12 running slope, the maximum in the 2010 US ADA Standards, and is shown with that label. Turkish and other references are listed in [01 Research §5](01-research.md#5-accessibility-measurement-standards-and-legal-context). The user can change it at any time.
+- The 8.33 % prefill corresponds to a 1:12 running slope, the maximum in the 2010 US ADA Standards, and is shown with that label. Türkiye's zoning regulation instead makes the maximum depend on the ramp's rise (1:12 up to 15 cm, then 1:14, 1:16 and 1:20 above 1 m), so the reference panel shows both and says which conditions apply ([01 Research §5](01-research.md#5-accessibility-measurement-standards-and-legal-context)). The user can change the value at any time. Catalog v1.1 may add ramp rise as a measured quantity so that rise-dependent references can be displayed per ramp; the engine still compares only against the user's own limit.
 - Template keys are stored only to show "based on: walker template". They are never sent to analytics as a disability category.
 
 ## 6. Fact resolution
@@ -195,7 +195,7 @@ The engine never reads the system clock: `asOf` is an input, which keeps results
 
 ### 7.1 Inputs and outputs
 
-`evaluate(placeFacts, profile, asOf, { catalogVersion, engineVersion }) → SuitabilityResult` is a pure function in `packages/engine` (TypeScript), used by the API. A later Swift or Kotlin port must pass the same fixtures ([§12](#12-fixtures-and-expected-results)).
+`evaluate(placeFacts, profile, asOf, { catalogVersion, engineVersion }) → SuitabilityResult` is a pure function in `accesslens-backend/packages/engine` (TypeScript), used by the API. A later Swift or Kotlin port must pass the same fixtures ([§12](#12-fixtures-and-expected-results)).
 
 ### 7.2 Scopes and aggregation
 
@@ -323,7 +323,7 @@ Messages are returned as keys and arguments; clients render localized text from 
 
 ## 12. Fixtures and expected results
 
-Fixtures are **synthetic test data**, always flagged `dataset: "fixture"`, and never shown as real places. They live at `packages/engine/fixtures/` (proposed path, Phase 03).
+Fixtures are **synthetic test data**, always flagged `dataset: "fixture"`, and never shown as real places. They live at `accesslens-backend/packages/engine/fixtures/` (proposed path, Phase 03).
 
 ### 12.1 Fixture place FX-01 "Fixture Hall" (`asOf = 2026-11-27T12:00:00Z`)
 

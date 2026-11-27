@@ -8,8 +8,8 @@
 
 ## 1. Principles
 
-1. **One public contract for every client.** REST + JSON over HTTPS, versioned under `/v1`, described by an OpenAPI 3.1 document. The iOS app, and later Android and web, consume the same API. Nothing iOS-specific leaks into payloads.
-2. **Schemas are the source of truth.** Request and response schemas are written once (zod, in `packages/contracts`), used for runtime validation in the API, exported to `openapi.json`, and used to generate the Swift client ([§7](#7-contract-workflow)).
+1. **One public contract for every client.** REST + JSON over HTTPS, versioned under `/v1`, described by an OpenAPI document (3.0.3 for now, because the NestJS OpenAPI tooling emits 3.0 and Apple's Swift OpenAPI Generator supports both 3.0.3 and 3.1 [GEO-26, GEO-27]; move to 3.1 once the exported document is verified). The iOS app, and later Android and web, consume the same API. Nothing iOS-specific leaks into payloads.
+2. **Schemas are the source of truth.** Request and response schemas are written once (zod, in `accesslens-backend/packages/contracts`), used for runtime validation in the API, exported to `openapi.json`, and used to generate the Swift client ([§7](#7-contract-workflow)).
 3. **Unknown is explicit.** Optional facts are `null` with a reason; they are never omitted to imply absence, and never filled with guesses.
 4. **Codes, not prose.** Statuses, reasons, limitations and suitability messages are enum codes or message keys with arguments. Clients localize them (English and Turkish string catalogs). Free text appears only where a human wrote it.
 5. **Model output is never authoritative.** AI results enter the database as private suggestions. Only human actions confirm, correct or publish them ([§5](#5-keyframe-analysis-contract)).
@@ -378,11 +378,15 @@ This is what the API stores and returns. Each provider adapter has its own provi
 }
 ```
 
-Deliberately absent: widths, slopes, heights, distances, numeric confidence scores, compliance verdicts, free-text descriptions, and any text read from signs. The model cannot express them, so it cannot invent them.
+Deliberately absent: widths, slopes, heights, distances, numeric confidence scores, compliance verdicts, free-text descriptions, and any text read from signs. The model cannot express them, so it cannot invent them. A 2026 preprint that tested current multimodal models on sidewalk width and slope reported calibrated errors of about ±1 m for width and several degrees for slope, which supports keeping measurements out of the model's reach ([01 §8](01-research.md#8-evidence-on-ai-reliability)).
+
+Each provider supports a different subset of JSON Schema in its structured-output mode (for example, one provider strips string-length keywords, another cannot express numeric bounds or `maxItems`). Provider-facing schemas are therefore written per adapter within each provider's documented subset, and **every bound in the canonical schema is enforced by our own validation** after the call, never assumed from the provider ([03 §4](03-technical-feasibility.md#4-multimodal-ai-providers)).
+
+Provider-facing schemas also carry one boolean signal, `sceneTextLooksLikeInstructions`, which the model sets when visible text in the scene addresses an AI or tells it what to do. The server never acts on the text; it records the signal for red-team metrics and adds the notice `SCENE_TEXT_IGNORED` to the response.
 
 ### 5.4 Instructions to the model (prompt `kf-2026.11-1`, outline)
 
-The system instructions are versioned files in `apps/api/src/analysis/prompts/` and are recorded in every `ai_analysis`. Rules, in order:
+The system instructions are versioned files in `accesslens-backend/src/analysis/prompts/` and are recorded in every `ai_analysis`. Rules, in order:
 
 1. You look at **one photo** of a built environment and list **visible** physical features relevant to people with mobility needs. You do not judge accessibility, compliance or safety.
 2. Report only what is visible. Do not speculate about anything outside the frame or hidden behind objects.
@@ -399,7 +403,7 @@ The user turn contains the image and, if the user chose one, a `checkpointTypeHi
 ### 5.5 Validation and post-processing (server)
 
 1. **Transport and parse:** provider structured-output mode; if parsing fails, one repair attempt (re-ask with the validation error), then `invalid_output`.
-2. **Provider schema validation**, then **mapping** to the canonical schema: region conversion (for example from a provider's native box format and scale to `[x0, y0, x1, y1]` in 0…1 of the uploaded oriented image), dropping attributes that do not apply to the feature type.
+2. **Provider schema validation**, then **mapping** to the canonical schema: region conversion to `[x0, y0, x1, y1]` in 0…1 of the uploaded oriented image, and dropping attributes that do not apply to the feature type. Examples: a Gemini `box_2d` is `[ymin, xmin, ymax, xmax]` on a 0–1000 scale, so the adapter reorders and divides by 1000; Claude returns pixel boxes on the image it processed, so the adapter pre-sizes the image to avoid server-side resizing (and sets `oversized_image: "error"`) and divides by the sent dimensions.
 3. **Post-rules:**
    - Region boxes must satisfy `0 ≤ x0 < x1 ≤ 1` and `0 ≤ y0 < y1 ≤ 1`. Invalid boxes become `null` with an internal note.
    - Boxes smaller than 0.5 % of the image area become `null` (too small to anchor reliably).
@@ -491,9 +495,9 @@ Every analysis records provider, model, prompt version, schema version, latency,
 
 ## 7. Contract workflow
 
-1. Write or change zod schemas in `packages/contracts/src/`.
-2. The API validates requests and responses with them (responses validated in tests and development).
-3. A script exports `packages/contracts/openapi.json` (OpenAPI 3.1); the file is committed.
-4. The iOS app generates its client and types from `openapi.json` with Apple's Swift OpenAPI Generator. Compatibility of the exported document with the generator is verified in [Phase 01](phases/phase-01-foundation.md) (task P01-T05). Fallback: hand-written `Codable` types plus contract tests that decode recorded responses.
+1. Write or change zod schemas in `accesslens-backend/packages/contracts/src/`.
+2. The API validates requests with them through NestJS 12's built-in Standard Schema validation (the community `nestjs-zod` package does not yet support NestJS 12 [GEO-28]); responses are validated in tests and development.
+3. A script exports `accesslens-backend/packages/contracts/openapi.json` (OpenAPI 3.0.3); the file is committed.
+4. The iOS app generates its client and types from `openapi.json` with Apple's Swift OpenAPI Generator. The generator does not implement `securitySchemes`, so the bearer token is added by a client middleware [GEO-27]. Compatibility of the exported document with the generator is verified in [Phase 01](phases/phase-01-foundation.md) (task P01-T05). Fallback: hand-written `Codable` types plus contract tests that decode recorded responses.
 5. A check in CI (or a pre-commit script before CI exists) fails if `openapi.json` is out of date.
 6. Contract tests: every endpoint's responses are validated against `openapi.json`; recorded AI fixtures are validated against the canonical schema ([11 §3](11-testing-and-evaluation.md#3-test-layers)).

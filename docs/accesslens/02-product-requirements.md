@@ -131,7 +131,7 @@ Acceptance criteria are written so that a phase can be verified. "Shown" always 
 |---|---|---|
 | NFR-A11Y-01 | Accessibility | Meets the app accessibility requirements in [04 §8](04-ux-and-design-system.md#8-accessibility-requirements-for-the-app-itself) for every P0 screen |
 | NFR-A11Y-02 | Accessibility | No core information requires AR, the map, colour perception, or precise gestures |
-| NFR-PRIV-01 | Privacy | Profiles on device by default; images uploaded only on explicit action; unpublished captures private and deleted after 30 days ([10](10-security-privacy-and-trust.md)) |
+| NFR-PRIV-01 | Privacy | Profiles on device by default; images uploaded only on explicit action; unpublished captures private and deleted 7 days after last activity ([10](10-security-privacy-and-trust.md)) |
 | NFR-PRIV-02 | Privacy | No continuous camera feed is uploaded or retained |
 | NFR-PRIV-03 | Privacy | Cloud AI processing disclosed and consented to before first use |
 | NFR-SEC-01 | Security | No provider credentials in the app binary; all secrets server-side |
@@ -142,7 +142,7 @@ Acceptance criteria are written so that a phase can be verified. "Shown" always 
 | NFR-L10N-01 | Localization | English and Turkish for all P0 strings; codes, not prose, from the API |
 | NFR-SAFE-01 | Safety | Never states that a path is safe or clear; informational-aid statement shown; stationary use encouraged ([10 §8](10-security-privacy-and-trust.md#8-safety-boundary)) |
 | NFR-HON-01 | Honesty | Fixture data, recorded results and AI suggestions are labelled wherever shown |
-| NFR-PORT-01 | Portability | The API is client-agnostic (OpenAPI 3.1) so Android and web clients can be added |
+| NFR-PORT-01 | Portability | The API is client-agnostic (OpenAPI 3.0.3, moving to 3.1 when the tooling allows) so Android and web clients can be added |
 | NFR-COST-01 | Cost | Per-user and global AI spend caps enforced server-side |
 
 ## 6. Non-goals (now)

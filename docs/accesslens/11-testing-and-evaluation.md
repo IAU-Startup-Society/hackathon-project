@@ -28,7 +28,7 @@
 | iOS domain | Region → sensor pixels → camera ray maths, orientation transforms, intrinsics scaling, status and copy mapping, profile editing | Swift Testing | Phase 02–03 | Round-trip tests within 0.5 px |
 | iOS state | View-model state machines: Lens (idle → analyzing → results → placing), capture flow, offline/permission states | Swift Testing with protocol-based fakes | Phase 02–04 | Every state in [04 §4](04-ux-and-design-system.md#4-screen-inventory-and-states) reachable in tests |
 | iOS UI | Critical flows against the fixture API; accessibility audit per screen | XCUITest | Phase 03–05 | Flows pass; audit shows no errors |
-| Manual accessibility | VoiceOver walkthrough, Dynamic Type AX3, Reduce Motion, Voice Control on the demo flow | Checklist ([§8](#8-manual-accessibility-checklist)) | Phase 05 | Checklist complete and recorded |
+| Manual accessibility | VoiceOver walkthrough, Dynamic Type AX3, Reduce Motion, Voice Control on the demo flow | Checklist ([§8](#8-manual-accessibility-checklist-run-before-the-demo)) | Phase 05 | Checklist complete and recorded |
 | Real-device AR | Placement success and stability, tracking-state handling | Protocol in [§5](#5-real-device-ar-protocol) | Phase 02 | Measured values recorded in STATUS.md |
 | Tours | Node navigation, hotspot placement, link labels, text tour | XCUITest + manual on device | Phase 04 | Every link and hotspot reachable by touch and VoiceOver |
 | End-to-end | Capture → analyze → confirm → publish → map → personal result → tour hotspot | Scripted manual run on a device + API-level automated E2E | Phase 05 | Two consecutive clean runs before the demo |
