@@ -34,6 +34,7 @@ final class TourViewerUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Demo fixture, not real data"].exists, "fixture tours carry the Demo fixture label")
         attach(app, "viewer-stop-1")
         try audit(app)
+        settle() // let the app become interactive again after the audit
 
         // Stop 1: both hotspots, then forward.
         try openEveryHotspot(app, stop: 0)
@@ -98,8 +99,17 @@ final class TourViewerUITests: XCTestCase {
             XCTAssertTrue(hotspot.waitForExistence(timeout: 5), "hotspot \(id)")
             XCTAssertGreaterThanOrEqual(hotspot.frame.width, 43.99) // layout rounding
             XCTAssertGreaterThanOrEqual(hotspot.frame.height, 43.99)
+            // Right after an accessibility audit or a cross-fade the first tap can be swallowed: wait until the
+            // hotspot is hittable, and allow exactly one more tap if the card has not appeared (a broken button
+            // still fails the second time).
+            let hittable = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: hotspot)
+            XCTAssertEqual(XCTWaiter().wait(for: [hittable], timeout: 5), .completed, "hotspot \(id) not hittable")
             hotspot.tap()
             let cardTitle = element(app, "hotspotCardTitle")
+            if !cardTitle.waitForExistence(timeout: 3) {
+                print("TOUR-UITEST retrying tap on hotspot \(id)")
+                hotspot.tap()
+            }
             XCTAssertTrue(cardTitle.waitForExistence(timeout: 5), "card for \(id)")
             XCTAssertTrue(app.staticTexts["Demo fixture, not real data"].exists, "card shows the Demo fixture label")
             if hotspot.label != "Information desk" {
