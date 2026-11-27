@@ -21,7 +21,17 @@
         "floorLevelIndex": 0,
         "floorLabel": "Zemin kat"
       },
-      "hotspots": []
+      "hotspots": [
+        {
+          "kind": "observation",
+          "observationId": "01a21e50-982d-7d98-815a-45b3ad013314",
+          "anchor": {
+            "kind": "image",
+            "x": 0.5,
+            "y": 0.62
+          }
+        }
+      ]
     },
     {
       "key": "outdoor-stairs",
@@ -36,7 +46,17 @@
         "floorLevelIndex": 0,
         "floorLabel": "Zemin kat"
       },
-      "hotspots": []
+      "hotspots": [
+        {
+          "kind": "observation",
+          "observationId": "01a21e50-9835-7c6f-b7c7-701eee6937ff",
+          "anchor": {
+            "kind": "image",
+            "x": 0.45,
+            "y": 0.4
+          }
+        }
+      ]
     },
     {
       "key": "b1-entrance",
@@ -51,7 +71,26 @@
         "floorLevelIndex": -1,
         "floorLabel": "-1. kat"
       },
-      "hotspots": []
+      "hotspots": [
+        {
+          "kind": "observation",
+          "observationId": "01a21e50-981a-7733-8ac4-030ff3b0b457",
+          "anchor": {
+            "kind": "image",
+            "x": 0.5,
+            "y": 0.8
+          }
+        },
+        {
+          "kind": "observation",
+          "observationId": "01a21e50-9825-77e3-9a54-dd5b4ecd5031",
+          "anchor": {
+            "kind": "image",
+            "x": 0.5,
+            "y": 0.215
+          }
+        }
+      ]
     },
     {
       "key": "b1-corridor",
@@ -93,6 +132,15 @@
             "x": 0.91,
             "y": 0.37
           }
+        },
+        {
+          "kind": "observation",
+          "observationId": "01a21e50-983d-71bc-a468-a7ddf5320742",
+          "anchor": {
+            "kind": "image",
+            "x": 0.55,
+            "y": 0.62
+          }
         }
       ]
     },
@@ -124,7 +172,17 @@
         "floorLevelIndex": -1,
         "floorLabel": "-1. kat"
       },
-      "hotspots": []
+      "hotspots": [
+        {
+          "kind": "observation",
+          "observationId": "01a21e50-9844-71a9-86ef-8540f69573fd",
+          "anchor": {
+            "kind": "image",
+            "x": 0.5,
+            "y": 0.68
+          }
+        }
+      ]
     },
     {
       "key": "b2-door",
@@ -154,7 +212,17 @@
         "floorLevelIndex": -2,
         "floorLabel": "-2. kat"
       },
-      "hotspots": []
+      "hotspots": [
+        {
+          "kind": "observation",
+          "observationId": "01a21e50-984d-7d96-a213-d0b17a26774f",
+          "anchor": {
+            "kind": "image",
+            "x": 0.35,
+            "y": 0.8
+          }
+        }
+      ]
     },
     {
       "key": "classroom-19",
@@ -167,7 +235,17 @@
         "type": "room",
         "name": "Sınıf 19 (-2. kat)"
       },
-      "hotspots": []
+      "hotspots": [
+        {
+          "kind": "observation",
+          "observationId": "01a21e50-9855-7058-b94e-0f7b4541f6c5",
+          "anchor": {
+            "kind": "image",
+            "x": 0.5,
+            "y": 0.35
+          }
+        }
+      ]
     }
   ],
   "links": [
