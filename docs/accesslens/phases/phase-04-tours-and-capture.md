@@ -1,6 +1,6 @@
 # Phase 04 — AccessView + AccessCapture
 
-> **Phase status:** IN_PROGRESS (started 2026-11-27 in parallel with 02 and 03, [PARALLEL-WORK](../PARALLEL-WORK.md)) · **Last updated:** 2026-11-27
+> **Phase status:** IN_PROGRESS — exit gate met except hotspots on published observations (see §9.2); started 2026-11-27 in parallel with 02 and 03 ([PARALLEL-WORK](../PARALLEL-WORK.md)) · **Last updated:** 2026-11-27
 > **Read first:** [12 Roadmap](../12-roadmap.md) → this file → [09 Spatial experience §6](../09-spatial-experience.md#6-accessview-tours) · [06 Data model §4.3, §4.8](../06-data-model.md#48-tours-accessview) · [07 API §4.8–4.9](../07-api-and-ai-contracts.md#48-media-uploads-photos-panoramas) · [04 UX §5.7–5.8](../04-ux-and-design-system.md#57-save-to-place-capture-flow) · [STATUS](../STATUS.md).
 
 ---
@@ -25,13 +25,13 @@ Let people explore one real pilot venue remotely through a connected walkthrough
 
 | ID | Task | Priority | Owner | Effort (h) | Depends on | Parallel |
 |---|---|---|---|---|---|---|
-| P04-T01 | Capture plan and photos: 3–6 stops (entrance → lobby → corridor/elevator → destination → restroom door), no people, consistent height; record stop names, levels and permission | P0 | Data | 0.75–1.5 | permission | T02 |
+| P04-T01 | DONE | Plan §9.1. Founder's photos 2026-11-27 21:18–21:35 (iPhone 18 Pro, 24 mm, HEIC, with GPS in the originals). Frames with people left out (0813-people, 0814, 0827–0834, 7137–7141, 7144); 0813 and 7143 cropped so nobody is in frame (crops checked visually). Route corrected by the founder: B1 = floor -1, reached by the outdoor stairs right of the ground entrance; an elevator exists on -1. Originals in `~/dev/accesslens-media/tours/iau-florya-t-blok/raw/`, crops in `derived/` (outside git) |
 | P04-T02 | Migrations: `checkpoint_connections`, `tours`, `tour_nodes`, `tour_links`, `hotspots` | P0 | Backend | 0.5 | P01 | T03 |
 | P04-T03 | Presigned upload `POST /media/uploads` + `POST /media/{id}/complete` (size/type checks, sharp re-encode, display + thumbnail versions) | P0 | Backend | 1 | P02-T02 | T02 |
 | P04-T04 | Tour API: `GET /places/{id}/tours`, `GET /tours/{id}` (with per-node text summaries), authoring endpoints, publish checks (hotspots → published observations) | P0 | Backend | 1–1.5 | T02 | T05 |
-| P04-T05 | Manifest loader script (`accesslens-backend/seed/pilot/tours/<venue>.json`) that uploads images and creates the tour through the API; debug mode in the viewer to read normalised tap coordinates | P0 | Backend + iOS | 0.5–1 | T03, T04 | T06 |
-| P04-T06 | Photo walkthrough viewer: fitted image, hotspots at normalised positions (≥ 44 pt), labelled link buttons, cross-fade (instant with Reduce Motion), "Photo walkthrough" label, observation card on hotspot tap | P0 | iOS | 1.5–2 | T04 | T07 |
-| P04-T07 | Text tour (accessible list of stops, hotspots, exits) and VoiceOver summaries | P0 | iOS | 0.5–1 | T06 | — |
+| P04-T05 | DONE | `pnpm tour:load` (`dabf858`, `9cb3f8f`). Real tour loaded and **published with the founder's approval** (2026-11-27, attestation by the founder): tour `01a21e4c-6fa7-7380-981d-9236ec7b94ab` (T Blok, version 2; version 1 is an unpublished draft of the same photos), author `accesslens-ekip` (invite contributor), manifest `22b4c47`. A fresh guest on :3340 gets 10 stops, 18 links (forward + back), 1 info hotspot (elevator sign, transcribed), floors Zemin / -1 / -2, `hasTour = true` on the place; served images 1536×2048 / 2048×… with **no EXIF/XMP/IPTC and no "iPhone" string**. Fixture tour FX-01 as before |
+| P04-T06 | DONE | iOS commits `8ef0e46`, `fc0ea95`, `42fb156`, `ef7b3aa`, `a953c8d` (subagent; verified by this session). Rerun 2026-11-27 on iPhone Air: TourFeatureTests **23/23**, tour mapping suite passes (incl. a recorded live response from :3340); `testFixtureTourLinksHotspotsTextTourAndAudits` (every link, every hotspot card, text tour, `performAccessibilityAudit`) **failed once in the combined run (card for hotspot `…05b1` not found) and passed 3/3 alone → flaky, open**. Debug coordinate mode (`-ALTourDebugCoordinates`, long-press title). Not yet seen against the real tour in the app (simulator Debug points at :3310; device server not restarted) |
+| P04-T07 | DONE (automated) | Text tour list (headings per stop, points in server order, exits, "exits are not passability" note, no line limits); `testTextTourAtAX3` passes (AX3 Dynamic Type + audit). **Manual VoiceOver walkthrough on a device not done yet** |
 | P04-T08 | 360° viewer (RealityKit `RealityView` virtual camera, inside-out sphere, drag/pinch, Look left/right buttons, optional gyro) with yaw/pitch hotspots | P1 | iOS | 2–3 | T06 | — |
 | P04-T09 | Capture flow: create place (name, category, pin; duplicate warning), create checkpoint (type, floor, flags), step-free question reuse | P0 (place/checkpoint creation may be cut in the 4-h plan) | iOS + Backend | 1–1.5 | P02-T15 | T06 |
 | P04-T10 | Measurements entry (quantity, value, unit, method, ±) and API | P1 | iOS + Backend | 1 | P03-T03 | — |
@@ -101,3 +101,14 @@ Exit gate needs ≥ 3 stops (e.g. 3 → 4 → 5).
 **Capture instructions given to the founder:** iPhone Settings › Camera › Formats › **Most Compatible** (JPEG; sharp cannot read HEIC, ADR-010); Live Photo and flash off; Location Services for Camera off (GPS is stripped on the server anyway). **0.5× ultra-wide**, every photo in the **same orientation** (portrait, plus a landscape backup in wide spaces); phone at chest height (≈ 1.3 m), level (grid/level on). At each stop 2–3 frames **facing the next stop**, optionally one facing back; detail frames for hotspots (handle, threshold, handrail, sign). **No people** (wait and retake), no readable personal information (named timetables, screens, name plates). Note stop name, level, time, direction. AirDrop unedited to the Mac.
 
 **Raw media location (founder decision 2026-11-27):** `~/dev/accesslens-media/tours/iau-florya-t-blok/` — **outside the repository**. Only the manifest `accesslens-backend/seed/pilot/tours/iau-florya-t-blok.json` is committed; the loader reads images from the media folder, uploads them through the API (metadata stripped server-side) and creates the tour.
+
+### 9.2 Exit gate (2026-11-27)
+
+| Gate item | Status | Evidence |
+|---|---|---|
+| A real walkthrough (≥ 3 stops) of the permitted venue is published | ✅ | T Blok tour `01a21e4c-…94ab`, 10 stops, published with the founder's approval (§9 T05) |
+| Every hotspot opens a published observation | ⚠️ **linked to fixtures only; waiting for real data** | No published observations exist at T Blok yet (place evidence 0). The real tour has only one info hotspot (elevator sign). Observation hotspots are proven on the FX-01 fixture tour (5 hotspots → published fixture observations through Phase 02's flow) and in `tours.test.ts`; publish refuses unpublished observations. Add hotspots with a new tour version once Lens observations are published at these stops (Phase 05) |
+| Navigation works by touch and VoiceOver | ✅ automated / ⏳ manual | XCUITest navigates every link and opens every hotspot on the fixture tour + accessibility audits (flaky once, §9 T06); manual VoiceOver run on a device pending (needs founder approval for the phone) |
+| The text tour lists everything | ✅ | `TextTourContent` unit tests (every stop, hotspot, exit, order) |
+
+Carry forward: demo tour ID `01a21e4c-6fa7-7380-981d-9236ec7b94ab`; the device server (3310 + ngrok) must be restarted with the current tree before the phone shows it; place detail has no tour slot yet (Phase 03 request in PARALLEL-WORK §10) — until then the tour opens only via `TourEntryView` wiring. Capture lessons for Phase 07: shoot people-free frames first (half of the frames had people), use 0.5× indoors, photograph each door sign.
