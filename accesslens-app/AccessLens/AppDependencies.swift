@@ -15,6 +15,8 @@ final class AppDependencies {
     let suitabilityService: any SuitabilityService
     let lensService: any LensService
     let captureService: any CaptureService
+    let observationFactsService: any ObservationFactsService
+    let connectionsService: any ConnectionsService
     let dataSource: DataSource
     /// Needs profiles, on this phone only (ADR-014).
     let profiles: ProfilesModel
@@ -38,6 +40,9 @@ final class AppDependencies {
             let lens = LiveServices.makeLensServices(environment: APIEnvironment(baseURL: url), sharingSessionOf: live.auth)
             lensService = lens?.lens ?? FakeLensService()
             captureService = lens?.capture ?? FakeCaptureService()
+            let facts = LiveServices.makeObservationFactsServices(environment: APIEnvironment(baseURL: url), sharingSessionOf: live.auth)
+            observationFactsService = facts?.facts ?? FakeObservationFactsService()
+            connectionsService = facts?.connections ?? FakeConnectionsService(role: .viewer)
             dataSource = .live
         } else {
             // No usable API URL (e.g. the Demo tunnel URL is not set) or UI tests: labelled demo fixtures.
@@ -47,6 +52,8 @@ final class AppDependencies {
             suitabilityService = FakeSuitabilityService()
             lensService = FakeLensService()
             captureService = FakeCaptureService()
+            observationFactsService = FakeObservationFactsService()
+            connectionsService = FakeConnectionsService(role: .viewer)
             dataSource = .fixtures
         }
     }

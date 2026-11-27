@@ -13,6 +13,8 @@ struct AccessLensApp: App {
                 .environment(\.toursService, dependencies.toursService)
                 .environment(\.lensService, dependencies.lensService)
                 .environment(\.captureService, dependencies.captureService)
+                .environment(\.observationFactsService, dependencies.observationFactsService)
+                .environment(\.connectionsService, dependencies.connectionsService)
                 .environment(\.placesService, dependencies.placesService)
                 .environment(\.authService, dependencies.authService)
                 .environment(dependencies.profiles)
