@@ -1,0 +1,330 @@
+{
+  "dataset": "fixture",
+  "id": "FX-01",
+  "label": "Demo fixture · Fixture Hall (FX-01)",
+  "description": "Synthetic test data from 08 §12.1. Never a real place.",
+  "asOf": "2026-11-27T12:00:00Z",
+  "place": {
+    "placeId": "FX-01",
+    "isFixture": true,
+    "checkpoints": [
+      {
+        "id": "E1",
+        "type": "entrance",
+        "name": "E1 Main entrance (north)",
+        "isPrimaryEntrance": true,
+        "onMainRoute": true
+      },
+      {
+        "id": "E2",
+        "type": "entrance",
+        "name": "E2 Side entrance (east)",
+        "isPrimaryEntrance": false,
+        "onMainRoute": true
+      },
+      {
+        "id": "L1",
+        "type": "elevator",
+        "name": "L1 Lobby elevator",
+        "isPrimaryEntrance": false,
+        "onMainRoute": true
+      },
+      {
+        "id": "C1",
+        "type": "corridor",
+        "name": "C1 Ground-floor corridor",
+        "isPrimaryEntrance": false,
+        "onMainRoute": true
+      },
+      {
+        "id": "S1",
+        "type": "seating_area",
+        "name": "S1 Lobby seating",
+        "isPrimaryEntrance": false,
+        "onMainRoute": false
+      },
+      {
+        "id": "RR1",
+        "type": "restroom",
+        "name": "RR1 Ground-floor restroom",
+        "isPrimaryEntrance": false,
+        "onMainRoute": false
+      }
+    ],
+    "observations": [
+      {
+        "id": "fx01-e1-stairs",
+        "checkpointId": "E1",
+        "featureType": "stairs",
+        "attributes": {
+          "visibleStepCount": 4,
+          "allStepsVisible": true,
+          "handrailLeft": "present",
+          "handrailRight": "absent"
+        },
+        "origin": "manual",
+        "reviewState": "confirmed",
+        "publicationState": "published",
+        "temporalClass": "structural",
+        "verificationLevel": "contributor_confirmed",
+        "validUntil": null,
+        "supersededBy": null,
+        "measurements": [],
+        "verifications": [],
+        "observedAt": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": "fx01-e1-entrance",
+        "checkpointId": "E1",
+        "featureType": "entrance",
+        "attributes": {
+          "stepFreeRoute": "no"
+        },
+        "origin": "manual",
+        "reviewState": "confirmed",
+        "publicationState": "published",
+        "temporalClass": "structural",
+        "verificationLevel": "contributor_confirmed",
+        "validUntil": null,
+        "supersededBy": null,
+        "measurements": [],
+        "verifications": [],
+        "observedAt": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": "fx01-e1-door",
+        "checkpointId": "E1",
+        "featureType": "door",
+        "attributes": {
+          "doorOperation": "manual_swing"
+        },
+        "origin": "manual",
+        "reviewState": "confirmed",
+        "publicationState": "published",
+        "temporalClass": "structural",
+        "verificationLevel": "contributor_confirmed",
+        "validUntil": null,
+        "supersededBy": null,
+        "measurements": [
+          {
+            "id": "fx01-e1-door-w",
+            "quantity": "clear_width",
+            "value": 85,
+            "unit": "cm",
+            "method": "tape_measure",
+            "uncertainty": 1,
+            "measuredAt": "2026-11-20T09:00:00Z"
+          }
+        ],
+        "verifications": [],
+        "observedAt": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": "fx01-e2-ramp",
+        "checkpointId": "E2",
+        "featureType": "ramp",
+        "attributes": {
+          "handrailLeft": "present",
+          "handrailRight": "present"
+        },
+        "origin": "manual",
+        "reviewState": "confirmed",
+        "publicationState": "published",
+        "temporalClass": "structural",
+        "verificationLevel": "community_corroborated",
+        "validUntil": null,
+        "supersededBy": null,
+        "measurements": [],
+        "verifications": [],
+        "observedAt": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": "fx01-e2-entrance",
+        "checkpointId": "E2",
+        "featureType": "entrance",
+        "attributes": {
+          "stepFreeRoute": "yes",
+          "via": "ramp"
+        },
+        "origin": "manual",
+        "reviewState": "confirmed",
+        "publicationState": "published",
+        "temporalClass": "structural",
+        "verificationLevel": "contributor_confirmed",
+        "validUntil": null,
+        "supersededBy": null,
+        "measurements": [],
+        "verifications": [],
+        "observedAt": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": "fx01-e2-door",
+        "checkpointId": "E2",
+        "featureType": "door",
+        "attributes": {
+          "doorOperation": "automatic_sliding"
+        },
+        "origin": "manual",
+        "reviewState": "confirmed",
+        "publicationState": "published",
+        "temporalClass": "structural",
+        "verificationLevel": "contributor_confirmed",
+        "validUntil": null,
+        "supersededBy": null,
+        "measurements": [
+          {
+            "id": "fx01-e2-door-w",
+            "quantity": "clear_width",
+            "value": 110,
+            "unit": "cm",
+            "method": "tape_measure",
+            "uncertainty": 1,
+            "measuredAt": "2026-11-20T09:00:00Z"
+          }
+        ],
+        "verifications": [],
+        "observedAt": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": "fx01-l1-elevator",
+        "checkpointId": "L1",
+        "featureType": "elevator",
+        "attributes": {
+          "status": "operational"
+        },
+        "origin": "manual",
+        "reviewState": "confirmed",
+        "publicationState": "published",
+        "temporalClass": "structural",
+        "verificationLevel": "contributor_confirmed",
+        "validUntil": null,
+        "supersededBy": null,
+        "measurements": [],
+        "verifications": [],
+        "observedAt": "2026-11-22T10:00:00Z"
+      },
+      {
+        "id": "fx01-c1-passage",
+        "checkpointId": "C1",
+        "featureType": "passage",
+        "attributes": {},
+        "origin": "manual",
+        "reviewState": "confirmed",
+        "publicationState": "published",
+        "temporalClass": "structural",
+        "verificationLevel": "contributor_confirmed",
+        "validUntil": null,
+        "supersededBy": null,
+        "measurements": [
+          {
+            "id": "fx01-c1-passage-w",
+            "quantity": "clear_width",
+            "value": 140,
+            "unit": "cm",
+            "method": "tape_measure",
+            "uncertainty": 1,
+            "measuredAt": "2026-11-20T09:00:00Z"
+          }
+        ],
+        "verifications": [],
+        "observedAt": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": "fx01-c1-surface",
+        "checkpointId": "C1",
+        "featureType": "surface",
+        "attributes": {
+          "condition": "firm_even"
+        },
+        "origin": "manual",
+        "reviewState": "confirmed",
+        "publicationState": "published",
+        "temporalClass": "structural",
+        "verificationLevel": "contributor_confirmed",
+        "validUntil": null,
+        "supersededBy": null,
+        "measurements": [],
+        "verifications": [],
+        "observedAt": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": "fx01-s1-seating",
+        "checkpointId": "S1",
+        "featureType": "seating",
+        "attributes": {},
+        "origin": "manual",
+        "reviewState": "confirmed",
+        "publicationState": "published",
+        "temporalClass": "structural",
+        "verificationLevel": "contributor_confirmed",
+        "validUntil": null,
+        "supersededBy": null,
+        "measurements": [],
+        "verifications": [],
+        "observedAt": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": "fx01-rr1-restroom",
+        "checkpointId": "RR1",
+        "featureType": "accessible_restroom",
+        "attributes": {
+          "designated": "yes"
+        },
+        "origin": "manual",
+        "reviewState": "confirmed",
+        "publicationState": "published",
+        "temporalClass": "structural",
+        "verificationLevel": "contributor_confirmed",
+        "validUntil": null,
+        "supersededBy": null,
+        "measurements": [],
+        "verifications": [],
+        "observedAt": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": "fx01-rr1-door",
+        "checkpointId": "RR1",
+        "featureType": "door",
+        "attributes": {},
+        "origin": "manual",
+        "reviewState": "confirmed",
+        "publicationState": "published",
+        "temporalClass": "structural",
+        "verificationLevel": "contributor_confirmed",
+        "validUntil": null,
+        "supersededBy": null,
+        "measurements": [
+          {
+            "id": "fx01-rr1-door-w",
+            "quantity": "clear_width",
+            "value": 78,
+            "unit": "cm",
+            "method": "tape_measure",
+            "uncertainty": 1,
+            "measuredAt": "2026-11-20T09:00:00Z"
+          }
+        ],
+        "verifications": [],
+        "observedAt": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": "fx01-survey",
+        "checkpointId": null,
+        "featureType": "place_survey",
+        "attributes": {
+          "levelCount": 3
+        },
+        "origin": "manual",
+        "reviewState": "confirmed",
+        "publicationState": "published",
+        "temporalClass": "structural",
+        "verificationLevel": "contributor_confirmed",
+        "validUntil": null,
+        "supersededBy": null,
+        "measurements": [],
+        "verifications": [],
+        "observedAt": "2026-11-20T09:00:00Z"
+      }
+    ]
+  }
+}

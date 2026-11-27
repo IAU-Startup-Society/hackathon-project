@@ -12,6 +12,8 @@ import * as observations from './observations.js';
 import * as places from './places.js';
 import * as capture from './capture.js';
 import * as tours from './tours.js';
+import * as catalog from './catalog.js';
+import * as suitability from './suitability.js';
 import { ROUTES, type OperationId } from './routes.js';
 
 export const CONTRACT_VERSION = '0.1.0';
@@ -297,6 +299,31 @@ export function buildOpenApiDocument(): OpenApiDocument {
     summary: 'Finish an upload: size and checksum check, magic-byte sniffing, re-encode without metadata, display (2048 px / 4096×2048) + 512 px thumbnail. 409 when the bytes were not PUT yet.',
     request: { params: capture.MediaIdParams },
     responses: { '200': json(capture.UploadCompleted, 'ready or rejected'), ...errors('400', '401', '404', '409', '429') },
+  });
+
+  // ── Phase 03: catalog, personal suitability, search (07 §4.2–4.4) ────────
+  route('getCatalog', {
+    tags: ['catalog'],
+    summary: 'Requirement catalog, templates, feature types, mitigations and labelled reference values (cacheable)',
+    responses: { '200': json(catalog.Catalog, 'Catalog'), ...errors('401', '429') },
+  });
+  route('queryPlaces', {
+    tags: ['places'],
+    summary: 'Places in a viewport with a personal suitability summary. The profile goes in the body and is never stored or logged.',
+    request: { body: { required: true, content: { 'application/json': { schema: places.QueryPlacesRequest } } } },
+    responses: { '200': json(places.QueryPlacesResponse, 'Places with personal status'), ...errors('400', '401', '429') },
+  });
+  route('searchPlaces', {
+    tags: ['places'],
+    summary: 'Name search (trigram similarity), optionally biased to `near=lat,lon`',
+    request: { query: places.SearchPlacesQuery },
+    responses: { '200': json(places.PlaceList, 'Matching places'), ...errors('400', '401', '429') },
+  });
+  route('evaluateSuitability', {
+    tags: ['suitability'],
+    summary: 'Deterministic personal results (status + reasons + coverage; no score) for up to 50 places. The profile is never stored or logged.',
+    request: { body: { required: true, content: { 'application/json': { schema: suitability.EvaluateSuitabilityRequest } } } },
+    responses: { '200': json(suitability.EvaluateSuitabilityResponse, 'One result per visible place'), ...errors('400', '401', '429') },
   });
 
   const generator = new OpenApiGeneratorV3(r.definitions);

@@ -15,6 +15,8 @@ import { DatabaseModule } from './db/database.module.js';
 import { HealthController } from './health/health.controller.js';
 import { loggerParams } from './logging/logger.js';
 import { PlacesModule } from './places/places.module.js';
+import { CatalogModule } from './catalog/catalog.module.js';
+import { SuitabilityModule } from './suitability/suitability.module.js';
 import { ScansModule } from './scans/scans.module.js';
 import { StorageModule } from './storage/storage.module.js';
 
@@ -46,6 +48,8 @@ export class AppModule {
         AuthModule,
         AnalysisModule,
         PlacesModule,
+        CatalogModule,
+        SuitabilityModule,
         ScansModule,
         CheckpointsModule,
         UploadsModule,

@@ -37,6 +37,11 @@ export const ROUTES = {
   publishScan: { method: 'POST', path: '/v1/scans/{scanId}/publish', auth: 'bearer' },
   reviewObservation: { method: 'PATCH', path: '/v1/observations/{observationId}', auth: 'bearer' },
   recordObservationAnchor: { method: 'POST', path: '/v1/observations/{observationId}/anchors', auth: 'bearer' },
+  // Phase 03 — catalog, personal suitability, search (07 §4.2–4.4)
+  getCatalog: { method: 'GET', path: '/v1/catalog', auth: 'bearer' },
+  queryPlaces: { method: 'POST', path: '/v1/places/query', auth: 'bearer' },
+  searchPlaces: { method: 'GET', path: '/v1/places/search', auth: 'bearer' },
+  evaluateSuitability: { method: 'POST', path: '/v1/suitability/evaluate', auth: 'bearer' },
 } as const satisfies Record<
   string,
   { method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'; path: `/v1/${string}`; auth: 'none' | 'bearer' }

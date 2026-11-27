@@ -1,0 +1,440 @@
+{
+  "dataset": "fixture",
+  "description": "Expected results from 08 §12.2–12.3. `results` lists only the requirements asserted; `absent` lists requirements that must not appear (off or inactive).",
+  "asOf": "2026-11-27T12:00:00Z",
+  "cases": [
+    {
+      "id": "A",
+      "fixture": "FX-01",
+      "profile": {
+        "template": "manual_wheelchair",
+        "parameters": {
+          "aidClearWidthCm": 80
+        }
+      },
+      "expected": {
+        "status": "CANNOT_CONFIRM",
+        "chosenEntrance": "E2",
+        "results": {
+          "R01": [
+            "satisfied",
+            "STEP_FREE_ROUTE"
+          ],
+          "R03": [
+            "unknown",
+            "NO_MEASUREMENT",
+            "critical"
+          ],
+          "R04": [
+            "satisfied"
+          ],
+          "R05": [
+            "satisfied"
+          ],
+          "R06": [
+            "satisfied",
+            "ELEVATOR_IN_SERVICE"
+          ],
+          "R07": [
+            "satisfied"
+          ],
+          "R08": [
+            "not_satisfied",
+            "WIDTH_BELOW_MINIMUM"
+          ],
+          "R09": [
+            "satisfied"
+          ],
+          "R10": [
+            "unknown",
+            "NO_RECENT_CHECK"
+          ],
+          "R12": [
+            "satisfied"
+          ],
+          "R13": [
+            "satisfied"
+          ]
+        },
+        "absent": [
+          "R02",
+          "R11",
+          "R14"
+        ],
+        "coverage": {
+          "known": 9,
+          "applicable": 11,
+          "weighted": 0.8077
+        }
+      }
+    },
+    {
+      "id": "B",
+      "fixture": "FX-01",
+      "profile": {
+        "template": "manual_wheelchair",
+        "settings": {
+          "R03": "important"
+        },
+        "parameters": {
+          "aidClearWidthCm": 75
+        }
+      },
+      "expected": {
+        "status": "MEETS_MUST_HAVES",
+        "chosenEntrance": "E2",
+        "results": {
+          "R01": [
+            "satisfied"
+          ],
+          "R03": [
+            "unknown",
+            "NO_MEASUREMENT",
+            "important"
+          ],
+          "R04": [
+            "satisfied"
+          ],
+          "R05": [
+            "satisfied"
+          ],
+          "R06": [
+            "satisfied"
+          ],
+          "R08": [
+            "satisfied",
+            "MEASURED_WITHIN_LIMIT"
+          ],
+          "R10": [
+            "unknown"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C",
+      "fixture": "FX-01",
+      "profile": {
+        "template": "walker_rollator"
+      },
+      "expected": {
+        "status": "MEETS_MUST_HAVES",
+        "chosenEntrance": "E2",
+        "results": {
+          "R01": [
+            "satisfied"
+          ],
+          "R05": [
+            "satisfied"
+          ],
+          "R06": [
+            "satisfied"
+          ],
+          "R11": [
+            "satisfied"
+          ],
+          "R12": [
+            "satisfied"
+          ],
+          "R10": [
+            "unknown",
+            "NO_RECENT_CHECK",
+            "important"
+          ],
+          "R03": [
+            "unknown",
+            "NO_MEASUREMENT",
+            "preferred"
+          ]
+        },
+        "absent": [
+          "R04",
+          "R09"
+        ],
+        "inactive": [
+          "R04",
+          "R09"
+        ]
+      }
+    },
+    {
+      "id": "D",
+      "fixture": "FX-01",
+      "profile": {
+        "template": "cane",
+        "settings": {
+          "R02": "critical"
+        },
+        "parameters": {
+          "handrailSides": "both"
+        }
+      },
+      "expected": {
+        "status": "MEETS_MUST_HAVES",
+        "chosenEntrance": "E2",
+        "results": {
+          "R02": [
+            "not_applicable",
+            "NO_STEPS_ON_ROUTE",
+            "critical"
+          ],
+          "R12": [
+            "satisfied"
+          ],
+          "R11": [
+            "satisfied"
+          ]
+        },
+        "otherEntrances": {
+          "E1": [
+            "R02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E",
+      "fixture": "FX-01",
+      "profile": {
+        "template": "powered_wheelchair",
+        "settings": {
+          "R03": "critical"
+        },
+        "parameters": {
+          "aidClearWidthCm": 85,
+          "maxRampSlopePercent": 5
+        }
+      },
+      "expected": {
+        "status": "CANNOT_CONFIRM",
+        "chosenEntrance": "E2",
+        "results": {
+          "R03": [
+            "unknown",
+            "NO_MEASUREMENT",
+            "critical"
+          ],
+          "R04": [
+            "satisfied"
+          ],
+          "R08": [
+            "not_satisfied",
+            "WIDTH_BELOW_MINIMUM",
+            "important"
+          ]
+        },
+        "otherEntrances": {
+          "E1": [
+            "R01",
+            "R13"
+          ]
+        }
+      }
+    },
+    {
+      "id": "M-E",
+      "fixture": "FX-01-M",
+      "profile": {
+        "template": "powered_wheelchair",
+        "settings": {
+          "R03": "critical"
+        },
+        "parameters": {
+          "aidClearWidthCm": 85,
+          "maxRampSlopePercent": 5
+        }
+      },
+      "expected": {
+        "status": "BARRIER",
+        "chosenEntrance": "E2",
+        "results": {
+          "R03": [
+            "not_satisfied",
+            "RAMP_TOO_STEEP",
+            "critical"
+          ]
+        },
+        "otherEntrances": {
+          "E1": [
+            "R01",
+            "R13"
+          ]
+        },
+        "entranceResults": {
+          "E1": {
+            "R01": "not_satisfied",
+            "R04": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "M-A",
+      "fixture": "FX-01-M",
+      "profile": {
+        "template": "manual_wheelchair",
+        "parameters": {
+          "aidClearWidthCm": 80
+        }
+      },
+      "expected": {
+        "status": "MEETS_MUST_HAVES_WITH_GAPS",
+        "chosenEntrance": "E2",
+        "results": {
+          "R03": [
+            "satisfied",
+            "MEASURED_WITHIN_LIMIT"
+          ],
+          "R08": [
+            "not_satisfied",
+            "WIDTH_BELOW_MINIMUM"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O-C",
+      "fixture": "FX-01-O",
+      "profile": {
+        "template": "walker_rollator"
+      },
+      "expected": {
+        "status": "BARRIER",
+        "results": {
+          "R06": [
+            "not_satisfied",
+            "ELEVATOR_OUT_OF_SERVICE",
+            "critical"
+          ]
+        },
+        "notes": {
+          "R06": [
+            "SUPERSEDED_BY_NEWER_REPORT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C-A",
+      "fixture": "FX-01-C",
+      "profile": {
+        "template": "manual_wheelchair",
+        "settings": {
+          "R03": "important",
+          "R08": "critical"
+        },
+        "parameters": {
+          "aidClearWidthCm": 80
+        }
+      },
+      "expected": {
+        "status": "CANNOT_CONFIRM",
+        "results": {
+          "R08": [
+            "conflicting",
+            "CONFLICTING_MEASUREMENTS",
+            "critical"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S-C",
+      "fixture": "FX-01-S",
+      "profile": {
+        "template": "walker_rollator"
+      },
+      "expected": {
+        "status": "CANNOT_CONFIRM",
+        "results": {
+          "R06": [
+            "unknown",
+            "EVIDENCE_STALE",
+            "critical"
+          ]
+        }
+      }
+    },
+    {
+      "id": "B-A",
+      "fixture": "FX-01-B",
+      "profile": {
+        "template": "manual_wheelchair",
+        "settings": {
+          "R03": "important"
+        },
+        "parameters": {
+          "aidClearWidthCm": 80
+        }
+      },
+      "expected": {
+        "status": "MEETS_MUST_HAVES",
+        "results": {
+          "R08": [
+            "unknown",
+            "MEASUREMENT_BORDERLINE",
+            "important"
+          ]
+        }
+      }
+    },
+    {
+      "id": "00-A",
+      "fixture": "FX-00",
+      "profile": {
+        "template": "manual_wheelchair",
+        "parameters": {
+          "aidClearWidthCm": 80
+        }
+      },
+      "expected": {
+        "status": "NO_DATA",
+        "results": {}
+      }
+    },
+    {
+      "id": "00-C",
+      "fixture": "FX-00",
+      "profile": {
+        "template": "walker_rollator"
+      },
+      "expected": {
+        "status": "NO_DATA",
+        "results": {}
+      }
+    },
+    {
+      "id": "NOMUST",
+      "fixture": "FX-01",
+      "profile": {
+        "template": "custom",
+        "settings": {
+          "R13": "preferred",
+          "R11": "important"
+        }
+      },
+      "expected": {
+        "status": "NO_MUST_HAVES_SET",
+        "results": {
+          "R13": [
+            "satisfied"
+          ],
+          "R11": [
+            "satisfied"
+          ]
+        }
+      }
+    }
+  ],
+  "sameAsBase": {
+    "fixture": "FX-01-AI",
+    "base": "FX-01",
+    "cases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ]
+  }
+}

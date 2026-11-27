@@ -9,21 +9,26 @@ import {
   type PlaceCategory,
   type PlaceDetail,
   type PlaceEvidenceSummary,
+  type PlaceFact,
   type PlaceList,
   type PlaceStatus,
+  type PlaceSummary,
+  type SearchPlacesQuery,
   parseBbox,
 } from '@accesslens/contracts';
+import { describeFacts, evidenceSummary } from '@accesslens/engine';
 import { ProblemException } from '../common/problem/problem.js';
 import { APP_CONFIG, type AppConfig } from '../config/config.js';
-import { type CheckpointRow, PlacesRepository } from './places.repository.js';
+import { type LoadedFacts, PlaceFactsRepository } from './place-facts.repository.js';
+import { type CheckpointRow, type PlaceRow, PlacesRepository } from './places.repository.js';
 
-/** Zeros until observations exist (contract D8; Phase 02 fills these). */
-const NO_EVIDENCE: PlaceEvidenceSummary = { publishedObservations: 0, checkpointsWithEvidence: 0, lastObservedAt: null };
+const PLACES_SEARCH_DEFAULT_LIMIT = 20;
 
 @Injectable()
 export class PlacesService {
   constructor(
     private readonly repo: PlacesRepository,
+    private readonly facts: PlaceFactsRepository,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
@@ -41,24 +46,39 @@ export class PlacesService {
       limit,
       includeFixtures: this.includeFixtures,
     });
-    return {
-      items: rows.slice(0, limit).map((r) => ({
-        id: r.id,
-        name: r.name,
-        category: r.category as PlaceCategory,
-        location: { lat: r.lat, lon: r.lon },
-        evidence: NO_EVIDENCE,
-        hasTour: false,
-        isFixture: r.is_fixture,
-      })),
-      truncated: rows.length > limit,
-    };
+    const shown = rows.slice(0, limit);
+    return { items: await this.summaries(shown, new Date()), truncated: rows.length > limit };
+  }
+
+  async search(query: SearchPlacesQuery): Promise<PlaceList> {
+    const limit = query.limit ?? PLACES_SEARCH_DEFAULT_LIMIT;
+    const near = query.near ? (([lat, lon]) => ({ lat: lat!, lon: lon! }))(query.near.split(',').map(Number)) : undefined;
+    const rows = await this.repo.search(query.q, { near, limit: limit + 1, includeFixtures: this.includeFixtures });
+    return { items: await this.summaries(rows.slice(0, limit), new Date()), truncated: rows.length > limit };
+  }
+
+  /** Engine facts for visible places, keyed by id (used by suitability as well). */
+  loadFacts(rows: readonly PlaceRow[]): Promise<Map<string, LoadedFacts>> {
+    return this.facts.load(new Map(rows.map((r) => [r.id, r.is_fixture])), this.includeFixtures);
+  }
+
+  async summaries(rows: readonly PlaceRow[], asOf: Date): Promise<PlaceSummary[]> {
+    const loaded = await this.loadFacts(rows);
+    return rows.map((r) => toSummary(r, evidenceOf(loaded.get(r.id), asOf)));
   }
 
   async detail(placeId: string): Promise<PlaceDetail> {
     const place = await this.repo.findById(placeId, this.includeFixtures);
     if (!place) throw new ProblemException('not_found', 'No such place.');
-    const [floors, checkpoints] = await Promise.all([this.repo.floorsOf(placeId), this.repo.checkpointsOf(placeId)]);
+    const asOf = new Date();
+    const [floors, checkpoints, loaded] = await Promise.all([
+      this.repo.floorsOf(placeId),
+      this.repo.checkpointsOf(placeId),
+      this.loadFacts([place]),
+    ]);
+    const facts = loaded.get(placeId);
+    const general = facts ? describeFacts(facts.facts, asOf.toISOString()) : [];
+    const summary = evidenceSummary(general);
     return {
       id: place.id,
       name: place.name,
@@ -73,12 +93,52 @@ export class PlacesService {
       status: place.status as PlaceStatus,
       floors: floors.map((f) => ({ id: f.id, levelIndex: f.level_index, label: f.label })),
       checkpoints: checkpoints.map(toCheckpoint),
-      evidence: NO_EVIDENCE,
+      evidence: evidenceOf(facts, asOf),
       hasTour: false,
       lastUpdatedAt: place.updated_at.toISOString(),
       isFixture: place.is_fixture,
+      facts: general.map(
+        (f): PlaceFact => ({
+          checkpointId: f.checkpointId,
+          key: f.key,
+          featureType: f.featureType,
+          state: f.state,
+          value: f.value,
+          unit: f.unit,
+          uncertainty: f.uncertainty,
+          tier: f.tier,
+          lastObservedAt: f.lastObservedAt,
+          observationIds: f.observationIds,
+          notes: f.notes,
+        }),
+      ),
+      sources: {
+        communityObservations: summary.observations - summary.venueDeclared,
+        venueDeclaredObservations: summary.venueDeclared,
+        fromFixture: facts?.fromFixture ?? false,
+      },
+      factsAsOf: asOf.toISOString(),
     };
   }
+}
+
+/** Counts of eligible evidence behind the facts (zero for places without published observations). */
+function evidenceOf(loaded: LoadedFacts | undefined, asOf: Date): PlaceEvidenceSummary {
+  if (!loaded) return { publishedObservations: 0, checkpointsWithEvidence: 0, lastObservedAt: null };
+  const s = evidenceSummary(describeFacts(loaded.facts, asOf.toISOString()));
+  return { publishedObservations: s.observations, checkpointsWithEvidence: s.checkpoints, lastObservedAt: s.lastObservedAt ? new Date(s.lastObservedAt).toISOString() : null };
+}
+
+export function toSummary(r: PlaceRow, evidence: PlaceEvidenceSummary): PlaceSummary {
+  return {
+    id: r.id,
+    name: r.name,
+    category: r.category as PlaceCategory,
+    location: { lat: r.lat, lon: r.lon },
+    evidence,
+    hasTour: false,
+    isFixture: r.is_fixture,
+  };
 }
 
 function toCheckpoint(r: CheckpointRow): Checkpoint {

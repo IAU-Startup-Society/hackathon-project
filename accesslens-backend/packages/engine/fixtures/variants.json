@@ -1,0 +1,231 @@
+{
+  "dataset": "fixture",
+  "description": "Variants of FX-01 from 08 §12.3. Each applies `replace` (same id), `add` and `remove` to FX-01 observations.",
+  "variants": [
+    {
+      "id": "FX-01-M",
+      "label": "E2 ramp slope measured 6.5 ± 0.5 %, digital level (tier 3)",
+      "replace": [
+        {
+          "id": "fx01-e2-ramp",
+          "checkpointId": "E2",
+          "featureType": "ramp",
+          "attributes": {
+            "handrailLeft": "present",
+            "handrailRight": "present"
+          },
+          "origin": "manual",
+          "reviewState": "confirmed",
+          "publicationState": "published",
+          "temporalClass": "structural",
+          "verificationLevel": "community_corroborated",
+          "validUntil": null,
+          "supersededBy": null,
+          "measurements": [
+            {
+              "id": "fx01-e2-ramp-slope",
+              "quantity": "slope",
+              "value": 6.5,
+              "unit": "percent",
+              "method": "digital_level",
+              "uncertainty": 0.5,
+              "measuredAt": "2026-11-20T09:00:00Z"
+            }
+          ],
+          "verifications": [],
+          "observedAt": "2026-11-20T09:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "FX-01-O",
+      "label": "New report: elevator out of service, observed 2026-11-26 (tier 2)",
+      "add": [
+        {
+          "id": "fx01-o-l1-elevator",
+          "checkpointId": "L1",
+          "featureType": "elevator",
+          "attributes": {
+            "status": "out_of_service"
+          },
+          "origin": "manual",
+          "reviewState": "confirmed",
+          "publicationState": "published",
+          "temporalClass": "structural",
+          "verificationLevel": "contributor_confirmed",
+          "validUntil": null,
+          "supersededBy": null,
+          "measurements": [],
+          "verifications": [],
+          "observedAt": "2026-11-26T08:30:00Z"
+        }
+      ]
+    },
+    {
+      "id": "FX-01-C",
+      "label": "Second restroom door measurement 84 ± 1 cm by another user (tier 2)",
+      "add": [
+        {
+          "id": "fx01-c-rr1-door",
+          "checkpointId": "RR1",
+          "featureType": "door",
+          "attributes": {},
+          "origin": "manual",
+          "reviewState": "confirmed",
+          "publicationState": "published",
+          "temporalClass": "structural",
+          "verificationLevel": "contributor_confirmed",
+          "validUntil": null,
+          "supersededBy": null,
+          "measurements": [
+            {
+              "id": "fx01-c-rr1-door-w",
+              "quantity": "clear_width",
+              "value": 84,
+              "unit": "cm",
+              "method": "tape_measure",
+              "uncertainty": 1,
+              "measuredAt": "2026-11-24T15:00:00Z"
+            }
+          ],
+          "verifications": [],
+          "observedAt": "2026-11-24T15:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "FX-01-S",
+      "label": "Elevator operational report dated 2026-09-01 only",
+      "replace": [
+        {
+          "id": "fx01-l1-elevator",
+          "checkpointId": "L1",
+          "featureType": "elevator",
+          "attributes": {
+            "status": "operational"
+          },
+          "origin": "manual",
+          "reviewState": "confirmed",
+          "publicationState": "published",
+          "temporalClass": "structural",
+          "verificationLevel": "contributor_confirmed",
+          "validUntil": null,
+          "supersededBy": null,
+          "measurements": [],
+          "verifications": [],
+          "observedAt": "2026-09-01T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "FX-01-B",
+      "label": "Restroom door 80 ± 1 cm",
+      "replace": [
+        {
+          "id": "fx01-rr1-door",
+          "checkpointId": "RR1",
+          "featureType": "door",
+          "attributes": {},
+          "origin": "manual",
+          "reviewState": "confirmed",
+          "publicationState": "published",
+          "temporalClass": "structural",
+          "verificationLevel": "contributor_confirmed",
+          "validUntil": null,
+          "supersededBy": null,
+          "measurements": [
+            {
+              "id": "fx01-rr1-door-w",
+              "quantity": "clear_width",
+              "value": 80,
+              "unit": "cm",
+              "method": "tape_measure",
+              "uncertainty": 1,
+              "measuredAt": "2026-11-20T09:00:00Z"
+            }
+          ],
+          "verifications": [],
+          "observedAt": "2026-11-20T09:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "FX-01-AI",
+      "label": "Extra unconfirmed AI suggestion: ramp slope looks gentle",
+      "add": [
+        {
+          "id": "fx01-ai-ramp",
+          "checkpointId": "E2",
+          "featureType": "ramp",
+          "attributes": {
+            "handrailLeft": "present",
+            "handrailRight": "present"
+          },
+          "origin": "ai_suggested",
+          "reviewState": "suggested",
+          "publicationState": "private",
+          "temporalClass": "structural",
+          "verificationLevel": "none",
+          "validUntil": null,
+          "supersededBy": null,
+          "measurements": [
+            {
+              "id": "fx01-ai-ramp-slope",
+              "quantity": "slope",
+              "value": 3,
+              "unit": "percent",
+              "method": "visual_estimate",
+              "uncertainty": null,
+              "measuredAt": "2026-11-26T12:00:00Z"
+            }
+          ],
+          "verifications": [],
+          "observedAt": "2026-11-26T12:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "FX-00",
+      "label": "Place with no eligible observations (only private or unconfirmed ones)",
+      "removeAll": true,
+      "add": [
+        {
+          "id": "fx00-ai-stairs",
+          "checkpointId": "E1",
+          "featureType": "stairs",
+          "attributes": {
+            "visibleStepCount": 3
+          },
+          "origin": "ai_suggested",
+          "reviewState": "suggested",
+          "publicationState": "private",
+          "temporalClass": "structural",
+          "verificationLevel": "none",
+          "validUntil": null,
+          "supersededBy": null,
+          "measurements": [],
+          "verifications": [],
+          "observedAt": "2026-11-20T09:00:00Z"
+        },
+        {
+          "id": "fx00-draft-door",
+          "checkpointId": "E1",
+          "featureType": "door",
+          "attributes": {
+            "doorOperation": "manual_swing"
+          },
+          "origin": "manual",
+          "reviewState": "confirmed",
+          "publicationState": "private",
+          "temporalClass": "structural",
+          "verificationLevel": "contributor_confirmed",
+          "validUntil": null,
+          "supersededBy": null,
+          "measurements": [],
+          "verifications": [],
+          "observedAt": "2026-11-20T09:00:00Z"
+        }
+      ]
+    }
+  ]
+}

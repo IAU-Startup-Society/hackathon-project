@@ -476,6 +476,19 @@
           },
           "isFixture": {
             "type": "boolean"
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceFact"
+            }
+          },
+          "sources": {
+            "$ref": "#/components/schemas/PlaceSources"
+          },
+          "factsAsOf": {
+            "type": "string",
+            "format": "date-time"
           }
         },
         "required": [
@@ -656,6 +669,128 @@
         "enum": [
           "active",
           "archived"
+        ]
+      },
+      "PlaceFact": {
+        "type": "object",
+        "properties": {
+          "checkpointId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "key": {
+            "type": "string"
+          },
+          "featureType": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "known",
+              "conflicting",
+              "stale"
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "nullable": true
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "cm",
+              "percent",
+              "count",
+              null
+            ]
+          },
+          "uncertainty": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0
+          },
+          "tier": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 0,
+            "maximum": 4
+          },
+          "lastObservedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "observationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NoteCode"
+            }
+          }
+        },
+        "required": [
+          "checkpointId",
+          "key",
+          "featureType",
+          "state",
+          "value",
+          "unit",
+          "uncertainty",
+          "tier",
+          "lastObservedAt",
+          "observationIds",
+          "notes"
+        ]
+      },
+      "NoteCode": {
+        "type": "string",
+        "enum": [
+          "LOWER_TIER_DISAGREEMENT",
+          "SUPERSEDED_BY_NEWER_REPORT",
+          "DESIGNATED_NOT_MEASURED",
+          "VENUE_DECLARED_ONLY"
+        ]
+      },
+      "PlaceSources": {
+        "type": "object",
+        "properties": {
+          "communityObservations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "venueDeclaredObservations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fromFixture": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "communityObservations",
+          "venueDeclaredObservations",
+          "fromFixture"
         ]
       },
       "ScanCreated": {
@@ -3128,6 +3263,1133 @@
           "height",
           "rejectionReason"
         ]
+      },
+      "Catalog": {
+        "type": "object",
+        "properties": {
+          "catalogVersion": {
+            "type": "string"
+          },
+          "engineVersion": {
+            "type": "string"
+          },
+          "profileSchemaVersion": {
+            "type": "string"
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogRequirement"
+            }
+          },
+          "templates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogTemplate"
+            }
+          },
+          "featureTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogFeatureType"
+            }
+          },
+          "checkpointTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CheckpointType"
+            }
+          },
+          "mitigations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogMitigation"
+            }
+          },
+          "referenceValues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogReferenceValue"
+            }
+          }
+        },
+        "required": [
+          "catalogVersion",
+          "engineVersion",
+          "profileSchemaVersion",
+          "requirements",
+          "templates",
+          "featureTypes",
+          "checkpointTypes",
+          "mitigations",
+          "referenceValues"
+        ]
+      },
+      "CatalogRequirement": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/RequirementId"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "entrance",
+              "route",
+              "facility",
+              "place"
+            ]
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProfileParameterKey"
+            }
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "getting_in",
+              "moving_inside",
+              "facilities"
+            ]
+          },
+          "labelKey": {
+            "type": "string"
+          },
+          "defaultLabel": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "scope",
+          "parameters",
+          "group",
+          "labelKey",
+          "defaultLabel"
+        ]
+      },
+      "RequirementId": {
+        "type": "string",
+        "enum": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14"
+        ]
+      },
+      "ProfileParameterKey": {
+        "type": "string",
+        "enum": [
+          "maxSteps",
+          "aidClearWidthCm",
+          "maxRampSlopePercent",
+          "handrailSides",
+          "acceptedEntryDoorOperations",
+          "turningDiameterCm"
+        ]
+      },
+      "CatalogTemplate": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "labelKey": {
+            "type": "string"
+          },
+          "defaultLabel": {
+            "type": "string"
+          },
+          "settings": {
+            "type": "object",
+            "properties": {
+              "R01": {
+                "$ref": "#/components/schemas/Importance"
+              },
+              "R02": {
+                "$ref": "#/components/schemas/Importance"
+              },
+              "R03": {
+                "$ref": "#/components/schemas/Importance"
+              },
+              "R04": {
+                "$ref": "#/components/schemas/Importance"
+              },
+              "R05": {
+                "$ref": "#/components/schemas/Importance"
+              },
+              "R06": {
+                "$ref": "#/components/schemas/Importance"
+              },
+              "R07": {
+                "$ref": "#/components/schemas/Importance"
+              },
+              "R08": {
+                "$ref": "#/components/schemas/Importance"
+              },
+              "R09": {
+                "$ref": "#/components/schemas/Importance"
+              },
+              "R10": {
+                "$ref": "#/components/schemas/Importance"
+              },
+              "R11": {
+                "$ref": "#/components/schemas/Importance"
+              },
+              "R12": {
+                "$ref": "#/components/schemas/Importance"
+              },
+              "R13": {
+                "$ref": "#/components/schemas/Importance"
+              },
+              "R14": {
+                "$ref": "#/components/schemas/Importance"
+              }
+            },
+            "required": [
+              "R01",
+              "R02",
+              "R03",
+              "R04",
+              "R05",
+              "R06",
+              "R07",
+              "R08",
+              "R09",
+              "R10",
+              "R11",
+              "R12",
+              "R13",
+              "R14"
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "maxSteps": {
+                "type": "integer",
+                "nullable": true
+              },
+              "aidClearWidthCm": {
+                "type": "number",
+                "nullable": true
+              },
+              "maxRampSlopePercent": {
+                "type": "number",
+                "nullable": true
+              },
+              "handrailSides": {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  "any",
+                  "both",
+                  null
+                ]
+              },
+              "acceptedEntryDoorOperations": {
+                "type": "array",
+                "nullable": true,
+                "items": {
+                  "$ref": "#/components/schemas/ProfileDoorOperation"
+                }
+              },
+              "turningDiameterCm": {
+                "type": "number",
+                "nullable": true
+              }
+            },
+            "required": [
+              "maxSteps",
+              "aidClearWidthCm",
+              "maxRampSlopePercent",
+              "handrailSides",
+              "acceptedEntryDoorOperations",
+              "turningDiameterCm"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "labelKey",
+          "defaultLabel",
+          "settings",
+          "parameters"
+        ]
+      },
+      "Importance": {
+        "type": "string",
+        "enum": [
+          "critical",
+          "important",
+          "preferred",
+          "off"
+        ]
+      },
+      "ProfileDoorOperation": {
+        "type": "string",
+        "enum": [
+          "automatic_sliding",
+          "automatic_swing",
+          "powered_button",
+          "manual_swing",
+          "manual_sliding",
+          "revolving",
+          "no_door"
+        ]
+      },
+      "CatalogFeatureType": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "temporalClass": {
+            "type": "string",
+            "enum": [
+              "structural",
+              "operational",
+              "temporary",
+              "route_check"
+            ]
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "temporalClass",
+          "attributes"
+        ]
+      },
+      "CatalogMitigation": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "appliesTo": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "labelKey": {
+            "type": "string"
+          },
+          "defaultLabel": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "appliesTo",
+          "labelKey",
+          "defaultLabel"
+        ]
+      },
+      "CatalogReferenceValue": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "string",
+            "enum": [
+              "ramp_slope",
+              "door_clear_width",
+              "route_clear_width",
+              "turning_diameter"
+            ]
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "percent",
+              "cm"
+            ]
+          },
+          "ratio": {
+            "type": "string",
+            "nullable": true
+          },
+          "jurisdiction": {
+            "type": "string",
+            "enum": [
+              "US",
+              "TR"
+            ]
+          },
+          "conditionKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "conditionDefault": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "quantity",
+          "value",
+          "unit",
+          "ratio",
+          "jurisdiction",
+          "conditionKey",
+          "conditionDefault",
+          "sourceId"
+        ]
+      },
+      "QueryPlacesResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonalPlaceSummary"
+            }
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "engineVersion": {
+            "type": "string"
+          },
+          "catalogVersion": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "truncated",
+          "asOf",
+          "engineVersion",
+          "catalogVersion"
+        ]
+      },
+      "PersonalPlaceSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/components/schemas/PlaceCategory"
+          },
+          "location": {
+            "$ref": "#/components/schemas/LatLon"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/PlaceEvidenceSummary"
+          },
+          "hasTour": {
+            "type": "boolean"
+          },
+          "isFixture": {
+            "type": "boolean"
+          },
+          "suitability": {
+            "$ref": "#/components/schemas/SuitabilitySummary"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "location",
+          "evidence",
+          "hasTour",
+          "isFixture",
+          "suitability"
+        ]
+      },
+      "SuitabilitySummary": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SuitabilityStatus"
+          },
+          "coverage": {
+            "type": "object",
+            "properties": {
+              "known": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "applicable": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "known",
+              "applicable"
+            ]
+          },
+          "lead": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "requirementId": {
+                "$ref": "#/components/schemas/RequirementId"
+              },
+              "state": {
+                "$ref": "#/components/schemas/RequirementState"
+              },
+              "reason": {
+                "$ref": "#/components/schemas/ReasonCode"
+              }
+            },
+            "required": [
+              "requirementId",
+              "state",
+              "reason"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "coverage",
+          "lead"
+        ]
+      },
+      "SuitabilityStatus": {
+        "type": "string",
+        "enum": [
+          "MEETS_MUST_HAVES",
+          "MEETS_MUST_HAVES_WITH_GAPS",
+          "CANNOT_CONFIRM",
+          "BARRIER",
+          "NO_MUST_HAVES_SET",
+          "NO_DATA"
+        ]
+      },
+      "RequirementState": {
+        "type": "string",
+        "enum": [
+          "satisfied",
+          "not_satisfied",
+          "unknown",
+          "conflicting",
+          "not_applicable"
+        ]
+      },
+      "ReasonCode": {
+        "type": "string",
+        "enum": [
+          "STEP_FREE_ROUTE",
+          "STEPS_WITHIN_LIMIT",
+          "HANDRAIL_OK",
+          "MEASURED_WITHIN_LIMIT",
+          "DOOR_OPERATION_ACCEPTED",
+          "ELEVATOR_IN_SERVICE",
+          "FACILITY_CONFIRMED",
+          "ROUTE_RECENTLY_CHECKED",
+          "SURFACE_CONFIRMED",
+          "STEPS_EXCEED_LIMIT",
+          "HANDRAIL_MISSING",
+          "HANDRAIL_ONE_SIDE_ONLY",
+          "RAMP_TOO_STEEP",
+          "WIDTH_BELOW_MINIMUM",
+          "DOOR_OPERATION_NOT_ACCEPTED",
+          "ELEVATOR_OUT_OF_SERVICE",
+          "ELEVATOR_ABSENT",
+          "FACILITY_CONFIRMED_ABSENT",
+          "OBSTRUCTION_REPORTED",
+          "SURFACE_ISSUE_REPORTED",
+          "NO_EVIDENCE",
+          "NO_MEASUREMENT",
+          "MEASUREMENT_BORDERLINE",
+          "METHOD_NOT_ACCEPTED",
+          "EVIDENCE_STALE",
+          "PARTIAL_ROUTE_COVERAGE",
+          "NO_ROUTE_DATA",
+          "DEPENDS_ON_UNKNOWN",
+          "NO_RECENT_CHECK",
+          "PARAMETER_MISSING",
+          "CONFLICTING_EVIDENCE",
+          "CONFLICTING_MEASUREMENTS",
+          "NO_STEPS_ON_ROUTE",
+          "NO_RAMP_ON_ROUTE",
+          "SINGLE_LEVEL",
+          "NO_DOOR",
+          "DEPENDS_ON_ABSENT_FACILITY",
+          "NO_INDOOR_ROUTE"
+        ]
+      },
+      "QueryPlacesRequest": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "object",
+            "properties": {
+              "bbox": {
+                "$ref": "#/components/schemas/BboxObject"
+              }
+            },
+            "required": [
+              "bbox"
+            ],
+            "additionalProperties": false
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceCategory"
+            },
+            "maxItems": 20
+          },
+          "profile": {
+            "$ref": "#/components/schemas/NeedsProfile"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "area",
+          "profile"
+        ],
+        "additionalProperties": false
+      },
+      "BboxObject": {
+        "type": "object",
+        "properties": {
+          "minLon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "minLat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "maxLon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "maxLat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          }
+        },
+        "required": [
+          "minLon",
+          "minLat",
+          "maxLon",
+          "maxLat"
+        ]
+      },
+      "NeedsProfile": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "type": "string",
+            "enum": [
+              "1.0"
+            ]
+          },
+          "catalogVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "templateKey": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 64
+          },
+          "parameters": {
+            "$ref": "#/components/schemas/ProfileParameters"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/ProfileSettings"
+          }
+        },
+        "required": [
+          "catalogVersion",
+          "parameters",
+          "settings"
+        ],
+        "additionalProperties": false
+      },
+      "ProfileParameters": {
+        "type": "object",
+        "properties": {
+          "maxSteps": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 0,
+            "maximum": 50
+          },
+          "aidClearWidthCm": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 300
+          },
+          "maxRampSlopePercent": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0.1,
+            "maximum": 100
+          },
+          "handrailSides": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "any",
+              "both",
+              null
+            ]
+          },
+          "acceptedEntryDoorOperations": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/ProfileDoorOperation"
+            },
+            "maxItems": 7
+          },
+          "turningDiameterCm": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProfileSettings": {
+        "type": "object",
+        "properties": {
+          "R01": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R02": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R03": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R04": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R05": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R06": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R07": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R08": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R09": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R10": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R11": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R12": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R13": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R14": {
+            "$ref": "#/components/schemas/Importance"
+          }
+        },
+        "additionalProperties": false
+      },
+      "EvaluateSuitabilityResponse": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SuitabilityResult"
+            }
+          },
+          "notFound": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "results",
+          "notFound"
+        ]
+      },
+      "SuitabilityResult": {
+        "type": "object",
+        "properties": {
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "isFixture": {
+            "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SuitabilityStatus"
+          },
+          "engineVersion": {
+            "type": "string"
+          },
+          "catalogVersion": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "chosenEntrance": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "checkpointId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "checkpointId",
+              "name"
+            ]
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/SuitabilityCoverage"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RequirementResult"
+            }
+          },
+          "otherEntrances": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "checkpointId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "failing": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RequirementId"
+                  }
+                }
+              },
+              "required": [
+                "checkpointId",
+                "name",
+                "failing"
+              ]
+            }
+          },
+          "inactiveRequirements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirementId": {
+                  "$ref": "#/components/schemas/RequirementId"
+                },
+                "importance": {
+                  "$ref": "#/components/schemas/ActiveImportance"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "PARAMETER_MISSING"
+                  ]
+                },
+                "parameter": {
+                  "$ref": "#/components/schemas/ProfileParameterKey"
+                }
+              },
+              "required": [
+                "requirementId",
+                "importance",
+                "reason",
+                "parameter"
+              ]
+            }
+          }
+        },
+        "required": [
+          "placeId",
+          "isFixture",
+          "status",
+          "engineVersion",
+          "catalogVersion",
+          "asOf",
+          "chosenEntrance",
+          "coverage",
+          "results",
+          "otherEntrances",
+          "inactiveRequirements"
+        ]
+      },
+      "SuitabilityCoverage": {
+        "type": "object",
+        "properties": {
+          "known": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "applicable": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "weighted": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "known",
+          "applicable",
+          "weighted"
+        ]
+      },
+      "RequirementResult": {
+        "type": "object",
+        "properties": {
+          "requirementId": {
+            "$ref": "#/components/schemas/RequirementId"
+          },
+          "importance": {
+            "$ref": "#/components/schemas/ActiveImportance"
+          },
+          "state": {
+            "$ref": "#/components/schemas/RequirementState"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/ReasonCode"
+          },
+          "checkpointId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SuitabilityFact"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SuitabilityEvidence"
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NoteCode"
+            }
+          },
+          "message": {
+            "$ref": "#/components/schemas/SuitabilityMessage"
+          }
+        },
+        "required": [
+          "requirementId",
+          "importance",
+          "state",
+          "reason",
+          "checkpointId",
+          "facts",
+          "evidence",
+          "notes",
+          "message"
+        ]
+      },
+      "ActiveImportance": {
+        "type": "string",
+        "enum": [
+          "critical",
+          "important",
+          "preferred"
+        ]
+      },
+      "SuitabilityFact": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "nullable": true
+              }
+            ]
+          },
+          "tier": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 0,
+            "maximum": 4
+          }
+        },
+        "required": [
+          "key",
+          "value",
+          "tier"
+        ]
+      },
+      "SuitabilityEvidence": {
+        "type": "object",
+        "properties": {
+          "observationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "measurementId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tier": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          }
+        },
+        "required": [
+          "observationId",
+          "measurementId",
+          "observedAt",
+          "tier"
+        ]
+      },
+      "SuitabilityMessage": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "args": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "key",
+          "args"
+        ]
+      },
+      "EvaluateSuitabilityRequest": {
+        "type": "object",
+        "properties": {
+          "placeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "maxItems": 50
+          },
+          "profile": {
+            "$ref": "#/components/schemas/NeedsProfile"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "placeIds",
+          "profile"
+        ],
+        "additionalProperties": false
       }
     },
     "parameters": {}
@@ -5781,6 +7043,291 @@
           },
           "409": {
             "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Requirement catalog, templates, feature types, mitigations and labelled reference values (cacheable)",
+        "operationId": "getCatalog",
+        "responses": {
+          "200": {
+            "description": "Catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/query": {
+      "post": {
+        "tags": [
+          "places"
+        ],
+        "summary": "Places in a viewport with a personal suitability summary. The profile goes in the body and is never stored or logged.",
+        "operationId": "queryPlaces",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryPlacesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Places with personal status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryPlacesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/search": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "Name search (trigram similarity), optionally biased to `near=lat,lon`",
+        "operationId": "searchPlaces",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "required": true,
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^-?\\d+(?:\\.\\d+)?,-?\\d+(?:\\.\\d+)?$"
+            },
+            "required": false,
+            "name": "near",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching places",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/suitability/evaluate": {
+      "post": {
+        "tags": [
+          "suitability"
+        ],
+        "summary": "Deterministic personal results (status + reasons + coverage; no score) for up to 50 places. The profile is never stored or logged.",
+        "operationId": "evaluateSuitability",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvaluateSuitabilityRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "One result per visible place",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluateSuitabilityResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
             "content": {
               "application/problem+json": {
                 "schema": {

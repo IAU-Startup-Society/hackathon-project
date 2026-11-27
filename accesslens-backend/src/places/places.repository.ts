@@ -61,19 +61,58 @@ export class PlacesRepository {
    */
   async findInBbox(
     bbox: Bbox,
-    opts: { category?: PlaceCategory; limit: number; includeFixtures: boolean },
+    opts: { category?: PlaceCategory; categories?: readonly PlaceCategory[]; limit: number; includeFixtures: boolean },
   ): Promise<PlaceRow[]> {
+    const categories = opts.categories && opts.categories.length > 0 ? [...opts.categories] : opts.category ? [opts.category] : null;
     const { rows } = await this.pool.query<PlaceRow>(
       `SELECT ${PLACE_COLUMNS}
        FROM places p
        WHERE p.status = 'active'
          AND (p.location::geometry) && ST_MakeEnvelope($1, $2, $3, $4, 4326)
          AND ST_Covers(ST_MakeEnvelope($1, $2, $3, $4, 4326), p.location::geometry)
-         AND ($5::text IS NULL OR p.category = $5)
+         AND ($5::text[] IS NULL OR p.category = ANY($5::text[]))
          AND ($6::boolean OR NOT p.is_fixture)
        ORDER BY p.name, p.id
        LIMIT $7`,
-      [bbox.minLon, bbox.minLat, bbox.maxLon, bbox.maxLat, opts.category ?? null, opts.includeFixtures, opts.limit + 1],
+      [bbox.minLon, bbox.minLat, bbox.maxLon, bbox.maxLat, categories, opts.includeFixtures, opts.limit + 1],
+    );
+    return rows;
+  }
+
+  /** Visible places by id (hidden places and, in production, fixtures are left out). */
+  async findManyByIds(ids: readonly string[], includeFixtures: boolean): Promise<PlaceRow[]> {
+    if (ids.length === 0) return [];
+    const { rows } = await this.pool.query<PlaceRow>(
+      `SELECT ${PLACE_COLUMNS}
+       FROM places p
+       WHERE p.id = ANY($1::uuid[]) AND p.status <> 'hidden' AND ($2::boolean OR NOT p.is_fixture)
+       ORDER BY p.id`,
+      [[...ids], includeFixtures],
+    );
+    return rows;
+  }
+
+  /**
+   * Name search (07 §4.3): substring or trigram match (pg_trgm, places_name_trgm), best match first;
+   * with `near` (lat/lon) ties are broken by distance. LIKE wildcards in `q` are escaped.
+   */
+  async search(
+    q: string,
+    opts: { near?: { lat: number; lon: number }; limit: number; includeFixtures: boolean },
+  ): Promise<PlaceRow[]> {
+    const like = `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+    const { rows } = await this.pool.query<PlaceRow>(
+      `SELECT ${PLACE_COLUMNS}
+       FROM places p
+       WHERE p.status = 'active'
+         AND ($4::boolean OR NOT p.is_fixture)
+         AND (p.name ILIKE $2 OR similarity(p.name, $1) > 0.2)
+       ORDER BY (p.name ILIKE $2) DESC, similarity(p.name, $1) DESC,
+                CASE WHEN $5::float8 IS NULL THEN 0
+                     ELSE ST_Distance(p.location, ST_SetSRID(ST_MakePoint($6::float8, $5::float8), 4326)::geography) END,
+                p.name, p.id
+       LIMIT $3`,
+      [q, like, opts.limit, opts.includeFixtures, opts.near?.lat ?? null, opts.near?.lon ?? null],
     );
     return rows;
   }

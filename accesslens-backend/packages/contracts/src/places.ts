@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { LatLon, NullableLatLon, Timestamp, Uuid } from './common.js';
 import { CheckpointStatus, CheckpointType, LocationSource, PlaceCategory, PlaceStatus } from './registry.js';
+import { NeedsProfile, NoteCode, SuitabilitySummary } from './suitability.js';
 
 // ── GET /v1/places?bbox=minLon,minLat,maxLon,maxLat ──────────────────────────
 
@@ -109,6 +110,38 @@ export const Checkpoint = z.object({
 }).meta({ id: 'Checkpoint' });
 export type Checkpoint = z.infer<typeof Checkpoint>;
 
+/**
+ * A general (non-personal) fact for "What's here" (04 §5.4): what eligible evidence says, with tier and date.
+ * Added in Phase 03. `state = stale` means only out-of-window evidence exists ("may have changed").
+ */
+export const PlaceFact = z.object({
+  /** `null` = place level. */
+  checkpointId: Uuid.nullable(),
+  /** e.g. `steps.count`, `door.clear_width_cm`, `elevator.status` (08 §6.3). */
+  key: z.string(),
+  featureType: z.string(),
+  state: z.enum(['known', 'conflicting', 'stale']),
+  value: z.union([z.string(), z.number(), z.boolean()]).nullable(),
+  unit: z.enum(['cm', 'percent', 'count']).nullable(),
+  /** ± in `unit`, for measurements. */
+  uncertainty: z.number().min(0).nullable(),
+  /** 4 professionally verified · 3 community corroborated · 2 contributor confirmed or venue declared. */
+  tier: z.number().int().min(0).max(4).nullable(),
+  lastObservedAt: Timestamp.nullable(),
+  observationIds: z.array(Uuid),
+  notes: z.array(NoteCode),
+}).meta({ id: 'PlaceFact' });
+export type PlaceFact = z.infer<typeof PlaceFact>;
+
+/** Provenance counts (04 §5.4 item 8). */
+export const PlaceSources = z.object({
+  communityObservations: z.number().int().min(0),
+  venueDeclaredObservations: z.number().int().min(0),
+  /** True when the facts come from a labelled demo fixture, not from published observations. */
+  fromFixture: z.boolean(),
+}).meta({ id: 'PlaceSources' });
+export type PlaceSources = z.infer<typeof PlaceSources>;
+
 export const PlaceDetail = z.object({
   id: Uuid,
   name: z.string(),
@@ -122,5 +155,74 @@ export const PlaceDetail = z.object({
   hasTour: z.boolean(),
   lastUpdatedAt: Timestamp,
   isFixture: z.boolean(),
+  /**
+   * Phase 03 (optional so v0 clients and recordings stay valid; the API always sends them):
+   * general facts, never personalised — personal results come from evaluateSuitability.
+   */
+  facts: z.array(PlaceFact).optional(),
+  sources: PlaceSources.optional(),
+  /** The time the facts were resolved at (freshness windows are relative to it). */
+  factsAsOf: Timestamp.optional(),
 }).meta({ id: 'PlaceDetail' });
 export type PlaceDetail = z.infer<typeof PlaceDetail>;
+
+// ── POST /v1/places/query — viewport with personal suitability (07 §4.3) ─────
+
+export const BboxObject = z.object({
+  minLon: z.number().min(-180).max(180),
+  minLat: z.number().min(-90).max(90),
+  maxLon: z.number().min(-180).max(180),
+  maxLat: z.number().min(-90).max(90),
+}).meta({ id: 'BboxObject' });
+
+export const QueryPlacesRequest = z
+  .object({
+    area: z.object({ bbox: BboxObject }).strict(),
+    categories: z.array(PlaceCategory).max(20).optional(),
+    /** Sent only to compute results; never stored or logged (ADR-014). */
+    profile: NeedsProfile,
+    asOf: Timestamp.optional(),
+    limit: z.number().int().min(1).max(PLACES_LIST_MAX_LIMIT).optional(),
+  })
+  .strict()
+  .superRefine((v, ctx) => {
+    const b = v.area.bbox;
+    if (b.minLon > b.maxLon) ctx.addIssue({ code: 'custom', path: ['area', 'bbox'], message: 'minLon > maxLon (antimeridian-crossing boxes are not supported)' });
+    if (b.minLat > b.maxLat) ctx.addIssue({ code: 'custom', path: ['area', 'bbox'], message: 'minLat > maxLat' });
+  })
+  .meta({ id: 'QueryPlacesRequest' });
+export type QueryPlacesRequest = z.infer<typeof QueryPlacesRequest>;
+
+export const PersonalPlaceSummary = PlaceSummary.extend({
+  suitability: SuitabilitySummary,
+}).meta({ id: 'PersonalPlaceSummary' });
+export type PersonalPlaceSummary = z.infer<typeof PersonalPlaceSummary>;
+
+export const QueryPlacesResponse = z.object({
+  items: z.array(PersonalPlaceSummary),
+  truncated: z.boolean(),
+  asOf: Timestamp,
+  engineVersion: z.string(),
+  catalogVersion: z.string(),
+}).meta({ id: 'QueryPlacesResponse' });
+export type QueryPlacesResponse = z.infer<typeof QueryPlacesResponse>;
+
+// ── GET /v1/places/search?q=&near=lat,lon&limit= (07 §4.3) ──────────────────
+
+export const NEAR_PATTERN = /^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$/;
+export const PLACES_SEARCH_MAX_LIMIT = 50;
+
+export const SearchPlacesQuery = z.object({
+  q: z.string().trim().min(1).max(100),
+  /** `lat,lon` (latitude first, like the coordinate objects) to bias results by distance. */
+  near: z
+    .string()
+    .regex(NEAR_PATTERN)
+    .superRefine((value, ctx) => {
+      const [lat, lon] = value.split(',').map(Number) as [number, number];
+      if (lat < -90 || lat > 90 || lon < -180 || lon > 180) ctx.addIssue({ code: 'custom', message: 'near out of range' });
+    })
+    .optional(),
+  limit: z.coerce.number().int().min(1).max(PLACES_SEARCH_MAX_LIMIT).optional(),
+});
+export type SearchPlacesQuery = z.infer<typeof SearchPlacesQuery>;

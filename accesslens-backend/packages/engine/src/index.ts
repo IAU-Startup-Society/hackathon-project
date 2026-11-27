@@ -21,6 +21,7 @@ export function engineInfo(): EngineInfo {
 export * from './types.js';
 export * from './catalog.js';
 export { evaluate, overallStatus, coverage, preferenceMatch } from './evaluate.js';
+export { describeFacts, evidenceSummary, type GeneralFact } from './facts.js';
 export {
   ACCEPTED_MEASUREMENT_METHODS,
   ELIGIBLE_ORIGINS,
