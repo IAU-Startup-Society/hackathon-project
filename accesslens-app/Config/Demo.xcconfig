@@ -1,0 +1,10 @@
+#include "Base.xcconfig"
+
+// Demo build for the physical iPhone: HTTPS only (App Transport Security fully enforced for internet hosts).
+// The cloudflared quick-tunnel URL changes on every start, so set it in the gitignored Demo.local.xcconfig:
+//   API_BASE_URL = https:/$()/<random-words>.trycloudflare.com
+API_BASE_URL = https:/$()/set-tunnel-url-in-Demo.local.xcconfig.invalid
+BUILD_CHANNEL = DEMO
+API_ENDPOINT_KIND = tunnel
+
+#include? "Demo.local.xcconfig"

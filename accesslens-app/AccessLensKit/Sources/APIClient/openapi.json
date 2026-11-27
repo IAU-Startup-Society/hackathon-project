@@ -1,0 +1,1943 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AccessLens API",
+    "version": "0.1.0",
+    "description": "Contract v0 (frozen 2026-11-27; changes are additive only). Errors are RFC 9457 problem details (application/problem+json). Every response carries an X-Request-Id header."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Same host. Clients set the base URL from build configuration; paths include /v1."
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "health"
+    },
+    {
+      "name": "auth"
+    },
+    {
+      "name": "places"
+    },
+    {
+      "name": "analysis"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Access token from createGuestSession/refreshSession. The Swift generator ignores securitySchemes; add it with a client middleware."
+      }
+    },
+    "schemas": {
+      "HealthResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "ReadinessResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "not_ready"
+            ]
+          },
+          "checks": {
+            "type": "object",
+            "properties": {
+              "database": {
+                "$ref": "#/components/schemas/ReadinessCheckStatus"
+              },
+              "storage": {
+                "$ref": "#/components/schemas/ReadinessCheckStatus"
+              },
+              "aiProvider": {
+                "$ref": "#/components/schemas/ReadinessCheckStatus"
+              }
+            },
+            "required": [
+              "database",
+              "storage",
+              "aiProvider"
+            ]
+          },
+          "aiProviderId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "checks",
+          "aiProviderId"
+        ]
+      },
+      "ReadinessCheckStatus": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error",
+          "not_configured"
+        ]
+      },
+      "GuestSession": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "accessTokenExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "refreshToken": {
+            "type": "string"
+          },
+          "refreshTokenExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          }
+        },
+        "required": [
+          "accessToken",
+          "accessTokenExpiresAt",
+          "refreshToken",
+          "refreshTokenExpiresAt",
+          "user"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/UserKind"
+          },
+          "role": {
+            "$ref": "#/components/schemas/UserRole"
+          },
+          "displayHandle": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "role",
+          "displayHandle"
+        ]
+      },
+      "UserKind": {
+        "type": "string",
+        "enum": [
+          "guest",
+          "registered"
+        ]
+      },
+      "UserRole": {
+        "type": "string",
+        "enum": [
+          "viewer",
+          "contributor",
+          "verifier",
+          "moderator",
+          "admin"
+        ]
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "string"
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProblemFieldError"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code",
+          "retryable",
+          "requestId"
+        ]
+      },
+      "ProblemFieldError": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pointer",
+          "message"
+        ]
+      },
+      "CreateGuestSessionRequest": {
+        "type": "object",
+        "properties": {
+          "clientLabel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        }
+      },
+      "TokenPair": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "accessTokenExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "refreshToken": {
+            "type": "string"
+          },
+          "refreshTokenExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "accessToken",
+          "accessTokenExpiresAt",
+          "refreshToken",
+          "refreshTokenExpiresAt"
+        ]
+      },
+      "RefreshSessionRequest": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
+      "RedeemInviteResponse": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/User"
+          }
+        },
+        "required": [
+          "user"
+        ]
+      },
+      "RedeemInviteRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 64
+          },
+          "displayHandle": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 32,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$"
+          }
+        },
+        "required": [
+          "code",
+          "displayHandle"
+        ]
+      },
+      "PlaceList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceSummary"
+            }
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "truncated"
+        ]
+      },
+      "PlaceSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/components/schemas/PlaceCategory"
+          },
+          "location": {
+            "$ref": "#/components/schemas/LatLon"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/PlaceEvidenceSummary"
+          },
+          "hasTour": {
+            "type": "boolean"
+          },
+          "isFixture": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "location",
+          "evidence",
+          "hasTour",
+          "isFixture"
+        ]
+      },
+      "PlaceCategory": {
+        "type": "string",
+        "enum": [
+          "education",
+          "government",
+          "health",
+          "culture",
+          "food_drink",
+          "retail",
+          "transport_hub",
+          "park",
+          "sports",
+          "religious",
+          "office",
+          "accommodation",
+          "other"
+        ]
+      },
+      "LatLon": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ]
+      },
+      "PlaceEvidenceSummary": {
+        "type": "object",
+        "properties": {
+          "publishedObservations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "checkpointsWithEvidence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lastObservedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "publishedObservations",
+          "checkpointsWithEvidence",
+          "lastObservedAt"
+        ]
+      },
+      "PlaceDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/components/schemas/PlaceCategory"
+          },
+          "location": {
+            "$ref": "#/components/schemas/PlaceLocation"
+          },
+          "addressText": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/PlaceStatus"
+          },
+          "floors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceFloor"
+            }
+          },
+          "checkpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Checkpoint"
+            }
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/PlaceEvidenceSummary"
+          },
+          "hasTour": {
+            "type": "boolean"
+          },
+          "lastUpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isFixture": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "location",
+          "addressText",
+          "status",
+          "floors",
+          "checkpoints",
+          "evidence",
+          "hasTour",
+          "lastUpdatedAt",
+          "isFixture"
+        ]
+      },
+      "PlaceLocation": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "accuracyM": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0
+          },
+          "source": {
+            "$ref": "#/components/schemas/LocationSource"
+          }
+        },
+        "required": [
+          "lat",
+          "lon",
+          "accuracyM",
+          "source"
+        ]
+      },
+      "LocationSource": {
+        "type": "string",
+        "enum": [
+          "gps_capture",
+          "map_pin",
+          "osm_import",
+          "manual"
+        ]
+      },
+      "PlaceStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "merged",
+          "archived",
+          "hidden"
+        ]
+      },
+      "PlaceFloor": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "levelIndex": {
+            "type": "integer"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "levelIndex",
+          "label"
+        ]
+      },
+      "Checkpoint": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "$ref": "#/components/schemas/CheckpointType"
+          },
+          "name": {
+            "type": "string"
+          },
+          "floorId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "isPrimaryEntrance": {
+            "type": "boolean"
+          },
+          "onMainRoute": {
+            "type": "boolean"
+          },
+          "location": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "required": [
+              "lat",
+              "lon"
+            ]
+          },
+          "locationAccuracyM": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0
+          },
+          "status": {
+            "$ref": "#/components/schemas/CheckpointStatus"
+          },
+          "isFixture": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "placeId",
+          "type",
+          "name",
+          "floorId",
+          "isPrimaryEntrance",
+          "onMainRoute",
+          "location",
+          "locationAccuracyM",
+          "status",
+          "isFixture"
+        ]
+      },
+      "CheckpointType": {
+        "type": "string",
+        "enum": [
+          "entrance",
+          "lobby",
+          "corridor",
+          "elevator",
+          "stairs",
+          "ramp",
+          "restroom",
+          "room",
+          "seating_area",
+          "parking",
+          "outdoor_path",
+          "other"
+        ]
+      },
+      "CheckpointStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "archived"
+        ]
+      },
+      "ScanCreated": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "retentionUntil": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "retentionUntil"
+        ]
+      },
+      "CreateScanRequest": {
+        "type": "object",
+        "properties": {
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "checkpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "deviceTier": {
+            "$ref": "#/components/schemas/DeviceTier"
+          },
+          "appVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "arSessionId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "deviceTier",
+          "appVersion"
+        ]
+      },
+      "DeviceTier": {
+        "type": "string",
+        "enum": [
+          "lidar",
+          "ar",
+          "photo_only"
+        ]
+      },
+      "KeyframeAnalysisResponse": {
+        "type": "object",
+        "properties": {
+          "frameId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "analysisId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AnalysisStatus"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/AnalysisProvider"
+          },
+          "model": {
+            "type": "string"
+          },
+          "promptVersion": {
+            "type": "string"
+          },
+          "schemaVersion": {
+            "type": "string"
+          },
+          "isFixture": {
+            "type": "boolean"
+          },
+          "latencyMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sceneType": {
+            "$ref": "#/components/schemas/SceneType"
+          },
+          "sceneQuality": {
+            "$ref": "#/components/schemas/SceneQuality"
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SuggestedObservation"
+            }
+          },
+          "notSeenInFrame": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeatureType"
+            }
+          },
+          "notices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnalysisNotice"
+            }
+          }
+        },
+        "required": [
+          "frameId",
+          "analysisId",
+          "status",
+          "provider",
+          "model",
+          "promptVersion",
+          "schemaVersion",
+          "isFixture",
+          "latencyMs",
+          "sceneType",
+          "sceneQuality",
+          "observations",
+          "notSeenInFrame",
+          "notices"
+        ]
+      },
+      "AnalysisStatus": {
+        "type": "string",
+        "enum": [
+          "succeeded",
+          "invalid_output",
+          "provider_error",
+          "timeout",
+          "rejected_input",
+          "budget_exceeded"
+        ]
+      },
+      "AnalysisProvider": {
+        "type": "string",
+        "enum": [
+          "gemini",
+          "openai",
+          "anthropic",
+          "fixture"
+        ]
+      },
+      "SceneType": {
+        "type": "string",
+        "enum": [
+          "building_entrance",
+          "corridor",
+          "room",
+          "restroom",
+          "elevator_area",
+          "stairwell",
+          "outdoor_path",
+          "street_crossing",
+          "parking",
+          "other",
+          "not_relevant"
+        ]
+      },
+      "SceneQuality": {
+        "type": "string",
+        "enum": [
+          "good",
+          "dark",
+          "blurry",
+          "obstructed",
+          "not_relevant"
+        ]
+      },
+      "SuggestedObservation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "featureType": {
+            "$ref": "#/components/schemas/FeatureType"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/FeatureVisibility"
+          },
+          "regionHint": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "space": {
+                "type": "string",
+                "enum": [
+                  "normalized_oriented_image"
+                ]
+              },
+              "bbox": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "space",
+              "bbox"
+            ]
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/FeatureAttributes"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Limitation"
+            }
+          },
+          "origin": {
+            "$ref": "#/components/schemas/ObservationOrigin"
+          },
+          "reviewState": {
+            "$ref": "#/components/schemas/ReviewState"
+          },
+          "publicationState": {
+            "$ref": "#/components/schemas/PublicationState"
+          }
+        },
+        "required": [
+          "id",
+          "featureType",
+          "visibility",
+          "regionHint",
+          "attributes",
+          "limitations",
+          "origin",
+          "reviewState",
+          "publicationState"
+        ]
+      },
+      "FeatureType": {
+        "type": "string",
+        "enum": [
+          "entrance",
+          "stairs",
+          "step",
+          "threshold",
+          "ramp",
+          "curb_ramp",
+          "raised_curb",
+          "door",
+          "handrail",
+          "elevator",
+          "platform_lift",
+          "escalator",
+          "passage",
+          "passage_narrowing",
+          "surface",
+          "obstruction",
+          "seating",
+          "accessible_restroom",
+          "accessible_parking",
+          "route_check",
+          "place_survey"
+        ]
+      },
+      "FeatureVisibility": {
+        "type": "string",
+        "enum": [
+          "clearly_visible",
+          "partially_visible",
+          "uncertain"
+        ]
+      },
+      "FeatureAttributes": {
+        "type": "object",
+        "properties": {
+          "visibleStepCount": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 60
+          },
+          "allStepsVisible": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "handrailLeft": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "present",
+              "absent",
+              "not_visible",
+              null
+            ]
+          },
+          "handrailRight": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "present",
+              "absent",
+              "not_visible",
+              null
+            ]
+          },
+          "sides": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "left",
+              "right",
+              "both",
+              "unclear",
+              null
+            ]
+          },
+          "doorOperation": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "automatic_sliding",
+              "automatic_swing",
+              "powered_button",
+              "manual_swing",
+              "manual_sliding",
+              "revolving",
+              "unclear",
+              null
+            ]
+          },
+          "condition": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "firm_even",
+              "uneven",
+              "loose",
+              "damaged",
+              "wet",
+              "unclear",
+              null
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "bin",
+              "furniture",
+              "vehicle",
+              "construction",
+              "goods",
+              "other",
+              null
+            ]
+          },
+          "blocksPassage": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "fully",
+              "partially",
+              "unclear",
+              null
+            ]
+          }
+        }
+      },
+      "Limitation": {
+        "type": "string",
+        "enum": [
+          "partially_out_of_frame",
+          "occluded",
+          "low_light",
+          "glare_or_reflection",
+          "perspective_distortion",
+          "scale_not_determinable",
+          "far_away"
+        ]
+      },
+      "ObservationOrigin": {
+        "type": "string",
+        "enum": [
+          "ai_suggested",
+          "manual",
+          "venue_declared",
+          "imported"
+        ]
+      },
+      "ReviewState": {
+        "type": "string",
+        "enum": [
+          "suggested",
+          "confirmed",
+          "corrected",
+          "rejected"
+        ]
+      },
+      "PublicationState": {
+        "type": "string",
+        "enum": [
+          "private",
+          "published",
+          "hidden"
+        ]
+      },
+      "AnalysisNotice": {
+        "type": "string",
+        "enum": [
+          "ABSENCE_NOT_DETERMINABLE",
+          "AI_SUGGESTIONS_NEED_CONFIRMATION",
+          "ANALYSIS_DECLINED",
+          "SCENE_TEXT_IGNORED"
+        ]
+      },
+      "FrameMeta": {
+        "type": "object",
+        "properties": {
+          "clientFrameId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "capturedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "orientation": {
+            "$ref": "#/components/schemas/FrameOrientation"
+          },
+          "imageWidth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2048
+          },
+          "imageHeight": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2048
+          },
+          "sensorWidth": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sensorHeight": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cameraIntrinsics": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 9,
+            "maxItems": 9
+          },
+          "trackingState": {
+            "$ref": "#/components/schemas/TrackingState"
+          },
+          "hasSceneDepth": {
+            "type": "boolean"
+          },
+          "checkpointTypeHint": {
+            "$ref": "#/components/schemas/CheckpointType"
+          },
+          "deviceLocation": {
+            "$ref": "#/components/schemas/LatLonWithAccuracy"
+          }
+        },
+        "required": [
+          "clientFrameId",
+          "capturedAt",
+          "orientation",
+          "imageWidth",
+          "imageHeight"
+        ]
+      },
+      "FrameOrientation": {
+        "type": "string",
+        "enum": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ]
+      },
+      "TrackingState": {
+        "type": "string",
+        "enum": [
+          "normal",
+          "limited_initializing",
+          "limited_excessive_motion",
+          "limited_insufficient_features",
+          "limited_relocalizing",
+          "not_available"
+        ]
+      },
+      "LatLonWithAccuracy": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "accuracyM": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ]
+      }
+    },
+    "parameters": {}
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Liveness",
+        "operationId": "getHealth",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "The process is up",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Readiness of database, storage and AI-provider configuration (no secret values)",
+        "operationId": "getReadiness",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Not ready; `checks` says which dependency failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/guest": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Start a guest session",
+        "operationId": "createGuestSession",
+        "security": [],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGuestSessionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Guest session created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestSession"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Rotate tokens. Reusing an already-rotated refresh token revokes the whole session chain (401).",
+        "operationId": "refreshSession",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshSessionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "New token pair",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenPair"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/invite/redeem": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Redeem an invite code to become a contributor and set a pseudonymous handle",
+        "operationId": "redeemInvite",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedeemInviteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Upgraded user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedeemInviteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Current user",
+        "operationId": "getMe",
+        "responses": {
+          "200": {
+            "description": "Current user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "Places in a map viewport (no personalisation). bbox is minLon,minLat,maxLon,maxLat — longitude first.",
+        "operationId": "listPlaces",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^-?\\d+(?:\\.\\d+)?,-?\\d+(?:\\.\\d+)?,-?\\d+(?:\\.\\d+)?,-?\\d+(?:\\.\\d+)?$"
+            },
+            "required": true,
+            "name": "bbox",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "$ref": "#/components/schemas/PlaceCategory"
+            },
+            "required": false,
+            "name": "category",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Places in the box",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{placeId}": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "Place detail (v0: place, floors, checkpoints; evidence is added in Phase 02/03)",
+        "operationId": "getPlace",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Place detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/scans": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Open a capture scan",
+        "operationId": "createScan",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateScanRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Scan created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanCreated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/scans/{scanId}/frames": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Synchronous keyframe analysis (multipart: `image` JPEG ≤ 1.5 MB, ≤ 2048 px long edge; `meta` JSON)",
+        "operationId": "analyzeFrame",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "scanId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "encoding": {
+                "image": {
+                  "contentType": "image/jpeg"
+                },
+                "meta": {
+                  "contentType": "application/json"
+                }
+              },
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Upright JPEG, metadata stripped"
+                  },
+                  "meta": {
+                    "$ref": "#/components/schemas/FrameMeta"
+                  }
+                },
+                "required": [
+                  "image",
+                  "meta"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Analysis result (suggestions are private until a person confirms them)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeyframeAnalysisResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "payload_too_large",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "unsupported_media_type",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "analysis_invalid_output (retryable)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "analysis_provider_unavailable (retryable) / analysis_budget_exceeded",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "analysis_timeout (retryable)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

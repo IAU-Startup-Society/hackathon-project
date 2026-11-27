@@ -1,0 +1,10 @@
+#include "Base.xcconfig"
+
+// Simulator talks to the API on this Mac (the API binds 127.0.0.1:3310). Plain http is allowed only for local
+// hosts (NSAllowsLocalNetworking). A physical iPhone cannot reach this address: use the AccessLens Demo scheme.
+API_BASE_URL = http:/$()/127.0.0.1:3310
+BUILD_CHANNEL = DEBUG
+API_ENDPOINT_KIND = local
+
+// Optional per-developer override (gitignored), e.g. another port.
+#include? "Debug.local.xcconfig"

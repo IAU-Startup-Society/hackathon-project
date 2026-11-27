@@ -1,0 +1,17 @@
+import APIClient
+import SwiftUI
+
+@main
+struct AccessLensApp: App {
+    @State private var dependencies = AppDependencies()
+
+    var body: some Scene {
+        WindowGroup {
+            RootTabView(configuration: dependencies.configuration, dataSource: dependencies.dataSource)
+                .environment(\.placesService, dependencies.placesService)
+                .environment(\.authService, dependencies.authService)
+                // First launch creates a guest session silently (phase-01 §5); failures surface in Explore.
+                .task { _ = try? await dependencies.authService.ensureSession() }
+        }
+    }
+}

@@ -1,0 +1,124 @@
+{
+    "id": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+    "name": "Demo fixture \u00b7 Fixture Hall (FX-01)",
+    "category": "education",
+    "location": {
+        "lat": 40.85,
+        "lon": 28.85,
+        "accuracyM": null,
+        "source": "map_pin"
+    },
+    "addressText": "Demo fixture \u2014 not a real place",
+    "status": "active",
+    "floors": [
+        {
+            "id": "44542bfe-34f0-88e9-82b2-d572d859b7d0",
+            "levelIndex": 0,
+            "label": "Ground floor"
+        },
+        {
+            "id": "fe3b4a61-0eea-87b9-89cf-36e87cbd38ba",
+            "levelIndex": 1,
+            "label": "First floor"
+        },
+        {
+            "id": "df7eb075-a74f-8682-92e9-263403252462",
+            "levelIndex": 2,
+            "label": "Second floor"
+        }
+    ],
+    "checkpoints": [
+        {
+            "id": "0af8d124-263e-8cc0-ac90-f8b496d62ac2",
+            "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+            "type": "entrance",
+            "name": "E1 Main entrance (north)",
+            "floorId": "44542bfe-34f0-88e9-82b2-d572d859b7d0",
+            "isPrimaryEntrance": true,
+            "onMainRoute": true,
+            "location": {
+                "lat": 40.8502,
+                "lon": 28.85
+            },
+            "locationAccuracyM": null,
+            "status": "active",
+            "isFixture": true
+        },
+        {
+            "id": "3c3c610a-51be-8665-a8d0-c7a23edbee0b",
+            "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+            "type": "entrance",
+            "name": "E2 Side entrance (east)",
+            "floorId": "44542bfe-34f0-88e9-82b2-d572d859b7d0",
+            "isPrimaryEntrance": false,
+            "onMainRoute": true,
+            "location": {
+                "lat": 40.85,
+                "lon": 28.8503
+            },
+            "locationAccuracyM": null,
+            "status": "active",
+            "isFixture": true
+        },
+        {
+            "id": "ca648c19-d16b-88ba-a1c2-4ebba838640b",
+            "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+            "type": "corridor",
+            "name": "C1 Ground-floor corridor",
+            "floorId": "44542bfe-34f0-88e9-82b2-d572d859b7d0",
+            "isPrimaryEntrance": false,
+            "onMainRoute": true,
+            "location": null,
+            "locationAccuracyM": null,
+            "status": "active",
+            "isFixture": true
+        },
+        {
+            "id": "0f1e17ee-c8c9-8a7e-8840-8b27c9a73d6d",
+            "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+            "type": "elevator",
+            "name": "L1 Lobby elevator",
+            "floorId": "44542bfe-34f0-88e9-82b2-d572d859b7d0",
+            "isPrimaryEntrance": false,
+            "onMainRoute": true,
+            "location": null,
+            "locationAccuracyM": null,
+            "status": "active",
+            "isFixture": true
+        },
+        {
+            "id": "3f0e6802-304a-8d2b-ac8a-014c02424f31",
+            "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+            "type": "restroom",
+            "name": "RR1 Ground-floor restroom",
+            "floorId": "44542bfe-34f0-88e9-82b2-d572d859b7d0",
+            "isPrimaryEntrance": false,
+            "onMainRoute": false,
+            "location": null,
+            "locationAccuracyM": null,
+            "status": "active",
+            "isFixture": true
+        },
+        {
+            "id": "1b4a810d-0f63-809c-a7e2-2bb3cc5cf230",
+            "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+            "type": "seating_area",
+            "name": "S1 Lobby seating",
+            "floorId": "44542bfe-34f0-88e9-82b2-d572d859b7d0",
+            "isPrimaryEntrance": false,
+            "onMainRoute": false,
+            "location": null,
+            "locationAccuracyM": null,
+            "status": "active",
+            "isFixture": true
+        }
+    ],
+    "evidence": {
+        "publishedObservations": 0,
+        "checkpointsWithEvidence": 0,
+        "lastObservedAt": null
+    },
+    "hasTour": false,
+    "lastUpdatedAt": "2026-11-27T16:20:19.132Z",
+    "isFixture": true
+}

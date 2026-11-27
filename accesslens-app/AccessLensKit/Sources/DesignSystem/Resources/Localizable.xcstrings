@@ -1,0 +1,106 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Barrier for your must-haves": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olmazsa olmazlarınız için engel var"
+          }
+        }
+      }
+    },
+    "Can't confirm your must-haves": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olmazsa olmazlarınız doğrulanamıyor"
+          }
+        }
+      }
+    },
+    "Demo fixture": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo verisi"
+          }
+        }
+      }
+    },
+    "Demo fixture, not real data": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo verisi, gerçek veri değil"
+          }
+        }
+      }
+    },
+    "Meets must-haves · some gaps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olmazsa olmazlar karşılanıyor · eksikler var"
+          }
+        }
+      }
+    },
+    "Meets your must-haves": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olmazsa olmazlarınızı karşılıyor"
+          }
+        }
+      }
+    },
+    "No accessibility info yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz erişilebilirlik bilgisi yok"
+          }
+        }
+      }
+    },
+    "Retry": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar dene"
+          }
+        }
+      }
+    },
+    "Set your must-haves for a personal result": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişisel sonuç için olmazsa olmazlarınızı seçin"
+          }
+        }
+      }
+    },
+    "Status not available in this app version": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uygulama sürümünde durum gösterilemiyor"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,5 @@
+// Copy to Signing.local.xcconfig (gitignored) to run on a physical iPhone. Never commit the copy.
+// Team ID: Xcode › Settings › Accounts › your Apple ID › team (10 characters), or a free "Personal Team".
+DEVELOPMENT_TEAM = ABCDE12345
+// A free personal team needs a bundle ID nobody else has registered; keep the leading dot.
+BUNDLE_ID_SUFFIX = .yourname

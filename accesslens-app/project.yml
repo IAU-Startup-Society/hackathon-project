@@ -1,0 +1,122 @@
+# XcodeGen spec for the AccessLens iOS app. Regenerate after editing: `xcodegen generate` (in accesslens-app/).
+# AccessLens.xcodeproj is committed too, so teammates without XcodeGen can open it directly.
+# Code lives mostly in the local package AccessLensKit; adding files there never touches the .pbxproj.
+name: AccessLens
+options:
+  bundleIdPrefix: org.iaustartupsociety.accesslens
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+configs:
+  Debug: debug
+  Demo: release
+  Release: release
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+packages:
+  AccessLensKit:
+    path: AccessLensKit
+targets:
+  AccessLens:
+    type: application
+    platform: iOS
+    sources:
+      - path: AccessLens
+        excludes:
+          - "Info.plist"
+    configFiles:
+      Debug: Config/Debug.xcconfig
+      Demo: Config/Demo.xcconfig
+      Release: Config/Release.xcconfig
+    settings:
+      base:
+        INFOPLIST_FILE: AccessLens/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+    dependencies:
+      - package: AccessLensKit
+        product: DesignSystem
+      - package: AccessLensKit
+        product: Domain
+      - package: AccessLensKit
+        product: APIClient
+      - package: AccessLensKit
+        product: SpatialKit
+      - package: AccessLensKit
+        product: ExploreFeature
+      - package: AccessLensKit
+        product: PlaceFeature
+      - package: AccessLensKit
+        product: ProfileFeature
+  AccessLensTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [AccessLensTests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: org.iaustartupsociety.accesslens.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/AccessLens.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AccessLens"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+    dependencies:
+      - target: AccessLens
+  AccessLensUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [AccessLensUITests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: org.iaustartupsociety.accesslens.uitests
+        TEST_TARGET_NAME: AccessLens
+    dependencies:
+      - target: AccessLens
+schemes:
+  AccessLens:
+    build:
+      targets:
+        AccessLens: all
+        AccessLensTests: [test]
+        AccessLensUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - AccessLensTests
+        - AccessLensUITests
+        - package: AccessLensKit/DomainTests
+        - package: AccessLensKit/DesignSystemTests
+        - package: AccessLensKit/APIClientTests
+        - package: AccessLensKit/ExploreFeatureTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+  AccessLens Demo:
+    build:
+      targets:
+        AccessLens: all
+    run:
+      config: Demo
+    profile:
+      config: Demo
+    analyze:
+      config: Demo
+    archive:
+      config: Demo

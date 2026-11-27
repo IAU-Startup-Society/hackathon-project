@@ -1,0 +1,60 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Info.plist",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AccessLens"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AccessLens"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "comment": "Info.plist",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lens uses the camera to look for entrances, steps, ramps and doors around you. A photo leaves your phone only when you tap Analyze."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lens, çevrenizdeki girişleri, basamakları, rampaları ve kapıları bulmak için kamerayı kullanır. Bir fotoğraf yalnızca Analiz Et'e dokunduğunuzda telefonunuzdan çıkar."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "comment": "Info.plist",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your location is used to show accessibility information for places near you and to suggest the place you are adding information to."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konumunuz, yakınınızdaki mekânların erişilebilirlik bilgilerini göstermek ve bilgi eklediğiniz mekânı önermek için kullanılır."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

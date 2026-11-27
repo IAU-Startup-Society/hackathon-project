@@ -1,0 +1,6 @@
+#include "Base.xcconfig"
+
+// No production deployment exists yet (Phase 06+).
+API_BASE_URL = https:/$()/api.accesslens.invalid
+BUILD_CHANNEL = RELEASE
+API_ENDPOINT_KIND = cloud

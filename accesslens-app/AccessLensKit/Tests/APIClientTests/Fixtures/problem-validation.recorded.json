@@ -1,0 +1,20 @@
+{
+    "type": "urn:accesslens:problem:validation_failed",
+    "title": "Request validation failed",
+    "status": 400,
+    "code": "validation_failed",
+    "retryable": false,
+    "requestId": "01a21dd5-b014-7de4-9f96-ee347fc71d32",
+    "detail": "One or more fields are invalid.",
+    "instance": "/v1/places",
+    "errors": [
+        {
+            "pointer": "/query/bbox",
+            "message": "Invalid string: must match pattern /^-?\\d+(?:\\.\\d+)?,-?\\d+(?:\\.\\d+)?,-?\\d+(?:\\.\\d+)?,-?\\d+(?:\\.\\d+)?$/"
+        },
+        {
+            "pointer": "/query/bbox",
+            "message": "bbox must be \"minLon,minLat,maxLon,maxLat\" (decimal degrees)"
+        }
+    ]
+}

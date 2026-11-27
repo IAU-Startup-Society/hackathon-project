@@ -1,0 +1,23 @@
+// Shared settings for every configuration of the AccessLens app target.
+// Note: "//" starts a comment in xcconfig files, so URLs are written as "https:/$()/host".
+
+PRODUCT_NAME = AccessLens
+BUNDLE_ID_PREFIX = org.iaustartupsociety.accesslens
+// Optional per-developer suffix so a free personal team can sign a unique bundle ID (set in Signing.local.xcconfig).
+BUNDLE_ID_SUFFIX =
+PRODUCT_BUNDLE_IDENTIFIER = $(BUNDLE_ID_PREFIX)$(BUNDLE_ID_SUFFIX)
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+IPHONEOS_DEPLOYMENT_TARGET = 18.0
+TARGETED_DEVICE_FAMILY = 1
+SWIFT_VERSION = 6.0
+CODE_SIGN_STYLE = Automatic
+DEVELOPMENT_TEAM =
+
+// Phase 01: fixed bounding box for the Explore list (minLon,minLat,maxLon,maxLat — longitude first), covering
+// Türkiye incl. the seeded places. TODO(Phase 03): replace with the map viewport.
+EXPLORE_DEFAULT_BBOX = 25.6,35.8,44.9,42.2
+
+// Per-developer signing (gitignored). Copy Signing.local.xcconfig.example → Signing.local.xcconfig.
+#include? "Signing.local.xcconfig"

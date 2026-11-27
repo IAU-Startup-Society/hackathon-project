@@ -1,0 +1,7 @@
+# Swift OpenAPI Generator configuration (verified for contract v0 with generator 1.14.4).
+# Generated types stay internal to APIClient: features see Domain models only.
+generate:
+  - types
+  - client
+accessModifier: internal
+namingStrategy: idiomatic
