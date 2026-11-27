@@ -12,3 +12,5 @@ export * from './analysis.js';
 export * from './routes.js';
 export * from './media.js';
 export * from './observations.js';
+export * from './tours.js';
+export * from './capture.js';

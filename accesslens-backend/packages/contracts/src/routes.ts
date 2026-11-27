@@ -15,6 +15,19 @@ export const ROUTES = {
   getPlace: { method: 'GET', path: '/v1/places/{placeId}', auth: 'bearer' },
   createScan: { method: 'POST', path: '/v1/scans', auth: 'bearer' },
   analyzeFrame: { method: 'POST', path: '/v1/scans/{scanId}/frames', auth: 'bearer' },
+  // Phase 04 — capture (07 §4.3, §4.5) and tours (07 §4.9)
+  createPlace: { method: 'POST', path: '/v1/places', auth: 'bearer' },
+  listCheckpoints: { method: 'GET', path: '/v1/places/{placeId}/checkpoints', auth: 'bearer' },
+  createCheckpoint: { method: 'POST', path: '/v1/places/{placeId}/checkpoints', auth: 'bearer' },
+  listConnections: { method: 'GET', path: '/v1/places/{placeId}/connections', auth: 'bearer' },
+  createConnection: { method: 'POST', path: '/v1/places/{placeId}/connections', auth: 'bearer' },
+  listPlaceTours: { method: 'GET', path: '/v1/places/{placeId}/tours', auth: 'bearer' },
+  getTour: { method: 'GET', path: '/v1/tours/{tourId}', auth: 'bearer' },
+  createTour: { method: 'POST', path: '/v1/tours', auth: 'bearer' },
+  createTourNode: { method: 'POST', path: '/v1/tours/{tourId}/nodes', auth: 'bearer' },
+  createTourLink: { method: 'POST', path: '/v1/tours/{tourId}/links', auth: 'bearer' },
+  createTourHotspot: { method: 'POST', path: '/v1/tours/{tourId}/hotspots', auth: 'bearer' },
+  publishTour: { method: 'POST', path: '/v1/tours/{tourId}/publish', auth: 'bearer' },
 } as const satisfies Record<string, { method: 'GET' | 'POST'; path: `/v1/${string}`; auth: 'none' | 'bearer' }>;
 
 export type OperationId = keyof typeof ROUTES;

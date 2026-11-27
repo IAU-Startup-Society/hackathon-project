@@ -28,6 +28,12 @@
     },
     {
       "name": "analysis"
+    },
+    {
+      "name": "capture"
+    },
+    {
+      "name": "tours"
     }
   ],
   "components": {
@@ -1177,6 +1183,1039 @@
           "lat",
           "lon"
         ]
+      },
+      "CreatePlaceRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "category": {
+            "$ref": "#/components/schemas/PlaceCategory"
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "accuracyM": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "gps_capture",
+                  "map_pin",
+                  "manual"
+                ]
+              }
+            },
+            "required": [
+              "lat",
+              "lon",
+              "source"
+            ]
+          },
+          "addressText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "externalRef": {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "type": "string",
+                "enum": [
+                  "apple_maps"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "provider",
+              "id"
+            ]
+          },
+          "confirmNotDuplicate": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "category",
+          "location"
+        ]
+      },
+      "CheckpointList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Checkpoint"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "CreateCheckpointRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "entrance",
+              "lobby",
+              "corridor",
+              "elevator",
+              "stairs",
+              "ramp",
+              "restroom",
+              "room",
+              "seating_area",
+              "parking",
+              "outdoor_path",
+              "other"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "floorLevelIndex": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": -10,
+            "maximum": 200
+          },
+          "floorLabel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "isPrimaryEntrance": {
+            "type": "boolean"
+          },
+          "onMainRoute": {
+            "type": "boolean"
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "accuracyM": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "lat",
+              "lon"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "name"
+        ]
+      },
+      "CheckpointConnectionList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CheckpointConnection"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "CheckpointConnection": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fromCheckpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "toCheckpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/ConnectionMode"
+          },
+          "isBidirectional": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "placeId",
+          "fromCheckpointId",
+          "toCheckpointId",
+          "mode",
+          "isBidirectional",
+          "note"
+        ]
+      },
+      "ConnectionMode": {
+        "type": "string",
+        "enum": [
+          "walkway",
+          "door",
+          "ramp",
+          "stairs",
+          "elevator",
+          "platform_lift",
+          "escalator",
+          "unknown"
+        ]
+      },
+      "CreateConnectionRequest": {
+        "type": "object",
+        "properties": {
+          "fromCheckpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "toCheckpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/ConnectionMode"
+          },
+          "isBidirectional": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "fromCheckpointId",
+          "toCheckpointId",
+          "mode"
+        ]
+      },
+      "TourList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TourSummary"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "TourSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TourKind"
+          },
+          "title": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TourStatus"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stopCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "publishedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "isFixture": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "placeId",
+          "kind",
+          "title",
+          "status",
+          "version",
+          "stopCount",
+          "publishedAt",
+          "isFixture"
+        ]
+      },
+      "TourKind": {
+        "type": "string",
+        "enum": [
+          "photo_walkthrough",
+          "panorama_360",
+          "mesh_3d"
+        ]
+      },
+      "LocalizedText": {
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "tr": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "en",
+          "tr"
+        ]
+      },
+      "TourStatus": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "published",
+          "archived"
+        ]
+      },
+      "TourDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "placeName": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TourKind"
+          },
+          "title": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TourStatus"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "startNodeId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "capturePermission": {
+            "type": "string"
+          },
+          "publishedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "isFixture": {
+            "type": "boolean"
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TourNode"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "placeId",
+          "placeName",
+          "kind",
+          "title",
+          "status",
+          "version",
+          "startNodeId",
+          "capturePermission",
+          "publishedAt",
+          "isFixture",
+          "nodes"
+        ]
+      },
+      "TourNode": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sortIndex": {
+            "type": "integer"
+          },
+          "caption": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "checkpoint": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "entrance",
+                  "lobby",
+                  "corridor",
+                  "elevator",
+                  "stairs",
+                  "ramp",
+                  "restroom",
+                  "room",
+                  "seating_area",
+                  "parking",
+                  "outdoor_path",
+                  "other"
+                ]
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "name"
+            ]
+          },
+          "floorLabel": {
+            "type": "string",
+            "nullable": true
+          },
+          "projection": {
+            "$ref": "#/components/schemas/TourNodeProjection"
+          },
+          "initialYawDeg": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "initialPitchDeg": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "horizontalFovDeg": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 360
+          },
+          "northOffsetDeg": {
+            "type": "number",
+            "nullable": true,
+            "minimum": -180,
+            "maximum": 360
+          },
+          "media": {
+            "$ref": "#/components/schemas/TourMedia"
+          },
+          "hotspots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Hotspot"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TourLink"
+            }
+          },
+          "summary": {
+            "$ref": "#/components/schemas/TourNodeSummary"
+          }
+        },
+        "required": [
+          "id",
+          "sortIndex",
+          "caption",
+          "checkpoint",
+          "floorLabel",
+          "projection",
+          "initialYawDeg",
+          "initialPitchDeg",
+          "horizontalFovDeg",
+          "northOffsetDeg",
+          "media",
+          "hotspots",
+          "links",
+          "summary"
+        ]
+      },
+      "TourNodeProjection": {
+        "type": "string",
+        "enum": [
+          "flat",
+          "equirectangular",
+          "cylindrical_partial"
+        ]
+      },
+      "TourMedia": {
+        "type": "object",
+        "properties": {
+          "mediaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "thumbnailUrl": {
+            "type": "string",
+            "nullable": true,
+            "minLength": 1
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "mediaId",
+          "url",
+          "thumbnailUrl",
+          "width",
+          "height",
+          "expiresAt"
+        ]
+      },
+      "Hotspot": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/HotspotKind"
+          },
+          "anchor": {
+            "$ref": "#/components/schemas/TourAnchor"
+          },
+          "label": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "tr": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "en",
+              "tr"
+            ]
+          },
+          "observation": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "featureType": {
+                "$ref": "#/components/schemas/FeatureType"
+              },
+              "attributes": {
+                "$ref": "#/components/schemas/FeatureAttributes"
+              },
+              "checkpointId": {
+                "type": "string",
+                "nullable": true,
+                "format": "uuid"
+              },
+              "verificationLevel": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "contributor_confirmed",
+                  "community_corroborated",
+                  "professionally_verified"
+                ]
+              },
+              "publicationState": {
+                "type": "string",
+                "enum": [
+                  "private",
+                  "published",
+                  "hidden"
+                ]
+              },
+              "observedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "publishedAt": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+              },
+              "isFixture": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "featureType",
+              "attributes",
+              "checkpointId",
+              "verificationLevel",
+              "publicationState",
+              "observedAt",
+              "publishedAt",
+              "isFixture"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "anchor",
+          "label",
+          "observation"
+        ]
+      },
+      "HotspotKind": {
+        "type": "string",
+        "enum": [
+          "observation",
+          "info"
+        ]
+      },
+      "TourAnchor": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ImageAnchor"
+          },
+          {
+            "$ref": "#/components/schemas/SphericalAnchor"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "image": "#/components/schemas/ImageAnchor",
+            "spherical": "#/components/schemas/SphericalAnchor"
+          }
+        }
+      },
+      "ImageAnchor": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "image"
+            ]
+          },
+          "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "kind",
+          "x",
+          "y"
+        ]
+      },
+      "SphericalAnchor": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "spherical"
+            ]
+          },
+          "yawDeg": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "pitchDeg": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          }
+        },
+        "required": [
+          "kind",
+          "yawDeg",
+          "pitchDeg"
+        ]
+      },
+      "TourLink": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "toNodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "anchor": {
+            "$ref": "#/components/schemas/TourAnchor"
+          },
+          "checkpointConnectionId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "connectionMode": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "walkway",
+              "door",
+              "ramp",
+              "stairs",
+              "elevator",
+              "platform_lift",
+              "escalator",
+              "unknown",
+              null
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "toNodeId",
+          "label",
+          "anchor",
+          "checkpointConnectionId",
+          "connectionMode"
+        ]
+      },
+      "TourNodeSummary": {
+        "type": "object",
+        "properties": {
+          "stopNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stopCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "observationHotspotCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "infoHotspotCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "exitCount": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "stopNumber",
+          "stopCount",
+          "observationHotspotCount",
+          "infoHotspotCount",
+          "exitCount"
+        ]
+      },
+      "CreateTourRequest": {
+        "type": "object",
+        "properties": {
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "photo_walkthrough",
+              "panorama_360"
+            ]
+          },
+          "title": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "capturePermission": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "placeId",
+          "kind",
+          "title",
+          "capturePermission"
+        ]
+      },
+      "TourItemCreated": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "CreateTourNodeRequest": {
+        "type": "object",
+        "properties": {
+          "mediaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "checkpointId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "projection": {
+            "$ref": "#/components/schemas/TourNodeProjection"
+          },
+          "caption": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "sortIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "initialYawDeg": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "initialPitchDeg": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "horizontalFovDeg": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 360
+          },
+          "northOffsetDeg": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 360
+          }
+        },
+        "required": [
+          "mediaId",
+          "projection",
+          "caption"
+        ]
+      },
+      "CreateTourLinkRequest": {
+        "type": "object",
+        "properties": {
+          "fromNodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "toNodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "$ref": "#/components/schemas/LocalizedText"
+          },
+          "anchor": {
+            "$ref": "#/components/schemas/TourAnchor"
+          },
+          "checkpointConnectionId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "fromNodeId",
+          "toNodeId",
+          "label",
+          "anchor"
+        ]
+      },
+      "CreateHotspotRequest": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/HotspotKind"
+          },
+          "observationId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "anchor": {
+            "$ref": "#/components/schemas/TourAnchor"
+          },
+          "label": {
+            "$ref": "#/components/schemas/LocalizedText"
+          }
+        },
+        "required": [
+          "nodeId",
+          "kind",
+          "anchor"
+        ]
+      },
+      "PublishTourRequest": {
+        "type": "object",
+        "properties": {
+          "attestation": {
+            "$ref": "#/components/schemas/TourPublishAttestation"
+          },
+          "restroomImagesReviewed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "attestation"
+        ]
+      },
+      "TourPublishAttestation": {
+        "type": "object",
+        "properties": {
+          "hadPermissionToCapture": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "noIdentifiablePeople": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "notASensitiveSpace": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "hadPermissionToCapture",
+          "noIdentifiablePeople",
+          "notASensitiveSpace"
+        ]
       }
     },
     "parameters": {}
@@ -1600,6 +2639,95 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": [
+          "capture"
+        ],
+        "summary": "Create a place (contributor). 409 possible_duplicate lists `candidates` within 75 m unless confirmNotDuplicate.",
+        "operationId": "createPlace",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePlaceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Place created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/v1/places/{placeId}": {
@@ -1918,6 +3046,1093 @@
           },
           "504": {
             "description": "analysis_timeout (retryable)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{placeId}/checkpoints": {
+      "get": {
+        "tags": [
+          "capture"
+        ],
+        "summary": "Active checkpoints of a place",
+        "operationId": "listCheckpoints",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Checkpoints",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckpointList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "capture"
+        ],
+        "summary": "Create a checkpoint (contributor); creates the floor if needed",
+        "operationId": "createCheckpoint",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCheckpointRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Checkpoint created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checkpoint"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{placeId}/connections": {
+      "get": {
+        "tags": [
+          "capture"
+        ],
+        "summary": "Checkpoint connections of a place (a connection is not evidence that it is usable)",
+        "operationId": "listConnections",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Connections",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckpointConnectionList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "capture"
+        ],
+        "summary": "Connect two checkpoints of the same place (contributor)",
+        "operationId": "createConnection",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateConnectionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Connection created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckpointConnection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{placeId}/tours": {
+      "get": {
+        "tags": [
+          "tours"
+        ],
+        "summary": "Published tours of a place; show the label for each `kind` (\"Photo walkthrough\" / \"360° tour\")",
+        "operationId": "listPlaceTours",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TourList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tours/{tourId}": {
+      "get": {
+        "tags": [
+          "tours"
+        ],
+        "summary": "Tour detail: nodes (media URL, projection, initial view, caption), links, hotspots with the published observation, per-node summary. Drafts: author only.",
+        "operationId": "getTour",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "tourId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tour",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TourDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tours": {
+      "post": {
+        "tags": [
+          "tours"
+        ],
+        "summary": "Create a draft tour (contributor)",
+        "operationId": "createTour",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTourRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Draft tour",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TourDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tours/{tourId}/nodes": {
+      "post": {
+        "tags": [
+          "tours"
+        ],
+        "summary": "Add a stop to a draft tour (author)",
+        "operationId": "createTourNode",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "tourId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTourNodeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Node created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TourItemCreated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tours/{tourId}/links": {
+      "post": {
+        "tags": [
+          "tours"
+        ],
+        "summary": "Add a directed link between two stops of a draft tour (the reverse link is its own row). Never traversability evidence.",
+        "operationId": "createTourLink",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "tourId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTourLinkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Link created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TourItemCreated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tours/{tourId}/hotspots": {
+      "post": {
+        "tags": [
+          "tours"
+        ],
+        "summary": "Add a hotspot to a stop of a draft tour",
+        "operationId": "createTourHotspot",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "tourId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateHotspotRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Hotspot created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TourItemCreated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tours/{tourId}/publish": {
+      "post": {
+        "tags": [
+          "tours"
+        ],
+        "summary": "Publish a draft tour. 409 conflict when any hotspot points to an unpublished observation or media is not clean; `errors[]` lists each problem (TOUR_PUBLISH_PROBLEMS).",
+        "operationId": "publishTour",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "tourId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishTourRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Published tour",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TourDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
             "content": {
               "application/problem+json": {
                 "schema": {

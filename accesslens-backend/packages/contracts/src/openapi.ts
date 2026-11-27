@@ -9,6 +9,8 @@ import * as auth from './auth.js';
 import { PROBLEM_CONTENT_TYPE, ProblemDetails } from './common.js';
 import * as health from './health.js';
 import * as places from './places.js';
+import * as capture from './capture.js';
+import * as tours from './tours.js';
 import { ROUTES, type OperationId } from './routes.js';
 
 export const CONTRACT_VERSION = '0.1.0';
@@ -150,6 +152,85 @@ export function buildOpenApiDocument(): OpenApiDocument {
     },
   });
 
+  // ── Phase 04: capture (07 §4.3, §4.5) ──────────────────────────────────────
+  const body = <T extends import('zod').ZodType>(schema: T) => ({
+    body: { required: true, content: { 'application/json': { schema } } },
+  });
+  route('createPlace', {
+    tags: ['capture'],
+    summary: 'Create a place (contributor). 409 possible_duplicate lists `candidates` within 75 m unless confirmNotDuplicate.',
+    request: body(capture.CreatePlaceRequest),
+    responses: { '201': json(places.PlaceDetail, 'Place created'), ...errors('400', '401', '403', '409', '429') },
+  });
+  route('listCheckpoints', {
+    tags: ['capture'],
+    summary: 'Active checkpoints of a place',
+    request: { params: places.PlaceIdParams },
+    responses: { '200': json(capture.CheckpointList, 'Checkpoints'), ...errors('400', '401', '404', '429') },
+  });
+  route('createCheckpoint', {
+    tags: ['capture'],
+    summary: 'Create a checkpoint (contributor); creates the floor if needed',
+    request: { params: places.PlaceIdParams, ...body(capture.CreateCheckpointRequest) },
+    responses: { '201': json(places.Checkpoint, 'Checkpoint created'), ...errors('400', '401', '403', '404', '409', '429') },
+  });
+  route('listConnections', {
+    tags: ['capture'],
+    summary: 'Checkpoint connections of a place (a connection is not evidence that it is usable)',
+    request: { params: places.PlaceIdParams },
+    responses: { '200': json(capture.CheckpointConnectionList, 'Connections'), ...errors('400', '401', '404', '429') },
+  });
+  route('createConnection', {
+    tags: ['capture'],
+    summary: 'Connect two checkpoints of the same place (contributor)',
+    request: { params: places.PlaceIdParams, ...body(capture.CreateConnectionRequest) },
+    responses: { '201': json(capture.CheckpointConnection, 'Connection created'), ...errors('400', '401', '403', '404', '409', '429') },
+  });
+
+  // ── Phase 04: tours (07 §4.9) ──────────────────────────────────────────────
+  route('listPlaceTours', {
+    tags: ['tours'],
+    summary: 'Published tours of a place; show the label for each `kind` ("Photo walkthrough" / "360° tour")',
+    request: { params: places.PlaceIdParams },
+    responses: { '200': json(tours.TourList, 'Tours'), ...errors('400', '401', '404', '429') },
+  });
+  route('getTour', {
+    tags: ['tours'],
+    summary: 'Tour detail: nodes (media URL, projection, initial view, caption), links, hotspots with the published observation, per-node summary. Drafts: author only.',
+    request: { params: tours.TourIdParams },
+    responses: { '200': json(tours.TourDetail, 'Tour'), ...errors('400', '401', '404', '429') },
+  });
+  route('createTour', {
+    tags: ['tours'],
+    summary: 'Create a draft tour (contributor)',
+    request: body(tours.CreateTourRequest),
+    responses: { '201': json(tours.TourDetail, 'Draft tour'), ...errors('400', '401', '403', '404', '429') },
+  });
+  route('createTourNode', {
+    tags: ['tours'],
+    summary: 'Add a stop to a draft tour (author)',
+    request: { params: tours.TourIdParams, ...body(tours.CreateTourNodeRequest) },
+    responses: { '201': json(tours.TourItemCreated, 'Node created'), ...errors('400', '401', '403', '404', '409', '429') },
+  });
+  route('createTourLink', {
+    tags: ['tours'],
+    summary: 'Add a directed link between two stops of a draft tour (the reverse link is its own row). Never traversability evidence.',
+    request: { params: tours.TourIdParams, ...body(tours.CreateTourLinkRequest) },
+    responses: { '201': json(tours.TourItemCreated, 'Link created'), ...errors('400', '401', '403', '404', '409', '429') },
+  });
+  route('createTourHotspot', {
+    tags: ['tours'],
+    summary: 'Add a hotspot to a stop of a draft tour',
+    request: { params: tours.TourIdParams, ...body(tours.CreateHotspotRequest) },
+    responses: { '201': json(tours.TourItemCreated, 'Hotspot created'), ...errors('400', '401', '403', '404', '409', '429') },
+  });
+  route('publishTour', {
+    tags: ['tours'],
+    summary: 'Publish a draft tour. 409 conflict when any hotspot points to an unpublished observation or media is not clean; `errors[]` lists each problem (TOUR_PUBLISH_PROBLEMS).',
+    request: { params: tours.TourIdParams, ...body(tours.PublishTourRequest) },
+    responses: { '200': json(tours.TourDetail, 'Published tour'), ...errors('400', '401', '403', '404', '409', '429') },
+  });
+
   const generator = new OpenApiGeneratorV3(r.definitions);
   return generator.generateDocument({
     openapi: '3.0.3',
@@ -161,6 +242,6 @@ export function buildOpenApiDocument(): OpenApiDocument {
     },
     servers: [{ url: '/', description: 'Same host. Clients set the base URL from build configuration; paths include /v1.' }],
     security: [{ bearerAuth: [] }],
-    tags: [{ name: 'health' }, { name: 'auth' }, { name: 'places' }, { name: 'analysis' }],
+    tags: [{ name: 'health' }, { name: 'auth' }, { name: 'places' }, { name: 'analysis' }, { name: 'capture' }, { name: 'tours' }],
   });
 }
