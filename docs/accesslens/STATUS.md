@@ -1,6 +1,6 @@
 # STATUS
 
-> **Last updated:** 2026-11-27 23:15 · Phases 00–01 **DONE** · Phases 02–04 **IN_PROGRESS** — all code tasks done; what is left needs the founder with the iPhone (see §7 and §9)
+> **Last updated:** 2026-11-28 00:50 · Phases 00–01 **DONE** · Phases 02–05 **IN_PROGRESS** — Phase 02–04 code done; Phase 05 Mac-side tasks done; what is left needs the founder with the iPhone (see §7 and §9)
 
 ## 1. What was actually done in the planning run (2026-11-27)
 
@@ -66,8 +66,8 @@ Link check result (2026-11-27, script with GitHub heading-slug rules): **406 rel
 
 1. **Founder (Mac):** restart the shared device server so the phone gets the new endpoints (measurements, verifications) — in `accesslens-backend/`: stop the old `node … dist/main.js` on 3310, then `pnpm build && pnpm start` (ngrok on 3310 keeps running). A session's restart was refused by the permission guard because another session had started that process.
 2. **Founder (phone, at T Blok):** Phase 02 T17 + exit gate (≥ 10 AR trials, one analysis → anchored marker → published observation, latency); Phase 03 walker-profile screenshot; Phase 04 manual VoiceOver walkthrough of tour v3.
-3. **Founder (decide):** the B1 **ramp** observation `01a21e55-96a2-76c7-b901-1b04dd50ce20` was published at the real T Blok at 21:47 by `p02-sim-4603` (a Phase 02 simulator account). It changes T Blok's facts (ramp present at B1). Keep it only if the ramp is real; otherwise hide it.
-4. **Founder:** approve pushing the commits since `fd05f13`; then Phase 05 can start.
+3. **Done (founder decision 2026-11-27):** the B1 ramp observation `01a21e55-96a2-…` from the simulator account `p02-sim-4603` was set to `hidden` (`hidden_reason` records why; not deleted).
+4. **Done:** pushed `fd05f13..12e0bae`; Phase 05 started. For the demo, run ngrok with `--inspect=false` (its local inspector keeps request bodies, incl. profiles).
 
 ## 8. Phase 01 evidence (2026-11-27)
 
@@ -100,3 +100,4 @@ Started in parallel on 2026-11-27 under [PARALLEL-WORK.md](PARALLEL-WORK.md). Ea
 | 02 — Lens + AI | IN_PROGRESS — code complete | T01–T06 done; T07–T16, T19 code done, simulator-tested; T18 SKIPPED (ADR-005 update); see [phase-02 §9](phases/phase-02-live-ar-and-ai.md#9-task-status-and-evidence-2026-11-27) | **Founder on site:** T17 (≥ 10 AR trials on the iPhone 13 at T Blok) and the exit gate (analysis → anchored marker → published observation, latency recorded) |
 | 03 — Map + AccessDNA | GATE PASSED except one device screenshot | T01–T11 DONE (T11 verification: backend `b701ce7`, iOS `f42047f`) — see [phase-03 §9](phases/phase-03-map-and-personalization.md#9-evidence-2026-11-27) | Screenshot after switching to the walker profile on the phone; P03-T05 file protection on a device |
 | 04 — Tours + Capture | Gate met except the manual VoiceOver run | T01–T07, T10, T11 done; **T Blok tour v3 `01a21e85-2bd6-72a0-866b-173681afd4e1`** with 8 observation hotspots on published T Blok observations (`05f6b2d`); T10 measurements (`b701ce7`, `bd9a18d`), T11 connections UI (`d2fd327`); T08 skipped (no 360° camera) | Manual VoiceOver walkthrough on a phone |
+| 05 — Integration + demo | IN_PROGRESS (started 2026-11-27 ~23:30, founder approval) | Mac-side: T02 cross-links, T06 chain view, T08 mini AI evaluation (14 real frames), T10 security smoke checks done; T04 partly; T09 automated pass (UI tests 4/7, Lens measurement-sheet bug fixed `4ae84c5`) — see [phase-05 §8](phases/phase-05-hackathon-integration.md#8-progress-and-evidence-2026-11-27-session-hackathon-e5) | **Founder with the phone:** T01/T11 integration runs, T03 real capture incl. T Blok connections, T12 backup recording, T09 manual checklist; T13 pitch (format/language not set) |
