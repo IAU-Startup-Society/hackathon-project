@@ -28,6 +28,16 @@ export const ROUTES = {
   createTourLink: { method: 'POST', path: '/v1/tours/{tourId}/links', auth: 'bearer' },
   createTourHotspot: { method: 'POST', path: '/v1/tours/{tourId}/hotspots', auth: 'bearer' },
   publishTour: { method: 'POST', path: '/v1/tours/{tourId}/publish', auth: 'bearer' },
-} as const satisfies Record<string, { method: 'GET' | 'POST'; path: `/v1/${string}`; auth: 'none' | 'bearer' }>;
+  // Phase 02 — scans, review, anchors, publish (07 §4.6, §4.7)
+  getScan: { method: 'GET', path: '/v1/scans/{scanId}', auth: 'bearer' },
+  deleteScan: { method: 'DELETE', path: '/v1/scans/{scanId}', auth: 'bearer' },
+  createManualObservation: { method: 'POST', path: '/v1/scans/{scanId}/observations', auth: 'bearer' },
+  publishScan: { method: 'POST', path: '/v1/scans/{scanId}/publish', auth: 'bearer' },
+  reviewObservation: { method: 'PATCH', path: '/v1/observations/{observationId}', auth: 'bearer' },
+  recordObservationAnchor: { method: 'POST', path: '/v1/observations/{observationId}/anchors', auth: 'bearer' },
+} as const satisfies Record<
+  string,
+  { method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'; path: `/v1/${string}`; auth: 'none' | 'bearer' }
+>;
 
 export type OperationId = keyof typeof ROUTES;

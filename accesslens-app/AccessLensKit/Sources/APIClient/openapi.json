@@ -2216,6 +2216,789 @@
           "noIdentifiablePeople",
           "notASensitiveSpace"
         ]
+      },
+      "ScanDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "placeId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "checkpointId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "deviceTier": {
+            "$ref": "#/components/schemas/DeviceTier"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "submitted",
+              "published",
+              "abandoned"
+            ]
+          },
+          "retentionUntil": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "frames": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScanFrameSummary"
+            }
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "placeId",
+          "checkpointId",
+          "deviceTier",
+          "status",
+          "retentionUntil",
+          "createdAt",
+          "frames",
+          "observations"
+        ]
+      },
+      "ScanFrameSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientFrameId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "capturedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "imageWidth": {
+            "type": "integer"
+          },
+          "imageHeight": {
+            "type": "integer"
+          },
+          "orientation": {
+            "$ref": "#/components/schemas/FrameOrientation"
+          },
+          "mediaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "analyses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnalysisSummary"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "clientFrameId",
+          "capturedAt",
+          "imageWidth",
+          "imageHeight",
+          "orientation",
+          "mediaId",
+          "analyses"
+        ]
+      },
+      "AnalysisSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AnalysisStatus"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/AnalysisProvider"
+          },
+          "model": {
+            "type": "string"
+          },
+          "promptVersion": {
+            "type": "string"
+          },
+          "isFixture": {
+            "type": "boolean"
+          },
+          "latencyMs": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 0
+          },
+          "sceneType": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "building_entrance",
+              "corridor",
+              "room",
+              "restroom",
+              "elevator_area",
+              "stairwell",
+              "outdoor_path",
+              "street_crossing",
+              "parking",
+              "other",
+              "not_relevant",
+              null
+            ]
+          },
+          "sceneQuality": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "good",
+              "dark",
+              "blurry",
+              "obstructed",
+              "not_relevant",
+              null
+            ]
+          },
+          "errorCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "provider",
+          "model",
+          "promptVersion",
+          "isFixture",
+          "latencyMs",
+          "sceneType",
+          "sceneQuality",
+          "errorCode",
+          "createdAt"
+        ]
+      },
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "placeId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "checkpointId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "scanId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "evidenceFrameId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "analysisId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "featureType": {
+            "$ref": "#/components/schemas/FeatureType"
+          },
+          "visibility": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "clearly_visible",
+              "partially_visible",
+              "uncertain",
+              null
+            ]
+          },
+          "regionHint": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "space": {
+                "type": "string",
+                "enum": [
+                  "normalized_oriented_image"
+                ]
+              },
+              "bbox": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "space",
+              "bbox"
+            ]
+          },
+          "regionSource": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "model",
+              "user",
+              null
+            ]
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ObservationAttributes"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Limitation"
+            }
+          },
+          "origin": {
+            "$ref": "#/components/schemas/ObservationOrigin"
+          },
+          "reviewState": {
+            "$ref": "#/components/schemas/ReviewState"
+          },
+          "publicationState": {
+            "$ref": "#/components/schemas/PublicationState"
+          },
+          "temporalClass": {
+            "$ref": "#/components/schemas/TemporalClass"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "confirmedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "publishedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "placementMethod": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "auto_depth",
+              "auto_raycast",
+              "user_tap",
+              "map_pin",
+              null
+            ]
+          },
+          "isFixture": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "placeId",
+          "checkpointId",
+          "scanId",
+          "evidenceFrameId",
+          "analysisId",
+          "featureType",
+          "visibility",
+          "regionHint",
+          "regionSource",
+          "attributes",
+          "limitations",
+          "origin",
+          "reviewState",
+          "publicationState",
+          "temporalClass",
+          "observedAt",
+          "confirmedAt",
+          "publishedAt",
+          "placementMethod",
+          "isFixture"
+        ]
+      },
+      "ObservationAttributes": {
+        "type": "object",
+        "properties": {
+          "visibleStepCount": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 60
+          },
+          "allStepsVisible": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "handrailLeft": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "present",
+              "absent",
+              "not_visible",
+              null
+            ]
+          },
+          "handrailRight": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "present",
+              "absent",
+              "not_visible",
+              null
+            ]
+          },
+          "sides": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "left",
+              "right",
+              "both",
+              "unclear",
+              null
+            ]
+          },
+          "doorOperation": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "automatic_sliding",
+              "automatic_swing",
+              "powered_button",
+              "manual_swing",
+              "manual_sliding",
+              "revolving",
+              "unclear",
+              null
+            ]
+          },
+          "condition": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "firm_even",
+              "uneven",
+              "loose",
+              "damaged",
+              "wet",
+              "unclear",
+              null
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "bin",
+              "furniture",
+              "vehicle",
+              "construction",
+              "goods",
+              "other",
+              null
+            ]
+          },
+          "blocksPassage": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "fully",
+              "partially",
+              "unclear",
+              null
+            ]
+          },
+          "stepFreeRoute": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "yes",
+              "no",
+              null
+            ]
+          },
+          "via": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "level",
+              "ramp",
+              "platform_lift",
+              "elevator",
+              null
+            ]
+          },
+          "status": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "operational",
+              "out_of_service",
+              null
+            ]
+          },
+          "designated": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "yes",
+              null
+            ]
+          },
+          "clear": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "yes",
+              null
+            ]
+          },
+          "levelCount": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "accessibleRestroomAbsent": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "seatingAbsent": {
+            "type": "boolean",
+            "nullable": true
+          }
+        }
+      },
+      "TemporalClass": {
+        "type": "string",
+        "enum": [
+          "structural",
+          "operational",
+          "temporary",
+          "route_check"
+        ]
+      },
+      "CreateManualObservationRequest": {
+        "type": "object",
+        "properties": {
+          "featureType": {
+            "$ref": "#/components/schemas/FeatureType"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ObservationAttributes"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "checkpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "evidenceFrameId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bbox": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "featureType"
+        ]
+      },
+      "PublishScanResponse": {
+        "type": "object",
+        "properties": {
+          "published": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "skipped": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublishSkip"
+            }
+          },
+          "publishedMediaIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "skippedMediaIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "published",
+          "skipped",
+          "publishedMediaIds",
+          "skippedMediaIds"
+        ]
+      },
+      "PublishSkip": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "not_found",
+              "not_reviewed",
+              "rejected",
+              "already_published",
+              "no_place",
+              "checkpoint_mismatch"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "code"
+        ]
+      },
+      "PublishScanRequest": {
+        "type": "object",
+        "properties": {
+          "observationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "maxItems": 50
+          },
+          "mediaIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 50
+          },
+          "attestation": {
+            "$ref": "#/components/schemas/PublishAttestation"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "checkpointId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "observationIds",
+          "attestation"
+        ]
+      },
+      "PublishAttestation": {
+        "type": "object",
+        "properties": {
+          "hadPermissionToCapture": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "noIdentifiablePeople": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "notASensitiveSpace": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "hadPermissionToCapture",
+          "noIdentifiablePeople",
+          "notASensitiveSpace"
+        ]
+      },
+      "ReviewObservationRequest": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "confirm",
+              "correct",
+              "reject"
+            ]
+          },
+          "featureType": {
+            "$ref": "#/components/schemas/FeatureType"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ObservationAttributes"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "checkpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "temporalClass": {
+            "$ref": "#/components/schemas/TemporalClass"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "AnchorRecorded": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "observationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "placementMethod": {
+            "$ref": "#/components/schemas/PlacementMethod"
+          }
+        },
+        "required": [
+          "id",
+          "observationId",
+          "placementMethod"
+        ]
+      },
+      "PlacementMethod": {
+        "type": "string",
+        "enum": [
+          "auto_depth",
+          "auto_raycast",
+          "user_tap",
+          "map_pin"
+        ]
+      },
+      "RecordAnchorRequest": {
+        "type": "object",
+        "properties": {
+          "frameKind": {
+            "$ref": "#/components/schemas/SpatialFrameKind"
+          },
+          "frameRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "transform": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 16,
+            "maxItems": 16
+          },
+          "placementMethod": {
+            "$ref": "#/components/schemas/PlacementMethod"
+          },
+          "trackingState": {
+            "$ref": "#/components/schemas/TrackingState"
+          },
+          "deviceModel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "frameKind",
+          "frameRef",
+          "transform",
+          "placementMethod"
+        ]
+      },
+      "SpatialFrameKind": {
+        "type": "string",
+        "enum": [
+          "ar_session",
+          "ar_world_map",
+          "venue_local",
+          "wgs84"
+        ]
       }
     },
     "parameters": {}
@@ -4123,6 +4906,549 @@
           },
           "409": {
             "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/scans/{scanId}": {
+      "get": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Scan with frames, analyses and draft observations (owner only; others get 404)",
+        "operationId": "getScan",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "scanId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scan detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Delete a scan and its private data now (published observations and media stay)",
+        "operationId": "deleteScan",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "scanId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/scans/{scanId}/observations": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Add a feature manually to a scan (private, origin manual, review state confirmed)",
+        "operationId": "createManualObservation",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "scanId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateManualObservationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Manual observation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/scans/{scanId}/publish": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Publish confirmed/corrected observations (and chosen evidence images) of a scan — contributors only",
+        "operationId": "publishScan",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "scanId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishScanRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Published and skipped items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishScanResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/observations/{observationId}": {
+      "patch": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Confirm, correct or reject an unpublished observation (owner only)",
+        "operationId": "reviewObservation",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "observationId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewObservationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated observation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/observations/{observationId}/anchors": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Record how a marker was placed in the AR session (diagnostic; session-local, never reused)",
+        "operationId": "recordObservationAnchor",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "observationId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordAnchorRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Anchor recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnchorRecorded"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
             "content": {
               "application/problem+json": {
                 "schema": {

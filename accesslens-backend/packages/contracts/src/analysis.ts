@@ -5,6 +5,7 @@
  */
 import { z } from 'zod';
 import { LatLonWithAccuracy, Timestamp, Uuid } from './common.js';
+import { Observation } from './observations.js';
 import {
   AiFeatureType,
   AnalysisNotice,
@@ -24,6 +25,9 @@ import {
   OBSTRUCTION_KINDS,
   PublicationState,
   ReviewState,
+  SCAN_STATUSES,
+  SCENE_QUALITIES,
+  SCENE_TYPES,
   SceneQuality,
   SceneType,
   SURFACE_CONDITIONS,
@@ -180,3 +184,47 @@ export const KeyframeAnalysisV1 = z.strictObject({
   observations: z.array(CanonicalObservation).max(20),
 });
 export type KeyframeAnalysisV1 = z.infer<typeof KeyframeAnalysisV1>;
+
+// ── GET /v1/scans/{scanId} (owner only) — Phase 02, additive ─────────────────
+
+export const AnalysisSummary = z.object({
+  id: Uuid,
+  status: AnalysisStatus,
+  provider: AnalysisProvider,
+  model: z.string(),
+  promptVersion: z.string(),
+  isFixture: z.boolean(),
+  latencyMs: z.number().int().min(0).nullable(),
+  sceneType: z.enum(SCENE_TYPES).nullable(),
+  sceneQuality: z.enum(SCENE_QUALITIES).nullable(),
+  /** Problem code of a failed analysis, e.g. `analysis_timeout`. */
+  errorCode: z.string().nullable(),
+  createdAt: Timestamp,
+}).meta({ id: 'AnalysisSummary' });
+export type AnalysisSummary = z.infer<typeof AnalysisSummary>;
+
+export const ScanFrameSummary = z.object({
+  id: Uuid,
+  clientFrameId: Uuid,
+  capturedAt: Timestamp,
+  imageWidth: z.number().int(),
+  imageHeight: z.number().int(),
+  orientation: FrameOrientation,
+  /** The stored, metadata-free keyframe (private until published). */
+  mediaId: Uuid,
+  analyses: z.array(AnalysisSummary),
+}).meta({ id: 'ScanFrameSummary' });
+export type ScanFrameSummary = z.infer<typeof ScanFrameSummary>;
+
+export const ScanDetail = z.object({
+  id: Uuid,
+  placeId: Uuid.nullable(),
+  checkpointId: Uuid.nullable(),
+  deviceTier: DeviceTier,
+  status: z.enum(SCAN_STATUSES),
+  retentionUntil: Timestamp,
+  createdAt: Timestamp,
+  frames: z.array(ScanFrameSummary),
+  observations: z.array(Observation),
+}).meta({ id: 'ScanDetail' });
+export type ScanDetail = z.infer<typeof ScanDetail>;

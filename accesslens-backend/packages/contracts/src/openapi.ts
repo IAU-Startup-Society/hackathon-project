@@ -8,6 +8,7 @@ import * as analysis from './analysis.js';
 import * as auth from './auth.js';
 import { PROBLEM_CONTENT_TYPE, ProblemDetails } from './common.js';
 import * as health from './health.js';
+import * as observations from './observations.js';
 import * as places from './places.js';
 import * as capture from './capture.js';
 import * as tours from './tours.js';
@@ -62,7 +63,7 @@ export function buildOpenApiDocument(): OpenApiDocument {
     r.registerPath({
       ...cfg,
       operationId,
-      method: def.method.toLowerCase() as 'get' | 'post',
+      method: def.method.toLowerCase() as 'get' | 'post' | 'patch' | 'put' | 'delete',
       path: def.path,
       ...(def.auth === 'none' ? { security: [] } : {}),
     });
@@ -229,6 +230,59 @@ export function buildOpenApiDocument(): OpenApiDocument {
     summary: 'Publish a draft tour. 409 conflict when any hotspot points to an unpublished observation or media is not clean; `errors[]` lists each problem (TOUR_PUBLISH_PROBLEMS).',
     request: { params: tours.TourIdParams, ...body(tours.PublishTourRequest) },
     responses: { '200': json(tours.TourDetail, 'Published tour'), ...errors('400', '401', '403', '404', '409', '429') },
+  });
+
+  // ── Phase 02: scans, review, anchors, publish (additive) ──────────────────
+  route('getScan', {
+    tags: ['analysis'],
+    summary: 'Scan with frames, analyses and draft observations (owner only; others get 404)',
+    request: { params: analysis.ScanIdParams },
+    responses: { '200': json(analysis.ScanDetail, 'Scan detail'), ...errors('400', '401', '404', '429') },
+  });
+  route('deleteScan', {
+    tags: ['analysis'],
+    summary: 'Delete a scan and its private data now (published observations and media stay)',
+    request: { params: analysis.ScanIdParams },
+    responses: { '204': { description: 'Deleted' }, ...errors('400', '401', '404', '429') },
+  });
+  route('createManualObservation', {
+    tags: ['analysis'],
+    summary: 'Add a feature manually to a scan (private, origin manual, review state confirmed)',
+    request: {
+      params: analysis.ScanIdParams,
+      body: { required: true, content: { 'application/json': { schema: observations.CreateManualObservationRequest } } },
+    },
+    responses: { '201': json(observations.Observation, 'Manual observation'), ...errors('400', '401', '404', '429') },
+  });
+  route('publishScan', {
+    tags: ['analysis'],
+    summary: 'Publish confirmed/corrected observations (and chosen evidence images) of a scan — contributors only',
+    request: {
+      params: analysis.ScanIdParams,
+      body: { required: true, content: { 'application/json': { schema: observations.PublishScanRequest } } },
+    },
+    responses: {
+      '200': json(observations.PublishScanResponse, 'Published and skipped items'),
+      ...errors('400', '401', '403', '404', '429'),
+    },
+  });
+  route('reviewObservation', {
+    tags: ['analysis'],
+    summary: 'Confirm, correct or reject an unpublished observation (owner only)',
+    request: {
+      params: observations.ObservationIdParams,
+      body: { required: true, content: { 'application/json': { schema: observations.ReviewObservationRequest } } },
+    },
+    responses: { '200': json(observations.Observation, 'Updated observation'), ...errors('400', '401', '404', '409', '429') },
+  });
+  route('recordObservationAnchor', {
+    tags: ['analysis'],
+    summary: 'Record how a marker was placed in the AR session (diagnostic; session-local, never reused)',
+    request: {
+      params: observations.ObservationIdParams,
+      body: { required: true, content: { 'application/json': { schema: observations.RecordAnchorRequest } } },
+    },
+    responses: { '201': json(observations.AnchorRecorded, 'Anchor recorded'), ...errors('400', '401', '404', '429') },
   });
 
   const generator = new OpenApiGeneratorV3(r.definitions);
