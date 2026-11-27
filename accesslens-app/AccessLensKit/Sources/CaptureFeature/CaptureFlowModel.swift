@@ -340,7 +340,8 @@ public final class CaptureFlowModel {
             let firstLoad = scan == nil
             scan = detail
             scanError = nil
-            if firstLoad { includedMediaIds = Set(evidenceFrames.map(\.mediaId)) }
+            // Evidence photos are opt-in until on-device face blur exists (founder decision 2026-11-27).
+            if firstLoad { includedMediaIds = [] }
         } catch {
             scanError = CaptureText.message(error)
         }

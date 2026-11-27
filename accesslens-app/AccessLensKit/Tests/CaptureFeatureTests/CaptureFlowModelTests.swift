@@ -80,6 +80,20 @@ struct CaptureFlowModelTests {
         #expect(request.observationIds.count == 1) // unconfirmed suggestions are never sent
     }
 
+    @Test func evidencePhotosAreOptIn() async throws {
+        let lens = FakeLensService(role: .contributor)
+        let capture = FakeCaptureService(user: LensFixtures.demoContributor, places: [Self.realPlace])
+        let model = makeModel(lens: lens, capture: capture, scanId: try await makeScan(lens))
+        await model.start()
+        await model.choosePlace(id: Self.realPlace.id)
+        await model.loadScan()
+        #expect(model.includedMediaIds.isEmpty) // no photo becomes public unless the contributor ticks it
+        model.attestation = PublishAttestation(hadPermissionToCapture: true, noIdentifiablePeople: true, notASensitiveSpace: true)
+        await model.publish()
+        let request = try #require(await lens.publishRequests.first)
+        #expect(request.mediaIds.isEmpty)
+    }
+
     @Test func fixtureResultsPublishToTheFixturePlace() async throws {
         let lens = FakeLensService(role: .contributor)
         let capture = FakeCaptureService(user: LensFixtures.demoContributor)
