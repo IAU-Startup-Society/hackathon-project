@@ -52,7 +52,7 @@ Link check result (2026-11-27, script with GitHub heading-slug rules): **406 rel
 |---|---|
 | Time until judging | — |
 | Team members and roles | — |
-| iPhone models and iOS versions; LiDAR available? | iPhone 13 (iPhone14,5), **iOS 26.6**, no LiDAR (Tier B); Developer Mode on; read with `devicectl` 2026-11-27. **Do not update to iOS 27 before the demo** (Xcode 26.4 cannot deploy to it) |
+| iPhone models and iOS versions; LiDAR available? | iPhone 13 (iPhone14,5), **iOS 26.6**, no LiDAR (Tier B); Developer Mode on; read with `devicectl` 2026-11-27 (re-read 21:40: connected, paired, iOS 26.6). iPhone 15 and iPhone 18 Pro Max: **deferred by the founder (2026-11-27)** — not connected, iOS versions unknown; Phase 02 device work uses the iPhone 13 (Tier B) for now. **Do not update to iOS 27 before the demo** (Xcode 26.4 cannot deploy to it) |
 | Xcode used; blank app runs on device? | Xcode 26.4 (17E192), team `5YRAHLWP5R` (Individual), automatic signing. **Yes** — 2026-11-27 19:16 a blank SwiftUI app (iOS 18.0 target) was built, installed and launched with `devicectl`; founder confirmed the text on screen. Required: Xcode account re-login and accepting the updated Program License Agreement |
 | AI provider key (paid tier) and budget cap set? | Not yet — founder is re-checking the provider choice; fixture provider meanwhile (ADR-005 unchanged) |
 | Hosting: deployed URL or tunnel | Tunnel (`cloudflared` quick tunnel) — founder decision 2026-11-27 |
@@ -96,6 +96,6 @@ Started in parallel on 2026-11-27 under [PARALLEL-WORK.md](PARALLEL-WORK.md). Ea
 
 | Phase | Session state | Tasks done (with evidence in the phase file) | Blocked on |
 |---|---|---|---|
-| 02 — Lens + AI | IN_PROGRESS | T01, T02 (backend), T03 (no live call), T04, T05, T06 — see [phase-02 §9](phases/phase-02-live-ar-and-ai.md#9-task-status-and-evidence-2026-11-27); T19 backend (`POST /v1/places`) done | AI key (fixture until then); iPhone 15 / 18 Pro Max not yet connected (iOS versions unknown); checkpoint creation endpoint from Phase 04 |
+| 02 — Lens + AI | IN_PROGRESS | T01, T02 (backend), T03 (no live call), T04, T05, T06 — see [phase-02 §9](phases/phase-02-live-ar-and-ai.md#9-task-status-and-evidence-2026-11-27); T19 backend (`POST /v1/places`) done | AI key (fixture until then); checkpoint creation endpoint from Phase 04 |
 | 03 — Map + AccessDNA | NOT_STARTED | — | — |
 | 04 — Tours + Capture | IN_PROGRESS (2026-11-27) | T02 migration; T03 presigned uploads; T04 tour API (`dabf858`, backend 216/216); T05 loader (fixture tour loaded); checkpoints/connections API (`2e64664`); T08 skipped (no 360° camera); T09 moved to Phase 02 (ADR-021); T06/T07 iOS in progress | Walkthrough photos (T Blok, ≥ 3 stops) from the founder → `~/dev/accesslens-media/tours/iau-florya-t-blok/`; published observations at T Blok (Phase 02 Lens) for the hotspots |
