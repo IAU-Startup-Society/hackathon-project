@@ -97,5 +97,5 @@ Started in parallel on 2026-11-27 under [PARALLEL-WORK.md](PARALLEL-WORK.md). Ea
 | Phase | Session state | Tasks done (with evidence in the phase file) | Blocked on |
 |---|---|---|---|
 | 02 — Lens + AI | IN_PROGRESS | T01, T02 (backend), T03 (no live call), T04, T05, T06 — see [phase-02 §9](phases/phase-02-live-ar-and-ai.md#9-task-status-and-evidence-2026-11-27); T19 backend (`POST /v1/places`) done | AI key (fixture until then); checkpoint creation endpoint from Phase 04 |
-| 03 — Map + AccessDNA | NOT_STARTED | — | — |
+| 03 — Map + AccessDNA | IN_PROGRESS | T01–T04 (engine 30/30 incl. all 08 §12 fixtures; API 219/219; profile-not-logged e2e), T05/T08 (simulator), T10 API — see [phase-03 §9](phases/phase-03-map-and-personalization.md#9-evidence-2026-11-27) | Real-data half of the gate: published observations at T Blok (Phase 02); device run needs founder OK |
 | 04 — Tours + Capture | IN_PROGRESS (2026-11-27) | T02 migration; T03 presigned uploads; T04 tour API (`dabf858`, backend 216/216); T05 loader (fixture tour loaded); checkpoints/connections API (`2e64664`); T08 skipped (no 360° camera); T09 moved to Phase 02 (ADR-021); T06/T07 iOS in progress | Walkthrough photos (T Blok, ≥ 3 stops) from the founder → `~/dev/accesslens-media/tours/iau-florya-t-blok/`; published observations at T Blok (Phase 02 Lens) for the hotspots |
