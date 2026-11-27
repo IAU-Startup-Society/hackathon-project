@@ -1,5 +1,6 @@
 import ARKit
 import CoreGraphics
+import CoreML
 import Foundation
 import Observation
 import RealityKit
@@ -53,11 +54,14 @@ public struct LiveRenderFrame: Sendable {
     public var projection: OverlayProjection
     public var mapSize: PixelSize
     public var items: [LiveRenderItem]
+    /// Objects missed in the latest inference: drawn once more as a faint outline (fade-out), with their own projection.
+    public var fading: [(LiveRenderItem, OverlayProjection)] = []
     /// Approximate cloud-only boxes (dashed, labelled) with their own projection.
     public var approximate: [(CloudOnlyObservation, OverlayProjection)]
 }
 
-/// Measured pipeline numbers (shown in the diagnostic panel; recorded in docs/live-2/05 only from device runs).
+/// Measured pipeline numbers (shown in the diagnostics panel and written by the metrics recorder). These are
+/// measurements of the running app, never targets.
 public struct LiveStats: Sendable, Equatable {
     public var inferenceMs: Double = 0
     public var totalMs: Double = 0
@@ -65,12 +69,41 @@ public struct LiveStats: Sendable, Equatable {
     public var framesAnalysed = 0
     public var thermal: ProcessInfo.ThermalState = .nominal
     public var modelName: String = "—"
+    public var computeUnits: String = "all"
+    /// AR camera frame rate (the overlay is updated on every AR frame).
+    public var cameraFPS: Double = 0
+    public var lateCameraFrames = 0
+    /// Current pacing interval of local inference (s).
+    public var inferenceInterval: TimeInterval = 1.0 / 12
+    /// Capture → result applied on the main thread (ms), recent window.
+    public var endToEndMsP50: Double = 0
+    public var endToEndMsP90: Double = 0
+    public var inferenceMsP90: Double = 0
+    /// New track ids created since start (tracking churn) and displayed state changes (flicker).
+    public var tracksCreated = 0
+    public var stateChanges = 0
+    /// Visible tracks by floor geometry quality in the latest inference.
+    public var groundMeasured = 0
+    public var groundEstimated = 0
+    public var groundImageOnly = 0
+    public var groundNone = 0
+}
+
+/// Result of the on-device compute-unit benchmark (docs/live-2/05).
+public struct ComputeUnitBenchmark: Sendable, Equatable, Identifiable {
+    public var units: String
+    public var loadMs: Double
+    public var medianMs: Double
+    public var p90Ms: Double
+    public var runs: Int
+    public var error: String?
+    public var id: String { units }
 }
 
 /// The live Lens pipeline (docs/live-2/02-architecture.md): ARKit frame → scheduler (latest frame wins, one inference in
-/// flight) → on-device segmentation → instances → tracking → floor raycasts → traversability → render state.
-/// Main actor; inference runs on `SegmentationEngine`'s own queue. Reuses the AR session's `capturedImage` (no second
-/// camera session).
+/// flight, adaptive pacing) → on-device segmentation → instances → tracking → floor raycasts → traversability with
+/// hysteresis → render state. Main actor; inference runs on `SegmentationEngine`'s own queue. Reuses the AR session's
+/// `capturedImage` (no second camera session).
 @MainActor
 @Observable
 public final class LiveVisionPipeline {
@@ -79,7 +112,7 @@ public final class LiveVisionPipeline {
         case starting
         case running
         case paused
-        /// Thermal state serious/critical: local inference slowed or stopped.
+        /// Thermal state critical: local inference stopped until the phone cools down.
         case throttled
         /// The on-device model is not bundled (run scripts/fetch-live-models.sh before building).
         case modelMissing
@@ -94,14 +127,19 @@ public final class LiveVisionPipeline {
     /// Assessed, drawable tracks of the latest inference (observation-driven UI: summary, accessibility).
     public private(set) var items: [LiveRenderItem] = []
     public private(set) var cloudOnly: [CloudOnlyObservation] = []
+    /// Updated about once per second (not per frame) to keep SwiftUI work low.
     public private(set) var stats = LiveStats()
     public private(set) var trackingState: TrackingStateCode = .notAvailable
-    /// The person's needs; changing them re-assesses immediately.
+    public private(set) var benchmarkResults: [ComputeUnitBenchmark] = []
+    public private(set) var isBenchmarking = false
+    /// The person's needs; changing them re-assesses immediately (no hysteresis delay).
     public var needs: MobilityNeeds = .unspecified {
-        didSet { if needs != oldValue { reassess() } }
+        didSet { if needs != oldValue { reassess(immediate: true) } }
     }
     /// Show objects outside the path as neutral outlines.
-    public var diagnosticMode = false
+    public var diagnosticMode = false {
+        didSet { if diagnosticMode != oldValue { reassess(immediate: false) } }
+    }
 
     /// Called on every AR frame with the render state (UIKit overlay; not observed by SwiftUI).
     @ObservationIgnored public var renderTick: (@MainActor (LiveRenderFrame) -> Void)?
@@ -121,9 +159,20 @@ public final class LiveVisionPipeline {
     @ObservationIgnored private var rateWindow: [TimeInterval] = []
     @ObservationIgnored private var snapshots: [UUID: CloudFrameSnapshot] = [:]
     @ObservationIgnored private let encoder = UprightJPEGEncoder()
+    @ObservationIgnored private var rate = AdaptiveInferenceRate()
+    @ObservationIgnored private var meter = FrameRateMeter()
+    @ObservationIgnored private var lastStatsPublish: TimeInterval = 0
+    @ObservationIgnored private var e2eWindow: [Double] = []
+    @ObservationIgnored private var inferenceWindow: [Double] = []
+    @ObservationIgnored private var lastTrackID = 0
+    @ObservationIgnored private var shownIDs: Set<Int> = []
+    @ObservationIgnored private var fading: [LiveRenderItem] = []
+    @ObservationIgnored private var pending = LiveStats()
 
-    /// Seconds between local inference starts (≈12 Hz target; slowed when hot). A target, not a measurement.
-    @ObservationIgnored public var minInferenceInterval: TimeInterval = 1.0 / 12
+    /// Fastest local inference pacing (≈12 Hz). A target, not a measurement; `AdaptiveInferenceRate` slows it down.
+    @ObservationIgnored public var minInferenceInterval: TimeInterval = 1.0 / 12 {
+        didSet { rate.minInterval = minInferenceInterval }
+    }
 
     public init(controller: ARSessionController, engine: SegmentationEngine?) {
         self.controller = controller
@@ -131,11 +180,24 @@ public final class LiveVisionPipeline {
         if let engine { stats.modelName = engine.adapter.descriptor.name }
     }
 
-    /// Loads the bundled model (or reports it missing). Call once.
-    public static func makeEngine(bundle: Bundle = .main) -> Result<SegmentationEngine, SegmentationError> {
+    // MARK: Model
+
+    /// Compute units chosen in the diagnostics panel (persisted per device); default `.all`.
+    public static let computeUnitsKey = "al.live.computeUnits"
+    public static let computeUnitChoices: [(name: String, units: MLComputeUnits)] = [
+        ("all", .all), ("cpuAndNeuralEngine", .cpuAndNeuralEngine), ("cpuAndGPU", .cpuAndGPU), ("cpuOnly", .cpuOnly),
+    ]
+
+    static func units(named name: String?) -> (String, MLComputeUnits) {
+        computeUnitChoices.first { $0.name == name }.map { ($0.name, $0.units) } ?? ("all", .all)
+    }
+
+    /// Loads the bundled model (or reports it missing). `computeUnits` defaults to the persisted choice.
+    public static func makeEngine(bundle: Bundle = .main, computeUnits: String? = nil) -> Result<SegmentationEngine, SegmentationError> {
         guard let url = CoreMLSemanticSegmenter.bundledModelURL(in: bundle) else { return .failure(.modelMissing) }
+        let (_, units) = Self.units(named: computeUnits ?? UserDefaults.standard.string(forKey: computeUnitsKey))
         do {
-            return .success(SegmentationEngine(adapter: try CoreMLSemanticSegmenter(modelURL: url)))
+            return .success(SegmentationEngine(adapter: try CoreMLSemanticSegmenter(modelURL: url, computeUnits: units)))
         } catch let e as SegmentationError {
             return .failure(e)
         } catch {
@@ -145,13 +207,59 @@ public final class LiveVisionPipeline {
 
     public var hasLocalModel: Bool { engine != nil }
 
+    /// Switches compute units (diagnostics). Reloads the model; tracks restart.
+    public func setComputeUnits(_ name: String) {
+        UserDefaults.standard.set(name, forKey: Self.computeUnitsKey)
+        guard engine != nil else { return }
+        if case .success(let e) = Self.makeEngine(computeUnits: name) {
+            engine = e
+            stats.computeUnits = name
+            reset()
+        }
+    }
+
+    /// Measures model latency for each compute-unit setting on the latest camera frame (live inference pauses
+    /// meanwhile). Results are device measurements; the first run per setting includes load/compile (`loadMs`).
+    public func runBenchmark(iterations: Int = 15) async {
+        guard !isBenchmarking, let url = CoreMLSemanticSegmenter.bundledModelURL(), let (frame, buffer) = lastAnalysed else { return }
+        isBenchmarking = true
+        defer { isBenchmarking = false }
+        let box = UncheckedBuffer(buffer: buffer)
+        var results: [ComputeUnitBenchmark] = []
+        for choice in Self.computeUnitChoices {
+            let r: ComputeUnitBenchmark = await Task.detached(priority: .userInitiated) {
+                let t0 = CFAbsoluteTimeGetCurrent()
+                guard let model = try? CoreMLSemanticSegmenter(modelURL: url, computeUnits: choice.units) else {
+                    return ComputeUnitBenchmark(units: choice.name, loadMs: 0, medianMs: 0, p90Ms: 0, runs: 0, error: "load failed")
+                }
+                var times: [Double] = []
+                var load = 0.0
+                for i in 0...iterations {
+                    let s = CFAbsoluteTimeGetCurrent()
+                    _ = try? model.segment(box.buffer, orientation: frame.orientation.cgImagePropertyOrientation)
+                    let ms = (CFAbsoluteTimeGetCurrent() - s) * 1000
+                    if i == 0 { load = (CFAbsoluteTimeGetCurrent() - t0) * 1000 } else { times.append(ms) }
+                }
+                return ComputeUnitBenchmark(
+                    units: choice.name, loadMs: load, medianMs: Percentile.of(times, 0.5) ?? 0, p90Ms: Percentile.of(times, 0.9) ?? 0,
+                    runs: times.count, error: nil
+                )
+            }.value
+            results.append(r)
+            benchmarkResults = results
+        }
+    }
+
     // MARK: Lifecycle
 
     /// Starts consuming AR frames (the AR session itself is started by the Lens).
     public func start(engineResult: Result<SegmentationEngine, SegmentationError>?) {
         if let engineResult {
             switch engineResult {
-            case .success(let e): engine = e; stats.modelName = e.adapter.descriptor.name
+            case .success(let e):
+                engine = e
+                stats.modelName = e.adapter.descriptor.name
+                stats.computeUnits = Self.units(named: UserDefaults.standard.string(forKey: Self.computeUnitsKey)).0
             case .failure(let err): engine = nil; status = err == .modelMissing ? .modelMissing : .modelFailed(String(describing: err))
             }
         }
@@ -166,6 +274,8 @@ public final class LiveVisionPipeline {
         if engine != nil { status = .paused }
         tracker.reset()
         items = []
+        fading = []
+        shownIDs = []
         cloudOnly = []
         publishEmpty()
     }
@@ -186,10 +296,14 @@ public final class LiveVisionPipeline {
     private func reset() {
         tracker.reset()
         items = []
+        fading = []
+        shownIDs = []
         cloudOnly = []
         snapshots = [:]
         lastAnalysed = nil
         inFlight = false
+        rate = AdaptiveInferenceRate()
+        rate.minInterval = minInferenceInterval
     }
 
     private func publishEmpty() {
@@ -210,10 +324,9 @@ public final class LiveVisionPipeline {
         currentDisplay = frame.displayTransform(for: interface, viewportSize: viewSize)
 
         let now = frame.timestamp
+        meter.add(now)
         let thermal = ProcessInfo.processInfo.thermalState
-        if thermal != stats.thermal { stats.thermal = thermal }
-        var interval = minInferenceInterval
-        if thermal == .serious { interval = 0.5 }
+        if now - lastStatsPublish >= 1 { publishStats(now: now, thermal: thermal) }
         if thermal == .critical {
             if status == .running || status == .starting { status = .throttled }
         } else if status == .throttled {
@@ -226,8 +339,8 @@ public final class LiveVisionPipeline {
             lastAnalysed = (makeContext(frame, tracking: tracking), copy)
             lastInferenceStart = now
         }
-        if let engine, !inFlight, status == .running || status == .starting,
-           now - lastInferenceStart >= interval, viewSize.width > 0,
+        if let engine, !inFlight, !isBenchmarking, status == .running || status == .starting,
+           now - lastInferenceStart >= rate.interval, viewSize.width > 0,
            let copy = PixelBufferCopy.deepCopy(frame.capturedImage) {
             let ctx = makeContext(frame, tracking: tracking)
             inFlight = true
@@ -245,6 +358,36 @@ public final class LiveVisionPipeline {
             }
         }
         emitRenderFrame()
+    }
+
+    private func publishStats(now: TimeInterval, thermal: ProcessInfo.ThermalState) {
+        lastStatsPublish = now
+        let heat: AdaptiveInferenceRate.Heat = switch thermal {
+        case .nominal: .nominal
+        case .fair: .fair
+        case .serious: .serious
+        default: .critical
+        }
+        rate.update(cameraFPS: meter.fps, inferenceMs: stats.totalMs, heat: heat)
+        var s = stats
+        s.thermal = thermal
+        s.cameraFPS = meter.fps
+        s.lateCameraFrames = meter.lateFrames
+        s.inferenceInterval = rate.interval
+        s.endToEndMsP50 = Percentile.of(e2eWindow, 0.5) ?? 0
+        s.endToEndMsP90 = Percentile.of(e2eWindow, 0.9) ?? 0
+        s.inferenceMsP90 = Percentile.of(inferenceWindow, 0.9) ?? 0
+        s.inferenceMs = pending.inferenceMs
+        s.totalMs = pending.totalMs
+        s.framesAnalysed = pending.framesAnalysed
+        s.inferencePerSecond = pending.inferencePerSecond
+        s.tracksCreated = lastTrackID
+        s.stateChanges = pending.stateChanges
+        s.groundMeasured = pending.groundMeasured
+        s.groundEstimated = pending.groundEstimated
+        s.groundImageOnly = pending.groundImageOnly
+        s.groundNone = pending.groundNone
+        if s != stats { stats = s }
     }
 
     private func makeContext(_ frame: ARFrame, tracking: TrackingStateCode) -> LiveFrameContext {
@@ -265,12 +408,15 @@ public final class LiveVisionPipeline {
         if status == .starting { status = .running }
         lastAnalysed = (r.frame, buffer)
         lastMapSize = PixelSize(width: r.map.width, height: r.map.height)
-        stats.inferenceMs = stats.framesAnalysed == 0 ? r.inferenceMs : 0.8 * stats.inferenceMs + 0.2 * r.inferenceMs
-        stats.totalMs = stats.framesAnalysed == 0 ? r.totalMs : 0.8 * stats.totalMs + 0.2 * r.totalMs
-        stats.framesAnalysed += 1
+        let e2e = (ProcessInfo.processInfo.systemUptime - r.frame.timestamp) * 1000
+        e2eWindow.append(e2e); if e2eWindow.count > 120 { e2eWindow.removeFirst(e2eWindow.count - 120) }
+        inferenceWindow.append(r.inferenceMs); if inferenceWindow.count > 120 { inferenceWindow.removeFirst(inferenceWindow.count - 120) }
+        pending.inferenceMs = pending.framesAnalysed == 0 ? r.inferenceMs : 0.8 * pending.inferenceMs + 0.2 * r.inferenceMs
+        pending.totalMs = pending.framesAnalysed == 0 ? r.totalMs : 0.8 * pending.totalMs + 0.2 * r.totalMs
+        pending.framesAnalysed += 1
         rateWindow.append(r.frame.timestamp)
         rateWindow.removeAll { r.frame.timestamp - $0 > 2 }
-        stats.inferencePerSecond = Double(rateWindow.count) / 2
+        pending.inferencePerSecond = Double(rateWindow.count) / 2
 
         let previous = tracker.tracks.first?.frame
         let predict: (UprightPoint) -> UprightPoint = previous.map { p in
@@ -278,16 +424,22 @@ public final class LiveVisionPipeline {
                                            intrinsics: r.frame.intrinsics, from: p.cameraTransform, to: r.frame.cameraTransform)
         } ?? { $0 }
         tracker.update(instances: r.instances, frame: r.frame, predict: predict)
+        lastTrackID = max(lastTrackID, tracker.tracks.map(\.id).max() ?? 0)
         locateOnFloor(frame: r.frame)
-        reassess()
+        reassess(immediate: false)
         expireCloudOnly(now: r.frame.timestamp)
     }
 
-    /// Raycasts each visible track's floor footprint (left/right contact points) against horizontal planes.
+    /// Raycasts each visible track's floor footprint (left/right contact points) against horizontal planes and merges
+    /// the hits into the track's smoothed world points (a miss keeps the last points for ≤ 2 frames).
     private func locateOnFloor(frame: LiveFrameContext) {
         let projection = currentProjection(for: frame)
         let camY = currentCamera.columns.3.y
-        for t in tracker.tracks where tracker.isVisible(t) && t.instance.floorContact >= traversal.minFloorContact {
+        for t in tracker.tracks where tracker.isVisible(t) || t.hits == 1 {
+            guard t.instance.floorContact >= traversal.minFloorContact else {
+                tracker.setGroundPoints(nil, for: t.id)
+                continue
+            }
             var points: [SIMD3<Float>] = []
             var quality = GeometryQuality.measuredPlane
             for p in [t.instance.footprint.left, t.instance.footprint.right] {
@@ -304,28 +456,58 @@ public final class LiveVisionPipeline {
                 guard camY - w.y > 0.5, simd_distance(w, SIMD3(currentCamera.columns.3.x, camY, currentCamera.columns.3.z)) < 8 else { continue }
                 points.append(w)
             }
-            let ground = points.count == 2 ? GroundRelation.make(worldPoints: points, cameraTransform: currentCamera, quality: quality) : nil
-            tracker.setGround(ground, for: t.id)
+            tracker.setGroundPoints(points.count == 2 ? GroundTrackPoints(left: points[0], right: points[1], quality: quality) : nil, for: t.id)
         }
     }
 
-    private func reassess() {
+    private func reassess(immediate: Bool) {
         let trackingNormal = trackingState.isNormal
         var out: [LiveRenderItem] = []
-        for t in tracker.tracks where tracker.isVisible(t) {
-            let a = traversal.assess(TraversabilityInput(
-                objectClass: t.objectClass, ground: t.ground, footprint: t.instance.footprint, floorContact: t.instance.floorContact,
+        var g = (measured: 0, estimated: 0, image: 0, none: 0)
+        var changes = 0
+        for t in tracker.tracks {
+            changes += t.stateChanges
+            guard tracker.isVisible(t) else { continue }
+            let ground = t.groundPoints?.relation(cameraTransform: currentCamera)
+            tracker.setGround(ground, for: t.id)
+            let raw = traversal.assess(TraversabilityInput(
+                objectClass: t.objectClass, ground: ground, footprint: t.instance.footprint, floorContact: t.instance.floorContact,
                 semantic: t.semantic, confirmed: tracker.isConfirmed(t), trackingNormal: trackingNormal
             ), needs: needs)
-            tracker.setAssessment(a, for: t.id)
+            let a = tracker.filteredAssessment(raw, for: t.id, immediate: immediate)
+            switch a.geometry {
+            case .measuredPlane: g.measured += 1
+            case .estimatedPlane: g.estimated += 1
+            case .imageOnly: g.image += 1
+            case .none: g.none += 1
+            }
             var track = t
+            track.ground = ground
             track.assessment = a
             let style = OverlayStyle(a.state)
             guard style != .neutral || diagnosticMode else { continue }
+            // "Position unclear" is drawn only when it could be in front of the person; elsewhere it is clutter.
+            guard style != .unknown || diagnosticMode || Self.couldBeAhead(t.instance.rect) else { continue }
             out.append(LiveRenderItem(id: t.id, track: track, style: style, contours: MaskContour.loops(of: t.instance.mask)))
         }
+        // Fade-out: an object drawn last time but missed now gets one more faint outline (never a stale filled mask).
+        let nowIDs = Set(out.map(\.id))
+        let previous = items
+        let alive = Set(tracker.tracks.map(\.id))
+        fading = previous.filter { !nowIDs.contains($0.id) && shownIDs.contains($0.id) && alive.contains($0.id) }
+        shownIDs = nowIDs
         items = out.sorted { ($0.track.assessment?.state.rank ?? 0) > ($1.track.assessment?.state.rank ?? 0) }
+        pending.groundMeasured = g.measured
+        pending.groundEstimated = g.estimated
+        pending.groundImageOnly = g.image
+        pending.groundNone = g.none
+        pending.stateChanges = changes
         generation += 1
+    }
+
+    /// The lower-central part of the upright image, where the floor ahead usually is.
+    nonisolated static func couldBeAhead(_ r: UprightRect) -> Bool {
+        r.x1 >= 0.25 && r.x0 <= 0.75 && r.y1 >= 0.55
     }
 
     private func currentProjection(for maskFrame: LiveFrameContext?) -> OverlayProjection {
@@ -346,7 +528,7 @@ public final class LiveVisionPipeline {
         }
         renderTick(LiveRenderFrame(
             generation: generation, viewSize: viewSize, projection: currentProjection(for: maskFrame),
-            mapSize: lastMapSize, items: items, approximate: approx
+            mapSize: lastMapSize, items: items, fading: fading.map { ($0, currentProjection(for: $0.track.frame)) }, approximate: approx
         ))
     }
 
@@ -388,7 +570,7 @@ public final class LiveVisionPipeline {
         cloudOnly = outcome.unmatched.map {
             CloudOnlyObservation(id: UUID(), observation: $0, box: $0.box.flatMap(UprightRect.init), frame: snapshot.frame, receivedAt: now)
         }
-        reassess()
+        reassess(immediate: false)
         return true
     }
 

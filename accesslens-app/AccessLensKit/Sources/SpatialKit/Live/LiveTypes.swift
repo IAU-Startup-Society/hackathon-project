@@ -144,10 +144,10 @@ public struct SegmentationLabelMap: Sendable {
         "window-other", "light", "mirror", "curtain", "banner", "building (other)", "building-other-merged", "house",
         "roof", "tree", "tree-merged", "mountain", "mountain-merged", "sea", "river", "water (other)", "water-other",
         "bridge", "net", "tent", "fence", "fence-merged", "flower", "food (other)", "fruit", "paper", "paper-merged",
-        "towel", "blanket", "pillow", "tv", "laptop", "keyboard", "mouse", "remote", "cell phone", "book", "clock",
-        "vase", "scissors", "teddy bear", "hair drier", "toothbrush", "cup", "fork", "knife", "spoon", "bowl", "banana",
-        "apple", "sandwich", "orange", "broccoli", "carrot", "hot dog", "pizza", "donut", "cake", "wine glass", "bottle",
-        "airplane", "train", "boat", "bird", "kite", "frisbee", "sports ball", "tie", "umbrella", "shelf", "cabinet",
+        "towel", "blanket", "pillow", "tv", "laptop", "keyboard", "mouse", "remote", "cell phone", "clock",
+        "vase", "scissors", "hair drier", "toothbrush", "fork", "knife", "spoon", "bowl", "banana",
+        "apple", "sandwich", "orange", "broccoli", "carrot", "hot dog", "pizza", "donut", "cake", "wine glass", 
+        "airplane", "train", "boat", "bird", "tie", "shelf", "cabinet",
         "cabinet-merged", "counter", "refrigerator", "oven", "microwave", "toaster", "sink", "rock", "rock-merged",
         "traffic light", "stop sign", "parking meter",
     ]
@@ -161,6 +161,9 @@ public struct SegmentationLabelMap: Sendable {
         "baseball bat": .unknownObject, "tennis racket": .unknownObject, "surfboard": .unknownObject,
         "car": .unknownObject, "truck": .unknownObject, "bus": .unknownObject, "dog": .unknownObject,
         "cat": .unknownObject,
+        // Small portable things the model knows: an obstacle only when standing on the floor (unknown-object rules).
+        "bottle": .unknownObject, "cup": .unknownObject, "book": .unknownObject, "umbrella": .unknownObject,
+        "sports ball": .unknownObject, "teddy bear": .unknownObject, "frisbee": .unknownObject, "kite": .unknownObject,
     ]
 
     static func role(for label: String) -> SegmentationRole {

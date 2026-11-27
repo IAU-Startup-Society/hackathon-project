@@ -100,6 +100,8 @@ public struct InstanceExtractor: Sendable {
     public var unknownMaxExtent: Double = 0.6
     /// Pixels searched below a region's bottom edge for walkable ground.
     public var contactSearchDepth = 3
+    /// Same-label fragments closer than this (fraction of the image) are merged into one object.
+    public var mergeGap = 0.02
 
     public init(labelMap: SegmentationLabelMap) {
         self.labelMap = labelMap
@@ -122,20 +124,21 @@ public struct InstanceExtractor: Sendable {
         let minPixels = max(4, Int(minAreaFraction * Double(n)))
         var stack: [Int] = []
         stack.reserveCapacity(4096)
-        var component: [Int] = []
-        component.reserveCapacity(4096)
 
+        // 1. Connected components per object label (fragments down to a quarter of the minimum size are kept so they
+        //    can be merged).
+        struct Comp { var label: Int; var pixels: [Int]; var minX: Int; var minY: Int; var maxX: Int; var maxY: Int }
+        var comps: [Comp] = []
         for start in 0..<n where !visited[start] {
             let label = Int(map.classes[start])
-            guard let cls = objectOf[label] else { visited[start] = true; continue }
-            component.removeAll(keepingCapacity: true)
+            guard objectOf[label] != nil else { visited[start] = true; continue }
+            var c = Comp(label: label, pixels: [], minX: w, minY: h, maxX: 0, maxY: 0)
             stack.append(start)
             visited[start] = true
-            var minX = w, minY = h, maxX = 0, maxY = 0
             while let p = stack.popLast() {
-                component.append(p)
+                c.pixels.append(p)
                 let x = p % w, y = p / w
-                minX = min(minX, x); maxX = max(maxX, x); minY = min(minY, y); maxY = max(maxY, y)
+                c.minX = min(c.minX, x); c.maxX = max(c.maxX, x); c.minY = min(c.minY, y); c.maxY = max(c.maxY, y)
                 if x > 0 { visit(p - 1) }
                 if x < w - 1 { visit(p + 1) }
                 if y > 0 { visit(p - w) }
@@ -144,8 +147,37 @@ public struct InstanceExtractor: Sendable {
             func visit(_ q: Int) {
                 if !visited[q], Int(map.classes[q]) == label { visited[q] = true; stack.append(q) }
             }
-            guard component.count >= minPixels else { continue }
+            if c.pixels.count >= max(2, minPixels / 4) { comps.append(c) }
+        }
 
+        // 2. Merge fragments of the same label whose boxes are within `mergeGap` of each other (an object cut by a
+        //    thin occluder such as a door frame, chair back slats, a table leg). Touching objects of one class were
+        //    already one region; this adds near-touching ones too (documented limit).
+        let gx = Int((mergeGap * Double(w)).rounded()), gy = Int((mergeGap * Double(h)).rounded())
+        var merged = true
+        while merged && gx + gy > 0 {
+            merged = false
+            outer: for i in comps.indices {
+                for j in comps.indices where j > i && comps[j].label == comps[i].label {
+                    let a = comps[i], b = comps[j]
+                    if a.minX - gx <= b.maxX, b.minX - gx <= a.maxX, a.minY - gy <= b.maxY, b.minY - gy <= a.maxY {
+                        comps[i].pixels += b.pixels
+                        comps[i].minX = min(a.minX, b.minX); comps[i].maxX = max(a.maxX, b.maxX)
+                        comps[i].minY = min(a.minY, b.minY); comps[i].maxY = max(a.maxY, b.maxY)
+                        comps.remove(at: j)
+                        merged = true
+                        break outer
+                    }
+                }
+            }
+        }
+
+        // 3. Features per (merged) component.
+        for c in comps {
+            let label = c.label
+            guard let cls = objectOf[label], c.pixels.count >= minPixels else { continue }
+            let component = c.pixels
+            let minX = c.minX, minY = c.minY, maxX = c.maxX, maxY = c.maxY
             let bw = maxX - minX + 1, bh = maxY - minY + 1
             var bits = [UInt8](repeating: 0, count: bw * bh)
             for p in component { bits[(p / w - minY) * bw + (p % w - minX)] = 1 }

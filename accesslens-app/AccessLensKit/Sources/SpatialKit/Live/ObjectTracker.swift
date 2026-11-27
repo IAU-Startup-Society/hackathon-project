@@ -19,6 +19,12 @@ public struct LiveTrack: Sendable, Equatable, Identifiable {
     public var ground: GroundRelation?
     public var semantic: SemanticHint?
     public var assessment: Assessment?
+    /// Smoothed floor contact in world space (re-projected to the current camera each frame).
+    public var groundPoints: GroundTrackPoints?
+    /// Hysteresis on the displayed assessment.
+    public var filter = AssessmentFilter()
+    /// How many times the displayed state changed (stability metric).
+    public var stateChanges = 0
 
     /// "t12" — the reference sent to the cloud.
     public var ref: String { "t\(id)" }
@@ -130,6 +136,24 @@ public struct ObjectTracker: Sendable {
 
     public mutating func setGround(_ g: GroundRelation?, for id: Int) {
         if let i = tracks.firstIndex(where: { $0.id == id }) { tracks[i].ground = g }
+    }
+
+    /// Merges a new floor measurement (nil = raycast missed) into the track's smoothed world points.
+    public mutating func setGroundPoints(_ g: GroundTrackPoints?, for id: Int) {
+        if let i = tracks.firstIndex(where: { $0.id == id }) {
+            tracks[i].groundPoints = GroundTrackPoints.merge(old: tracks[i].groundPoints, new: g)
+        }
+    }
+
+    /// Runs the raw assessment through the track's hysteresis filter; `immediate` (profile change) bypasses it.
+    public mutating func filteredAssessment(_ a: Assessment, for id: Int, immediate: Bool) -> Assessment {
+        guard let i = tracks.firstIndex(where: { $0.id == id }) else { return a }
+        if immediate { tracks[i].filter.reset() }
+        let before = tracks[i].filter.shown?.state
+        let shown = tracks[i].filter.update(a)
+        if let before, before != shown.state { tracks[i].stateChanges += 1 }
+        tracks[i].assessment = shown
+        return shown
     }
 
     public mutating func setSemantic(_ s: SemanticHint?, for id: Int) {

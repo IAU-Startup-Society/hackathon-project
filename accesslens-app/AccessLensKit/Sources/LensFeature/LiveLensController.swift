@@ -43,6 +43,18 @@ public final class LiveLensController {
     public private(set) var cloud: CloudState = .off
     public private(set) var lastCloudLatencyMs: Int?
     public private(set) var cloudCalls = 0
+    /// Recent cloud round-trip times as measured by the app (ms), for the diagnostics panel and recorder.
+    public private(set) var cloudLatencies: [Int] = []
+    /// Failed cloud calls by kind (offline, rate_limited, timeout, …).
+    public private(set) var cloudErrors: [String: Int] = [:]
+    /// Diagnostics panel + metrics file (per device).
+    public var showMeasurements: Bool {
+        didSet {
+            defaults.set(showMeasurements, forKey: Keys.measurements)
+            if showMeasurements, recorder == nil, isRunning { recorder = LiveMetricsRecorder() }
+        }
+    }
+    public var metricsFileName: String? { recorder?.fileName }
     public private(set) var lastCloudIsFixture = false
     public private(set) var isPaused = false
     /// The assessment override chosen in Lens ("Assess for…"); nil = the active AccessDNA profile.
@@ -63,11 +75,16 @@ public final class LiveLensController {
     @ObservationIgnored private var lastAlertAt: TimeInterval = 0
     @ObservationIgnored private let haptic = UINotificationFeedbackGenerator()
     @ObservationIgnored private var engineResult: Result<SegmentationEngine, SegmentationError>?
+    @ObservationIgnored private var recorder: LiveMetricsRecorder?
+    @ObservationIgnored private var isRunning = false
+    /// Client-side limit for one live call (slow networks): the result would be stale anyway.
+    @ObservationIgnored var cloudTimeout: Duration = .seconds(12)
 
     enum Keys {
         static let haptics = "al.live.haptics"
         static let spoken = "al.live.spoken"
         static let cloudConsent = "al.live.cloudConsent.v1"
+        static let measurements = "al.live.showMeasurements"
     }
 
     public enum LiveCloudConsent: String, Sendable { case undecided, allowed, declined }
@@ -83,6 +100,7 @@ public final class LiveLensController {
         hapticsEnabled = defaults.object(forKey: Keys.haptics) as? Bool ?? true
         spokenAlertsEnabled = defaults.object(forKey: Keys.spoken) as? Bool ?? false
         liveCloudConsent = LiveCloudConsent(rawValue: defaults.string(forKey: Keys.cloudConsent) ?? "") ?? .undecided
+        showMeasurements = defaults.bool(forKey: Keys.measurements)
     }
 
     // MARK: Status
@@ -121,6 +139,8 @@ public final class LiveLensController {
         if engineResult == nil { engineResult = LiveVisionPipeline.makeEngine() }
         pipeline.start(engineResult: engineResult)
         isPaused = false
+        isRunning = true
+        if recorder == nil, showMeasurements || LiveMetricsRecorder.forcedOn { recorder = LiveMetricsRecorder() }
         updateCloudAvailability()
         startLoop()
     }
@@ -131,6 +151,9 @@ public final class LiveLensController {
         request?.cancel(); request = nil
         scheduler.reset()
         pipeline.stop()
+        isRunning = false
+        recorder?.close()
+        recorder = nil
         alerted = [:]
         if cloud == .analysing { cloud = .idle }
     }
@@ -213,6 +236,7 @@ public final class LiveLensController {
 
     private func tick() {
         alertIfNeeded()
+        recorder?.sampleIfDue(self)
         guard !isPaused, cloud != .off, request == nil else { return }
         let now = ProcessInfo.processInfo.systemUptime
         if case .rateLimited(let until) = cloud, Date() < until { return }
@@ -228,11 +252,15 @@ public final class LiveLensController {
                 frameId: c.frameID, capturedAt: Date(), jpeg: c.jpeg, width: c.size.width, height: c.size.height, needs: needs,
                 localDetections: c.detections.map { LiveLocalDetection(trackRef: $0.ref, localLabel: Self.wireLabel($0.label), box: $0.box.array.map(Self.clamp01), inEstimatedPath: $0.inPath) }
             )
+            let started = ContinuousClock.now
             do {
-                let result = try await self.lens.analyzeLive(upload)
+                let result = try await Self.withTimeout(self.cloudTimeout) { [lens = self.lens] in try await lens.analyzeLive(upload) }
                 guard !Task.isCancelled, self.scheduler.didSucceed(frameID: c.frameID) else { return }
                 self.cloudCalls += 1
                 self.lastCloudLatencyMs = result.latencyMs
+                let rtt = started.duration(to: .now)
+                self.cloudLatencies.append(Int(rtt.components.seconds * 1000 + rtt.components.attoseconds / 1_000_000_000_000_000))
+                if self.cloudLatencies.count > 200 { self.cloudLatencies.removeFirst() }
                 self.lastCloudIsFixture = result.isFixture
                 self.cloud = .idle
                 self.pipeline.applyCloud(
@@ -244,17 +272,44 @@ public final class LiveLensController {
                 )
             } catch {
                 guard !Task.isCancelled else { return }
-                let failure = LensFailure(error)
-                var retry: TimeInterval?
-                switch failure {
-                case .offline: self.cloud = .offline
-                case .rateLimited(let s): retry = TimeInterval(s ?? 60); self.cloud = .rateLimited(until: Date().addingTimeInterval(retry!))
-                case .budgetExceeded: self.cloud = .budgetExceeded; retry = 3600
-                case .inProgress: self.cloud = .idle; retry = 2
-                default: self.cloud = .unavailable
-                }
+                let (state, retry, kind) = Self.cloudFailure(error, now: Date())
+                self.cloud = state
+                self.cloudErrors[kind, default: 0] += 1
                 self.scheduler.didFail(frameID: c.frameID, now: ProcessInfo.processInfo.systemUptime, retryAfter: retry)
             }
+        }
+    }
+
+    struct CloudTimeout: Error {}
+
+    /// Runs `operation`, cancelling it after `limit` (throws `CloudTimeout`).
+    static func withTimeout<T: Sendable>(_ limit: Duration, _ operation: @escaping @Sendable () async throws -> T) async throws -> T {
+        try await withThrowingTaskGroup(of: T.self) { group in
+            group.addTask { try await operation() }
+            group.addTask {
+                try await Task.sleep(for: limit)
+                throw CloudTimeout()
+            }
+            defer { group.cancelAll() }
+            return try await group.next()!
+        }
+    }
+
+    /// Maps a failed live call to the cloud state, an extra wait before the next call, and a counter key.
+    /// Local detection is never affected by any of these.
+    static func cloudFailure(_ error: any Error, now: Date) -> (CloudState, TimeInterval?, String) {
+        if error is CloudTimeout { return (.unavailable, 10, "timeout") }
+        switch LensFailure(error) {
+        case .offline: return (.offline, nil, "offline")
+        case .rateLimited(let s):
+            let wait = TimeInterval(s ?? 60)
+            return (.rateLimited(until: now.addingTimeInterval(wait)), wait, "rate_limited")
+        case .budgetExceeded: return (.budgetExceeded, 3600, "budget_exceeded")
+        case .inProgress: return (.idle, 2, "in_progress")
+        case .timeout: return (.unavailable, nil, "server_timeout")
+        case .invalidOutput: return (.unavailable, nil, "invalid_output")
+        case .providerUnavailable: return (.unavailable, nil, "provider_unavailable")
+        default: return (.unavailable, nil, "other")
         }
     }
 

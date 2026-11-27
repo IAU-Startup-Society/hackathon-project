@@ -408,3 +408,116 @@ struct LiveCloudTests {
         #expect(out.hints.isEmpty && out.unmatched.count == 1)
     }
 }
+
+@Suite("Live 2.0 — stability and pacing")
+struct LiveStabilityTests {
+    func a(_ s: AssessmentState, forward: Double? = nil) -> Assessment {
+        Assessment(state: s, reasons: [], forwardM: forward, lateralM: nil, geometry: .measuredPlane)
+    }
+
+    @Test func hysteresisNeedsTwoAgreeingFramesToChangeTheShownState() {
+        var f = AssessmentFilter()
+        #expect(f.update(a(.potentialBarrier)).state == .potentialBarrier) // first is shown at once
+        #expect(f.update(a(.observedObstruction)).state == .potentialBarrier) // one frame: held
+        #expect(f.update(a(.potentialBarrier)).state == .potentialBarrier) // flip back: pending cleared
+        #expect(f.update(a(.observedObstruction)).state == .potentialBarrier)
+        #expect(f.update(a(.observedObstruction)).state == .observedObstruction) // second agreeing frame
+        // Same state: newest numbers shown immediately.
+        #expect(f.update(a(.observedObstruction, forward: 1.2)).forwardM == 1.2)
+        f.reset()
+        #expect(f.update(a(.outsideEstimatedPath)).state == .outsideEstimatedPath) // profile change: immediate
+    }
+
+    @Test func floorPointsAreSmoothedButFollowAMovedObject() {
+        let p = GroundTrackPoints(left: SIMD3(0, -1.4, -2), right: SIMD3(0.4, -1.4, -2), quality: .measuredPlane)
+        var q = p
+        q.left.x += 0.1
+        let m = GroundTrackPoints.merge(old: p, new: q)!
+        #expect(abs(m.left.x - 0.05) < 1e-6) // blended
+        var moved = p
+        moved.left.x += 1
+        #expect(GroundTrackPoints.merge(old: p, new: moved)!.left.x == 1) // jumped: replaced
+        let better = GroundTrackPoints(left: SIMD3(0, -1.4, -2), right: SIMD3(0.4, -1.4, -2), quality: .estimatedPlane)
+        #expect(GroundTrackPoints.merge(old: better, new: p)!.quality == .measuredPlane)
+        // Misses keep the last points for two frames, then drop them.
+        var g: GroundTrackPoints? = p
+        g = GroundTrackPoints.merge(old: g, new: nil)
+        g = GroundTrackPoints.merge(old: g, new: nil)
+        #expect(g != nil)
+        g = GroundTrackPoints.merge(old: g, new: nil)
+        #expect(g == nil)
+    }
+
+    @Test func groundRelationFollowsTheCurrentCamera() {
+        let p = GroundTrackPoints(left: SIMD3(-0.2, -1.4, -2), right: SIMD3(0.2, -1.4, -2), quality: .measuredPlane)
+        #expect(abs(p.relation(cameraTransform: matrix_identity_float4x4)!.forwardM - 2) < 1e-5)
+        // Walk 1 m forward: the same chair is now 1 m ahead.
+        var walked = matrix_identity_float4x4
+        walked.columns.3 = SIMD4(0, 0, -1, 1)
+        #expect(abs(p.relation(cameraTransform: walked)!.forwardM - 1) < 1e-5)
+    }
+
+    @Test func frameRateMeterAndLateFrames() {
+        var m = FrameRateMeter()
+        for i in 0..<61 { m.add(Double(i) / 60) }
+        #expect(abs(m.fps - 60) < 0.5 && m.lateFrames == 0)
+        m.add(1.0 + 0.1)
+        #expect(m.lateFrames == 1)
+    }
+
+    @Test func adaptiveRateBacksOffWhenTheCameraDropsOrThePhoneHeatsUp() {
+        var r = AdaptiveInferenceRate()
+        #expect(abs(r.update(cameraFPS: 60, inferenceMs: 40, heat: .nominal) - 1.0 / 12) < 1e-9)
+        let slower = r.update(cameraFPS: 40, inferenceMs: 40, heat: .nominal)
+        #expect(slower > 1.0 / 12)
+        #expect(r.update(cameraFPS: 60, inferenceMs: 40, heat: .serious) >= 0.5)
+        // Never faster than the model returns frames.
+        var s = AdaptiveInferenceRate()
+        #expect(s.update(cameraFPS: 60, inferenceMs: 300, heat: .nominal) >= 0.3)
+        #expect(Percentile.of([1, 2, 3, 4, 100], 0.5) == 3)
+    }
+
+    @Test func smallThingsOnTheFloorAreObjects_onTheTableTheyAreNot() {
+        let lm = SegmentationLabelMap(labels: ["--", "bottle", "floor (other)", "dining table"])
+        #expect(lm.role(of: 1) == .object(.unknownObject))
+        let ex = InstanceExtractor(labelMap: lm)
+        var c = [UInt16](repeating: 2, count: 40 * 40)
+        for y in 25...30 { for x in 18...21 { c[y * 40 + x] = 1 } } // bottle on the floor
+        #expect(ex.extract(SegmentationMap(width: 40, height: 40, classes: c)).first?.objectClass == .unknownObject)
+        var t = [UInt16](repeating: 2, count: 40 * 40)
+        for y in 15...30 { for x in 5...35 { t[y * 40 + x] = 3 } } // table
+        for y in 10...14 { for x in 18...21 { t[y * 40 + x] = 1 } } // bottle on the table top: no floor under it
+        #expect(!ex.extract(SegmentationMap(width: 40, height: 40, classes: t)).contains { $0.label == "bottle" })
+    }
+}
+
+@Suite("Live 2.0 — evaluation-driven rules")
+struct LiveEvalRuleTests {
+    @Test func aChairCutByAThinOccluderIsOneObject_farApartChairsAreTwo() {
+        var c = [UInt16](repeating: FLOOR, count: 100 * 100)
+        for y in 50...80 { for x in 30...44 { c[y * 100 + x] = CHAIR } } // left half
+        for y in 50...80 { for x in 46...60 { c[y * 100 + x] = CHAIR } } // right half, 1 px door frame between
+        #expect(extractor.extract(SegmentationMap(width: 100, height: 100, classes: c)).count == 1)
+        var d = [UInt16](repeating: FLOOR, count: 100 * 100)
+        for y in 50...80 { for x in 10...24 { d[y * 100 + x] = CHAIR } }
+        for y in 50...80 { for x in 60...74 { d[y * 100 + x] = CHAIR } }
+        #expect(extractor.extract(SegmentationMap(width: 100, height: 100, classes: d)).count == 2)
+    }
+
+    @Test func doorsAndPeopleMustBeNearerInTheImageBeforeTheyCount() {
+        let engine = TraversabilityEngine()
+        let far = GroundFootprint(left: UprightPoint(0.45, 0.52), right: UprightPoint(0.55, 0.52), center: UprightPoint(0.5, 0.52))
+        let input = { (c: LiveObjectClass) in
+            TraversabilityInput(objectClass: c, ground: nil, footprint: far, floorContact: 1, semantic: nil, confirmed: true, trackingNormal: true)
+        }
+        #expect(engine.assess(input(.chair), needs: .unspecified).state == .potentialBarrier)
+        #expect(engine.assess(input(.door), needs: .unspecified).state == .outsideEstimatedPath)
+        #expect(engine.assess(input(.person), needs: .unspecified).state == .outsideEstimatedPath)
+    }
+
+    @Test func unclearItemsAreDrawnOnlyWhenTheyCouldBeAhead() {
+        #expect(LiveVisionPipeline.couldBeAhead(UprightRect(x0: 0.4, y0: 0.5, x1: 0.6, y1: 0.8)))
+        #expect(!LiveVisionPipeline.couldBeAhead(UprightRect(x0: 0.4, y0: 0.0, x1: 0.6, y1: 0.3))) // high up / far
+        #expect(!LiveVisionPipeline.couldBeAhead(UprightRect(x0: 0.85, y0: 0.5, x1: 1.0, y1: 0.9))) // far side
+    }
+}

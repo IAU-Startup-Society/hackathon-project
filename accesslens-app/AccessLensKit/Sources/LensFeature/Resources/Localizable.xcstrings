@@ -179,6 +179,22 @@
         }
       }
     },
+    "About live detection": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About live detection"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı algılama hakkında"
+          }
+        }
+      }
+    },
     "AccessLens is an information tool, not a navigation or safety device. A missing marker does not mean a path is clear.": {
       "localizations": {
         "tr": {
@@ -413,6 +429,22 @@
         }
       }
     },
+    "Apache License 2.0. Upstream: facebookresearch/detr (Copyright 2020 - present, Facebook, Inc.); paper: Carion et al., End-to-End Object Detection with Transformers (2020).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apache License 2.0. Upstream: facebookresearch/detr (Copyright 2020 - present, Facebook, Inc.); paper: Carion et al., End-to-End Object Detection with Transformers (2020)."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apache Lisansı 2.0. Kaynak: facebookresearch/detr (Copyright 2020 - present, Facebook, Inc.); makale: Carion vd., End-to-End Object Detection with Transformers (2020)."
+          }
+        }
+      }
+    },
     "Assess for": {
       "localizations": {
         "en": {
@@ -585,6 +617,22 @@
         }
       }
     },
+    "Cables, thresholds, curbs, ramps, handrails, narrow passages, wet or uneven surfaces. Cloud descriptions may mention some of them, without an outline. Nothing shown does not mean nothing is there.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cables, thresholds, curbs, ramps, handrails, narrow passages, wet or uneven surfaces. Cloud descriptions may mention some of them, without an outline. Nothing shown does not mean nothing is there."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kablolar, eşikler, kaldırım kenarları, rampalar, tırabzanlar, dar geçişler, ıslak veya düzgün olmayan zeminler. Bulut açıklamaları bunların bazılarından şekil çizmeden söz edebilir. Hiçbir şey gösterilmemesi orada hiçbir şey olmadığı anlamına gelmez."
+          }
+        }
+      }
+    },
     "Camera access is off. You can pick a photo instead, or allow the camera in Settings.": {
       "localizations": {
         "tr": {
@@ -705,6 +753,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sandalye"
+          }
+        }
+      }
+    },
+    "Chairs, sofas, benches, tables, backpacks and handbags, suitcases, cardboard, plant pots, bicycles, people, stairs, doors, and the floor. Other things standing on the floor are shown as “Object”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chairs, sofas, benches, tables, backpacks and handbags, suitcases, cardboard, plant pots, bicycles, people, stairs, doors, and the floor. Other things standing on the floor are shown as “Object”."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sandalyeler, kanepeler, banklar, masalar, sırt ve el çantaları, bavullar, karton kutular, saksılar, bisikletler, insanlar, merdivenler, kapılar ve zemin. Yerde duran diğer şeyler “Nesne” olarak gösterilir."
           }
         }
       }
@@ -1699,6 +1763,22 @@
         }
       }
     },
+    "Licence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licence"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisans"
+          }
+        }
+      }
+    },
     "Limited stamina or balance": {
       "localizations": {
         "en": {
@@ -1743,6 +1823,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Canlı bulut analizi: açık"
+          }
+        }
+      }
+    },
+    "Live detection": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live detection"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı algılama"
           }
         }
       }
@@ -2029,16 +2125,6 @@
         }
       }
     },
-    "No findings yet. Point the camera at an entrance, ramp or stairs and tap Analyze.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Henüz bulgu yok. Kamerayı bir girişe, rampaya veya merdivene doğrultup Analiz et'e dokunun."
-          }
-        }
-      }
-    },
     "No profile (general)": {
       "localizations": {
         "en": {
@@ -2051,6 +2137,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Profil yok (genel)"
+          }
+        }
+      }
+    },
+    "No saved findings yet. Lens scans on its own; tap Capture for review to send one photo for suggestions you can save.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No saved findings yet. Lens scans on its own; tap Capture for review to send one photo for suggestions you can save."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz kaydedilmiş bulgu yok. Lens kendiliğinden tarar; kaydedebileceğiniz öneriler için tek bir fotoğraf göndermek üzere İncelemek için yakala'ya dokunun."
           }
         }
       }
@@ -2213,6 +2315,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yerleştirilmedi: Lens'ten çıktınız"
+          }
+        }
+      }
+    },
+    "Not recognised on the phone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not recognised on the phone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonda tanınmayanlar"
           }
         }
       }
@@ -2417,6 +2535,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cihaz içi algılama bu olmadan da çalışır. İzin verirseniz Lens tarama yaparken birkaç saniyede bir küçük bir kare gönderilir, yapay zekâ hizmetinde analiz edilir ve saklanmaz. Yüzler görüntüde olmamalı."
+          }
+        }
+      }
+    },
+    "On-device model": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device model"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihaz içi model"
           }
         }
       }
@@ -3015,6 +3149,22 @@
         }
       }
     },
+    "Recognised on the phone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognised on the phone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonda tanınanlar"
+          }
+        }
+      }
+    },
     "Recorded demo result": {
       "localizations": {
         "tr": {
@@ -3123,6 +3273,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Güzergâh kontrolü"
+          }
+        }
+      }
+    },
+    "Runs on this phone. Camera frames used for on-device detection do not leave the phone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runs on this phone. Camera frames used for on-device detection do not leave the phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonda çalışır. Cihaz içi algılamada kullanılan kamera kareleri telefondan çıkmaz."
           }
         }
       }
@@ -3267,6 +3433,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öneriler için bu tek fotoğrafı gönderir."
+          }
+        }
+      }
+    },
+    "Show measurements": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show measurements"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçümleri göster"
           }
         }
       }

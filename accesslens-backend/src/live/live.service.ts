@@ -50,6 +50,8 @@ export class LiveService {
     @Inject(PG_POOL) private readonly pool: pg.Pool,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
     private readonly now: () => number = Date.now,
+    /** Provider deadline; injectable for tests. */
+    private readonly deadlineMs: number = LIVE_DEADLINE_MS,
   ) {}
 
   get isFixture(): boolean {
@@ -103,11 +105,11 @@ export class LiveService {
     }
     if (!(this.provider instanceof GeminiAnalysisProvider)) throw new ProblemException('analysis_provider_unavailable');
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(new Error('deadline')), LIVE_DEADLINE_MS);
+    const timer = setTimeout(() => controller.abort(new Error('deadline')), this.deadlineMs);
     try {
       const r = await this.provider.generateStructured(
         { systemInstruction: LIVE_2026_11_1, userText: buildLiveUserTurn(meta), jpeg, responseJsonSchema: geminiLiveResponseSchema() },
-        { signal: controller.signal, deadlineMs: LIVE_DEADLINE_MS },
+        { signal: controller.signal, deadlineMs: this.deadlineMs },
       );
       return {
         parsed: r.parsed,

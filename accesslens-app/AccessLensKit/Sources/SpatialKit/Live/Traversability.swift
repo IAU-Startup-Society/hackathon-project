@@ -240,6 +240,10 @@ public struct TraversabilityEngine: Sendable {
     public var imageBand: ClosedRange<Double> = 0.3...0.7
     public var imageEdgeBand: ClosedRange<Double> = 0.18...0.82
     public var imageMinFootY = 0.45
+    /// Doors and people seen from the image alone must be nearer before they count: a doorway at the end of a
+    /// corridor or people sitting at the back of a room are not "in the way" yet.
+    public var imageMinFootYDoor = 0.6
+    public var imageMinFootYPerson = 0.55
     public var minFloorContact = 0.3
 
     public init() {}
@@ -281,7 +285,12 @@ public struct TraversabilityEngine: Sendable {
             let x0 = min(f.left.x, f.right.x), x1 = max(f.left.x, f.right.x)
             let footY = max(f.left.y, f.right.y)
             let overlaps = { (band: ClosedRange<Double>) in x1 >= band.lowerBound && x0 <= band.upperBound }
-            if footY < imageMinFootY {
+            let minFoot = switch input.objectClass {
+            case .door: imageMinFootYDoor
+            case .person: imageMinFootYPerson
+            default: imageMinFootY
+            }
+            if footY < minFoot {
                 relation = .tooFar
             } else if overlaps(imageBand) {
                 relation = .inPath

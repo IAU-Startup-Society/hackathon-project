@@ -25,7 +25,7 @@ struct FindingsTray<CaptureFlow: View>: View {
                     Section {
                         Text(model.isManualMode
                              ? L("Manual mode: add the features you see. Nothing is sent for analysis.")
-                             : L("No findings yet. Point the camera at an entrance, ramp or stairs and tap Analyze."))
+                             : L("No saved findings yet. Lens scans on its own; tap Capture for review to send one photo for suggestions you can save."))
                             .foregroundStyle(Color.al.inkSecondary)
                     }
                 } else {

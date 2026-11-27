@@ -34,6 +34,8 @@ final class LiveOverlayUIView: UIView {
     private let maskLayer = CALayer()
     private var outlineLayers: [OverlayStyle: CAShapeLayer] = [:]
     private let approximateLayer = CAShapeLayer()
+    /// Objects missed in the latest inference: one faint outline, then gone (fade-out, never a stale filled mask).
+    private let fadingLayer = CAShapeLayer()
     private var labels: [Int: LabelPill] = [:]
     private var approxLabels: [UUID: LabelPill] = [:]
     private var generation = -1
@@ -59,6 +61,11 @@ final class LiveOverlayUIView: UIView {
         approximateLayer.fillColor = nil
         approximateLayer.lineDashPattern = [6, 5]
         layer.addSublayer(approximateLayer)
+        fadingLayer.fillColor = nil
+        fadingLayer.lineDashPattern = [4, 4]
+        fadingLayer.strokeColor = UIColor.white.cgColor
+        fadingLayer.opacity = 0.35
+        layer.insertSublayer(fadingLayer, above: maskLayer)
         accessibilityElementsHidden = true // the summary panel carries the same information for VoiceOver
     }
 
@@ -98,6 +105,16 @@ final class LiveOverlayUIView: UIView {
             layer.path = paths[style]
             Self.style(layer, style, highContrast: highContrast)
         }
+
+        let fadePath = CGMutablePath()
+        for (item, projection) in frame.fading {
+            for loop in item.contours where loop.count > 2 {
+                fadePath.addLines(between: loop.map { projection.apply(UprightPoint($0.x / w, $0.y / h)) })
+                fadePath.closeSubpath()
+            }
+        }
+        fadingLayer.path = fadePath
+        fadingLayer.lineWidth = highContrast ? 2.5 : 1.5
 
         // Labels: at most 4, most relevant first, nudged apart vertically.
         var placed: [CGRect] = []

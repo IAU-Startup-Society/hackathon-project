@@ -6,8 +6,17 @@ import SwiftUI
 /// Top status row for live scanning: LIVE/PAUSED chip, profile used for the assessment, pause/resume.
 struct LiveStatusRow: View {
     @Bindable var live: LiveLensController
+    @State private var aboutPresented = false
 
     var body: some View {
+        VStack(spacing: Spacing.xs) {
+            row
+            if live.showMeasurements { LiveDiagnosticsPanel(live: live) }
+        }
+        .sheet(isPresented: $aboutPresented) { LiveAboutSheet() }
+    }
+
+    private var row: some View {
         HStack(spacing: Spacing.xs) {
             LiveStatusChip(live: live)
             Menu {
@@ -39,6 +48,8 @@ struct LiveStatusRow: View {
                     }
                 }
                 Toggle(L("Show objects outside the path"), isOn: Binding(get: { live.pipeline.diagnosticMode }, set: { live.pipeline.diagnosticMode = $0 }))
+                Toggle(L("Show measurements"), isOn: $live.showMeasurements)
+                Button { aboutPresented = true } label: { Label(L("About live detection"), systemImage: "info.circle") }
             } label: {
                 HStack(spacing: Spacing.xxs) {
                     Image(systemName: "figure.roll").accessibilityHidden(true)
