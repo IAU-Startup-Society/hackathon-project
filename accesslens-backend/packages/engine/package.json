@@ -1,13 +1,14 @@
 {
   "name": "@accesslens/engine",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./fixtures/*": "./fixtures/*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -20,6 +21,7 @@
     "vitest": "5.1.2"
   },
   "files": [
-    "dist"
+    "dist",
+    "fixtures"
   ]
 }
