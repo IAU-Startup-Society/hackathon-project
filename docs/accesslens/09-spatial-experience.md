@@ -25,6 +25,8 @@
 
 Device lists (which iPhones have LiDAR, which run the current iOS) and the minimum deployment target are in [03 §2](03-technical-feasibility.md#2-apple-platform).
 
+**Team devices (2026-11-27, [ADR-009](17-decisions-and-open-questions.md#adr-009--ios-deployment-target-toolchain-and-devices)):** iPhone 18 Pro Max — Tier A, **preferred demo device**; iPhone 13 — Tier B, **backup demo device**; iPhone 15 — Tier B. Tier A only improves placement (depth sampling, mesh occlusion); the demo flow must also pass on the Tier B backup, so it is rehearsed on both.
+
 ## 3. Live AR pipeline
 
 ```mermaid
