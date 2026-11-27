@@ -20,3 +20,4 @@ export * from './reviews.js';
 export * from './facts.js';
 export * from './chain.js';
 export * from './live.js';
+export * from './indoor.js';

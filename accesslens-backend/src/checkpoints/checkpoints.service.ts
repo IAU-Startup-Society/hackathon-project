@@ -42,6 +42,8 @@ export function toConnection(r: ConnectionRow): CheckpointConnection {
     mode: r.mode as ConnectionMode,
     isBidirectional: r.is_bidirectional,
     note: r.note,
+    lengthM: r.length_m,
+    lengthMethod: r.length_method as CheckpointConnection['lengthMethod'],
   };
 }
 
@@ -126,6 +128,9 @@ export class CheckpointsService {
     if (body.fromCheckpointId === body.toCheckpointId) {
       throw new ValidationProblemException([{ pointer: '/body/toCheckpointId', message: 'must differ from fromCheckpointId' }]);
     }
+    if ((body.lengthM === undefined) !== (body.lengthMethod === undefined)) {
+      throw new ValidationProblemException([{ pointer: '/body/lengthMethod', message: 'lengthM and lengthMethod go together' }]);
+    }
     const found = await this.repo.activeCheckpointsIn(placeId, [body.fromCheckpointId, body.toCheckpointId]);
     if (found.length !== 2) throw new ProblemException('not_found', 'Both checkpoints must be active checkpoints of this place.');
     const row = await this.repo.insertConnection({
@@ -135,6 +140,8 @@ export class CheckpointsService {
       mode: body.mode,
       isBidirectional: body.isBidirectional ?? true,
       note: body.note ?? null,
+      lengthM: body.lengthM ?? null,
+      lengthMethod: body.lengthMethod ?? null,
       createdBy: user.id,
     });
     if (!row) throw new ProblemException('conflict', 'This connection already exists.');

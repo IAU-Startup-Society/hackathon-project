@@ -17,6 +17,9 @@ export interface ConnectionRow {
   mode: string;
   is_bidirectional: boolean;
   note: string | null;
+  /** Migration 0008. */
+  length_m: number | null;
+  length_method: string | null;
 }
 
 export interface NewCheckpoint {
@@ -99,7 +102,7 @@ export class CheckpointsRepository {
 
   async connectionsOf(placeId: string): Promise<ConnectionRow[]> {
     const { rows } = await this.pool.query<ConnectionRow>(
-      `SELECT id, place_id, from_checkpoint_id, to_checkpoint_id, mode, is_bidirectional, note
+      `SELECT id, place_id, from_checkpoint_id, to_checkpoint_id, mode, is_bidirectional, note, length_m, length_method
        FROM checkpoint_connections WHERE place_id = $1 ORDER BY created_at, id`,
       [placeId],
     );
@@ -108,7 +111,7 @@ export class CheckpointsRepository {
 
   async findConnection(id: string): Promise<ConnectionRow | null> {
     const { rows } = await this.pool.query<ConnectionRow>(
-      `SELECT id, place_id, from_checkpoint_id, to_checkpoint_id, mode, is_bidirectional, note
+      `SELECT id, place_id, from_checkpoint_id, to_checkpoint_id, mode, is_bidirectional, note, length_m, length_method
        FROM checkpoint_connections WHERE id = $1`,
       [id],
     );
@@ -123,14 +126,16 @@ export class CheckpointsRepository {
     mode: ConnectionMode;
     isBidirectional: boolean;
     note: string | null;
+    lengthM?: number | null;
+    lengthMethod?: string | null;
     createdBy: string;
   }): Promise<ConnectionRow | null> {
     const { rows } = await this.pool.query<ConnectionRow>(
-      `INSERT INTO checkpoint_connections (id, place_id, from_checkpoint_id, to_checkpoint_id, mode, is_bidirectional, note, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+      `INSERT INTO checkpoint_connections (id, place_id, from_checkpoint_id, to_checkpoint_id, mode, is_bidirectional, note, created_by, length_m, length_method)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
        ON CONFLICT (from_checkpoint_id, to_checkpoint_id, mode) DO NOTHING
-       RETURNING id, place_id, from_checkpoint_id, to_checkpoint_id, mode, is_bidirectional, note`,
-      [uuidv7(), c.placeId, c.fromCheckpointId, c.toCheckpointId, c.mode, c.isBidirectional, c.note, c.createdBy],
+       RETURNING id, place_id, from_checkpoint_id, to_checkpoint_id, mode, is_bidirectional, note, length_m, length_method`,
+      [uuidv7(), c.placeId, c.fromCheckpointId, c.toCheckpointId, c.mode, c.isBidirectional, c.note, c.createdBy, c.lengthM ?? null, c.lengthMethod ?? null],
     );
     return rows[0] ?? null;
   }

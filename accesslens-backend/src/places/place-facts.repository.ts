@@ -58,7 +58,9 @@ export class PlaceFactsRepository {
                 verification_level, observed_at, valid_until, superseded_by
          FROM observations
          WHERE place_id = ANY($1::uuid[]) AND visibility = 'published' AND review_state IN ('confirmed', 'corrected')
-           AND ($2::boolean OR NOT is_fixture)`,
+           AND ($2::boolean OR NOT is_fixture)
+           -- Evidence on a connection belongs to routing (docs/indoor-platform/06), not to place-level facts.
+           AND connection_id IS NULL`,
         [ids, includeFixtures],
       ),
     ]);

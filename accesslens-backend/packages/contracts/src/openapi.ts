@@ -18,6 +18,7 @@ import * as reviews from './reviews.js';
 import * as facts from './facts.js';
 import * as chain from './chain.js';
 import * as live from './live.js';
+import * as indoor from './indoor.js';
 import { ROUTES, type OperationId } from './routes.js';
 
 export const CONTRACT_VERSION = '0.1.0';
@@ -199,6 +200,62 @@ export function buildOpenApiDocument(): OpenApiDocument {
     summary: 'Checkpoints in breadth-first order from the entrance over connections, with each one\'s general facts. Links only record how spots are connected, not whether a route is usable.',
     request: { params: places.PlaceIdParams },
     responses: { '200': json(chain.CheckpointChain, 'Chain'), ...errors('400', '401', '404', '429') },
+  });
+
+  // ── Indoor spatial platform (docs/indoor-platform/04) ──────────────────────
+  route('getPlaceGraph', {
+    tags: ['indoor'],
+    summary: 'Newest published graph version of a place (schematic: no venue coordinates). 404 when none is published.',
+    request: { params: places.PlaceIdParams },
+    responses: { '200': json(indoor.IndoorGraph, 'Published graph'), ...errors('400', '401', '404', '429') },
+  });
+  route('listGraphVersions', {
+    tags: ['indoor'],
+    summary: 'Published graph versions, newest first.',
+    request: { params: places.PlaceIdParams },
+    responses: { '200': json(indoor.GraphVersionList, 'Versions'), ...errors('400', '401', '404', '429') },
+  });
+  route('publishGraph', {
+    tags: ['indoor'],
+    summary: 'Contributor: snapshot the current checkpoints and connections as a new immutable version (or restore an earlier one) and publish pending connection evidence, in one transaction.',
+    request: { params: places.PlaceIdParams, ...body(indoor.PublishGraphRequest) },
+    responses: { '201': json(indoor.GraphVersionSummary, 'Published'), ...errors('400', '401', '403', '404', '409', '429') },
+  });
+  route('planRoute', {
+    tags: ['indoor'],
+    summary: 'Deterministic profile-aware route over the newest published graph, current published evidence and current reports. Unknown conditions are never treated as passable. The profile is not stored or logged.',
+    request: { params: places.PlaceIdParams, ...body(indoor.PlanRouteRequest) },
+    responses: { '200': json(indoor.RouteResponse, 'Route assessment'), ...errors('400', '401', '404', '409', '429') },
+  });
+  route('listConnectionEvidence', {
+    tags: ['indoor'],
+    summary: 'Evidence recorded on a connection (published; contributors also see drafts).',
+    request: { params: indoor.ConnectionIdParams },
+    responses: { '200': json(indoor.ConnectionEvidenceList, 'Evidence'), ...errors('400', '401', '404', '429') },
+  });
+  route('addConnectionEvidence', {
+    tags: ['indoor'],
+    summary: 'Contributor: record a human-confirmed observation (and optional measurement) on a connection. Stays private until the next graph publication.',
+    request: { params: indoor.ConnectionIdParams, ...body(indoor.AddConnectionEvidenceRequest) },
+    responses: { '201': json(indoor.ConnectionEvidence, 'Recorded'), ...errors('400', '401', '403', '404', '409', '429') },
+  });
+  route('listPlaceReports', {
+    tags: ['indoor'],
+    summary: 'Current temporary barrier reports of a place (open, stale; optionally recently closed). Poll and compare `revision`.',
+    request: { params: places.PlaceIdParams, query: indoor.ListReportsQuery },
+    responses: { '200': json(indoor.ReportList, 'Reports'), ...errors('400', '401', '404', '429') },
+  });
+  route('createPlaceReport', {
+    tags: ['indoor'],
+    summary: 'Report a temporary barrier on a checkpoint or connection. Unconfirmed until a contributor confirms it; an open report of the same kind on the same spot is corroborated instead.',
+    request: { params: places.PlaceIdParams, ...body(indoor.CreateReportRequest) },
+    responses: { '201': json(indoor.CreateReportResponse, 'Created or corroborated'), ...errors('400', '401', '404', '409', '429') },
+  });
+  route('reviewReport', {
+    tags: ['indoor'],
+    summary: 'Contributor: confirm, resolve or reject a report.',
+    request: { params: indoor.ReportIdParams, ...body(indoor.ReviewReportRequest) },
+    responses: { '200': json(indoor.BarrierReport, 'Updated report'), ...errors('400', '401', '403', '404', '409', '429') },
   });
 
   // ── Live 2.0: stateless live semantic analysis (docs/live-2/04) ─────────────
@@ -406,6 +463,6 @@ export function buildOpenApiDocument(): OpenApiDocument {
     },
     servers: [{ url: '/', description: 'Same host. Clients set the base URL from build configuration; paths include /v1.' }],
     security: [{ bearerAuth: [] }],
-    tags: [{ name: 'health' }, { name: 'auth' }, { name: 'places' }, { name: 'analysis' }, { name: 'capture' }, { name: 'tours' }],
+    tags: [{ name: 'health' }, { name: 'auth' }, { name: 'places' }, { name: 'analysis' }, { name: 'capture' }, { name: 'tours' }, { name: 'indoor' }],
   });
 }

@@ -47,6 +47,10 @@ export const CheckpointConnection = z.object({
   mode: ConnectionMode,
   isBidirectional: z.boolean(),
   note: z.string().nullable(),
+  /** Recorded length in metres (indoor platform, migration 0008); absent/`null` = not recorded. */
+  lengthM: z.number().positive().nullable().optional(),
+  /** How the length was obtained (`CONNECTION_LENGTH_METHODS` in indoor.ts). */
+  lengthMethod: z.enum(['tape_measure', 'laser_measure', 'measuring_wheel', 'paced_estimate']).nullable().optional(),
 }).meta({ id: 'CheckpointConnection' });
 export type CheckpointConnection = z.infer<typeof CheckpointConnection>;
 
@@ -61,6 +65,9 @@ export const CreateConnectionRequest = z.object({
   mode: ConnectionMode,
   isBidirectional: z.boolean().optional(),
   note: z.string().trim().min(1).max(500).optional(),
+  /** Optional measured or paced length in metres; give both or neither. Never estimated from images. */
+  lengthM: z.number().positive().max(5000).optional(),
+  lengthMethod: z.enum(['tape_measure', 'laser_measure', 'measuring_wheel', 'paced_estimate']).optional(),
 }).meta({ id: 'CreateConnectionRequest' });
 export type CreateConnectionRequest = z.infer<typeof CreateConnectionRequest>;
 

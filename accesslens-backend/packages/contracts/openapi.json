@@ -34,6 +34,9 @@
     },
     {
       "name": "tours"
+    },
+    {
+      "name": "indoor"
     }
   ],
   "components": {
@@ -1526,6 +1529,23 @@
           "note": {
             "type": "string",
             "nullable": true
+          },
+          "lengthM": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0,
+            "exclusiveMinimum": true
+          },
+          "lengthMethod": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "tape_measure",
+              "laser_measure",
+              "measuring_wheel",
+              "paced_estimate",
+              null
+            ]
           }
         },
         "required": [
@@ -1572,6 +1592,21 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 500
+          },
+          "lengthM": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 5000
+          },
+          "lengthMethod": {
+            "type": "string",
+            "enum": [
+              "tape_measure",
+              "laser_measure",
+              "measuring_wheel",
+              "paced_estimate"
+            ]
           }
         },
         "required": [
@@ -1694,6 +1729,1562 @@
           "floorLabel",
           "facts"
         ]
+      },
+      "IndoorGraph": {
+        "type": "object",
+        "properties": {
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "graphVersionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "geometry": {
+            "type": "string",
+            "enum": [
+              "schematic"
+            ]
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IndoorGraphNode"
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IndoorGraphEdge"
+            }
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/GraphCoverage"
+          },
+          "isFixture": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "placeId",
+          "graphVersionId",
+          "version",
+          "publishedAt",
+          "note",
+          "geometry",
+          "nodes",
+          "edges",
+          "coverage",
+          "isFixture"
+        ]
+      },
+      "IndoorGraphNode": {
+        "type": "object",
+        "properties": {
+          "checkpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "$ref": "#/components/schemas/CheckpointType"
+          },
+          "name": {
+            "type": "string"
+          },
+          "floorId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "floorLevel": {
+            "type": "integer",
+            "nullable": true
+          },
+          "floorLabel": {
+            "type": "string",
+            "nullable": true
+          },
+          "isPrimaryEntrance": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "checkpointId",
+          "type",
+          "name",
+          "floorId",
+          "floorLevel",
+          "floorLabel",
+          "isPrimaryEntrance"
+        ]
+      },
+      "IndoorGraphEdge": {
+        "type": "object",
+        "properties": {
+          "connectionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fromCheckpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "toCheckpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/ConnectionMode"
+          },
+          "isBidirectional": {
+            "type": "boolean"
+          },
+          "lengthM": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0,
+            "exclusiveMinimum": true
+          },
+          "lengthMethod": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "tape_measure",
+              "laser_measure",
+              "measuring_wheel",
+              "paced_estimate",
+              null
+            ]
+          }
+        },
+        "required": [
+          "connectionId",
+          "fromCheckpointId",
+          "toCheckpointId",
+          "mode",
+          "isBidirectional",
+          "lengthM",
+          "lengthMethod"
+        ]
+      },
+      "GraphCoverage": {
+        "type": "object",
+        "properties": {
+          "checkpoints": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "connections": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "isolatedCheckpoints": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unknownModeConnections": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "connectionsWithEvidence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "floors": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "checkpoints",
+          "connections",
+          "isolatedCheckpoints",
+          "unknownModeConnections",
+          "connectionsWithEvidence",
+          "floors"
+        ]
+      },
+      "GraphVersionList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraphVersionSummary"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "GraphVersionSummary": {
+        "type": "object",
+        "properties": {
+          "graphVersionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nodeCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "edgeCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "restoredFrom": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "graphVersionId",
+          "placeId",
+          "version",
+          "publishedAt",
+          "nodeCount",
+          "edgeCount",
+          "restoredFrom",
+          "note"
+        ]
+      },
+      "PublishGraphRequest": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "restoreVersion": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "RouteResponse": {
+        "type": "object",
+        "properties": {
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "isFixture": {
+            "type": "boolean"
+          },
+          "graphVersionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "graphVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reportsRevision": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RouteStatus"
+          },
+          "route": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "verified",
+                  "with_unknowns"
+                ]
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/RouteStep"
+                }
+              },
+              "hops": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "floorChanges": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "lengthM": {
+                "type": "number",
+                "nullable": true
+              },
+              "unknownCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mismatchCount": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "kind",
+              "steps",
+              "hops",
+              "floorChanges",
+              "lengthM",
+              "unknownCount",
+              "mismatchCount"
+            ]
+          },
+          "alternative": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "verified",
+                  "with_unknowns"
+                ]
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/RouteStep"
+                }
+              },
+              "hops": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "floorChanges": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "lengthM": {
+                "type": "number",
+                "nullable": true
+              },
+              "unknownCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mismatchCount": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "kind",
+              "steps",
+              "hops",
+              "floorChanges",
+              "lengthM",
+              "unknownCount",
+              "mismatchCount"
+            ]
+          },
+          "blockers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteAssessment"
+            }
+          },
+          "blockedPath": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppliedConstraint"
+            }
+          },
+          "checkpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteCheckpointRef"
+            }
+          },
+          "routeEngineVersion": {
+            "type": "string"
+          },
+          "catalogVersion": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "placeId",
+          "isFixture",
+          "graphVersionId",
+          "graphVersion",
+          "reportsRevision",
+          "status",
+          "route",
+          "alternative",
+          "blockers",
+          "blockedPath",
+          "constraints",
+          "checkpoints",
+          "routeEngineVersion",
+          "catalogVersion",
+          "asOf"
+        ]
+      },
+      "RouteStatus": {
+        "type": "string",
+        "enum": [
+          "verified_route",
+          "route_with_unknowns",
+          "no_compatible_route",
+          "not_connected",
+          "same_checkpoint"
+        ]
+      },
+      "RouteStep": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "checkpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "via": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "connectionId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "fromCheckpointId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "mode": {
+                "$ref": "#/components/schemas/ConnectionMode"
+              },
+              "reversed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "connectionId",
+              "fromCheckpointId",
+              "mode",
+              "reversed"
+            ]
+          },
+          "assessments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteAssessment"
+            }
+          }
+        },
+        "required": [
+          "position",
+          "checkpointId",
+          "via",
+          "assessments"
+        ]
+      },
+      "RouteAssessment": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "enum": [
+              "connection",
+              "checkpoint"
+            ]
+          },
+          "subjectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "factor": {
+            "$ref": "#/components/schemas/RouteFactor"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "satisfied",
+              "conflict",
+              "unknown",
+              "caveat"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocking",
+              "critical",
+              "important",
+              "preferred",
+              "info"
+            ]
+          },
+          "requirementId": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "R01",
+              "R02",
+              "R03",
+              "R04",
+              "R05",
+              "R06",
+              "R07",
+              "R08",
+              "R09",
+              "R10",
+              "R11",
+              "R12",
+              "R13",
+              "R14",
+              null
+            ]
+          },
+          "reason": {
+            "$ref": "#/components/schemas/RouteReason"
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "NO_MEASUREMENT",
+              "METHOD_NOT_ACCEPTED",
+              "EVIDENCE_STALE",
+              "MEASUREMENT_BORDERLINE",
+              "CONFLICTING_MEASUREMENTS",
+              "CONFLICTING_EVIDENCE",
+              null
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "nullable": true
+              }
+            ]
+          },
+          "limit": {
+            "type": "number",
+            "nullable": true
+          },
+          "unit": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "count",
+              "percent",
+              "cm",
+              null
+            ]
+          },
+          "observationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "measurementIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "reportIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "subject",
+          "subjectId",
+          "factor",
+          "state",
+          "severity",
+          "requirementId",
+          "reason",
+          "detail",
+          "value",
+          "limit",
+          "unit",
+          "observationIds",
+          "measurementIds",
+          "reportIds"
+        ]
+      },
+      "RouteFactor": {
+        "type": "string",
+        "enum": [
+          "steps",
+          "ramp_slope",
+          "clear_width",
+          "elevator",
+          "obstruction",
+          "surface",
+          "threshold",
+          "connection",
+          "report",
+          "entrance"
+        ]
+      },
+      "RouteReason": {
+        "type": "string",
+        "enum": [
+          "STAIRS_NOT_STEP_FREE",
+          "ESCALATOR_NOT_STEP_FREE",
+          "STEPS_EXCEED_LIMIT",
+          "STEPS_WITHIN_LIMIT",
+          "STEP_COUNT_UNKNOWN",
+          "ENTRANCE_NOT_STEP_FREE",
+          "ENTRANCE_STEP_FREE",
+          "RAMP_TOO_STEEP",
+          "RAMP_SLOPE_WITHIN_LIMIT",
+          "RAMP_SLOPE_UNKNOWN",
+          "WIDTH_BELOW_MINIMUM",
+          "WIDTH_WITHIN_LIMIT",
+          "WIDTH_UNKNOWN",
+          "ELEVATOR_OUT_OF_SERVICE",
+          "ELEVATOR_IN_SERVICE",
+          "ELEVATOR_STATUS_NOT_RECENTLY_CONFIRMED",
+          "OBSTRUCTION_BLOCKS_PASSAGE",
+          "OBSTRUCTION_REPORTED",
+          "SURFACE_ISSUE",
+          "SURFACE_CONFIRMED",
+          "SURFACE_UNKNOWN",
+          "THRESHOLD_PRESENT",
+          "CONNECTION_MODE_UNKNOWN",
+          "REPORT_CONFIRMED_CLOSURE",
+          "REPORT_CONFIRMED_CONDITION",
+          "REPORT_UNCONFIRMED",
+          "REPORT_STALE"
+        ]
+      },
+      "AppliedConstraint": {
+        "type": "object",
+        "properties": {
+          "factor": {
+            "type": "string",
+            "enum": [
+              "steps",
+              "ramp_slope",
+              "clear_width",
+              "surface",
+              "obstruction"
+            ]
+          },
+          "requirementId": {
+            "$ref": "#/components/schemas/RequirementId"
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "important",
+              "preferred"
+            ]
+          },
+          "limit": {
+            "type": "number",
+            "nullable": true
+          },
+          "unit": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "count",
+              "percent",
+              "cm",
+              null
+            ]
+          }
+        },
+        "required": [
+          "factor",
+          "requirementId",
+          "importance",
+          "limit",
+          "unit"
+        ]
+      },
+      "RequirementId": {
+        "type": "string",
+        "enum": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14"
+        ]
+      },
+      "RouteCheckpointRef": {
+        "type": "object",
+        "properties": {
+          "checkpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/CheckpointType"
+          },
+          "floorLevel": {
+            "type": "integer",
+            "nullable": true
+          },
+          "floorLabel": {
+            "type": "string",
+            "nullable": true
+          },
+          "tourStop": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "tourId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "nodeId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "tourId",
+              "nodeId"
+            ]
+          }
+        },
+        "required": [
+          "checkpointId",
+          "name",
+          "type",
+          "floorLevel",
+          "floorLabel",
+          "tourStop"
+        ]
+      },
+      "PlanRouteRequest": {
+        "type": "object",
+        "properties": {
+          "fromCheckpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "toCheckpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/NeedsProfile"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "fromCheckpointId",
+          "toCheckpointId",
+          "profile"
+        ],
+        "additionalProperties": false
+      },
+      "NeedsProfile": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "type": "string",
+            "enum": [
+              "1.0"
+            ]
+          },
+          "catalogVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "templateKey": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 64
+          },
+          "parameters": {
+            "$ref": "#/components/schemas/ProfileParameters"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/ProfileSettings"
+          }
+        },
+        "required": [
+          "catalogVersion",
+          "parameters",
+          "settings"
+        ],
+        "additionalProperties": false
+      },
+      "ProfileParameters": {
+        "type": "object",
+        "properties": {
+          "maxSteps": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 0,
+            "maximum": 50
+          },
+          "aidClearWidthCm": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 300
+          },
+          "maxRampSlopePercent": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0.1,
+            "maximum": 100
+          },
+          "handrailSides": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "any",
+              "both",
+              null
+            ]
+          },
+          "acceptedEntryDoorOperations": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/ProfileDoorOperation"
+            },
+            "maxItems": 7
+          },
+          "turningDiameterCm": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProfileDoorOperation": {
+        "type": "string",
+        "enum": [
+          "automatic_sliding",
+          "automatic_swing",
+          "powered_button",
+          "manual_swing",
+          "manual_sliding",
+          "revolving",
+          "no_door"
+        ]
+      },
+      "ProfileSettings": {
+        "type": "object",
+        "properties": {
+          "R01": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R02": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R03": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R04": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R05": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R06": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R07": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R08": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R09": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R10": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R11": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R12": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R13": {
+            "$ref": "#/components/schemas/Importance"
+          },
+          "R14": {
+            "$ref": "#/components/schemas/Importance"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Importance": {
+        "type": "string",
+        "enum": [
+          "critical",
+          "important",
+          "preferred",
+          "off"
+        ]
+      },
+      "ConnectionEvidenceList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConnectionEvidence"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "ConnectionEvidence": {
+        "type": "object",
+        "properties": {
+          "observationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "connectionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "featureType": {
+            "type": "string",
+            "enum": [
+              "passage",
+              "passage_narrowing",
+              "door",
+              "ramp",
+              "stairs",
+              "step",
+              "threshold",
+              "surface",
+              "elevator",
+              "platform_lift",
+              "obstruction"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "nullable": true
+            }
+          },
+          "publicationState": {
+            "type": "string",
+            "enum": [
+              "private",
+              "published"
+            ]
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "measurements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Measurement"
+            }
+          }
+        },
+        "required": [
+          "observationId",
+          "connectionId",
+          "featureType",
+          "attributes",
+          "publicationState",
+          "observedAt",
+          "measurements"
+        ]
+      },
+      "Measurement": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "observationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quantity": {
+            "$ref": "#/components/schemas/MeasurementQuantity"
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/MeasurementUnit"
+          },
+          "method": {
+            "$ref": "#/components/schemas/MeasurementMethod"
+          },
+          "uncertainty": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0
+          },
+          "measuredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "usedForResults": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "observationId",
+          "quantity",
+          "value",
+          "unit",
+          "method",
+          "uncertainty",
+          "measuredAt",
+          "usedForResults"
+        ]
+      },
+      "MeasurementQuantity": {
+        "type": "string",
+        "enum": [
+          "clear_width",
+          "slope",
+          "step_height",
+          "step_count",
+          "threshold_height",
+          "turning_diameter",
+          "ramp_length"
+        ]
+      },
+      "MeasurementUnit": {
+        "type": "string",
+        "enum": [
+          "cm",
+          "mm",
+          "percent",
+          "degrees",
+          "count"
+        ]
+      },
+      "MeasurementMethod": {
+        "type": "string",
+        "enum": [
+          "tape_measure",
+          "laser_measure",
+          "digital_level",
+          "inclinometer_app",
+          "ar_measure_lidar",
+          "ar_measure",
+          "visual_estimate",
+          "venue_declared"
+        ]
+      },
+      "AddConnectionEvidenceRequest": {
+        "type": "object",
+        "properties": {
+          "featureType": {
+            "type": "string",
+            "enum": [
+              "passage",
+              "passage_narrowing",
+              "door",
+              "ramp",
+              "stairs",
+              "step",
+              "threshold",
+              "surface",
+              "elevator",
+              "platform_lift",
+              "obstruction"
+            ]
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ObservationAttributes"
+          },
+          "measurement": {
+            "$ref": "#/components/schemas/CreateMeasurementRequest"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "featureType"
+        ],
+        "additionalProperties": false
+      },
+      "ObservationAttributes": {
+        "type": "object",
+        "properties": {
+          "visibleStepCount": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 60
+          },
+          "allStepsVisible": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "handrailLeft": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "present",
+              "absent",
+              "not_visible",
+              null
+            ]
+          },
+          "handrailRight": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "present",
+              "absent",
+              "not_visible",
+              null
+            ]
+          },
+          "sides": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "left",
+              "right",
+              "both",
+              "unclear",
+              null
+            ]
+          },
+          "doorOperation": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "automatic_sliding",
+              "automatic_swing",
+              "powered_button",
+              "manual_swing",
+              "manual_sliding",
+              "revolving",
+              "unclear",
+              null
+            ]
+          },
+          "condition": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "firm_even",
+              "uneven",
+              "loose",
+              "damaged",
+              "wet",
+              "unclear",
+              null
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "bin",
+              "furniture",
+              "vehicle",
+              "construction",
+              "goods",
+              "other",
+              null
+            ]
+          },
+          "blocksPassage": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "fully",
+              "partially",
+              "unclear",
+              null
+            ]
+          },
+          "stepFreeRoute": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "yes",
+              "no",
+              null
+            ]
+          },
+          "via": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "level",
+              "ramp",
+              "platform_lift",
+              "elevator",
+              null
+            ]
+          },
+          "status": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "operational",
+              "out_of_service",
+              null
+            ]
+          },
+          "designated": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "yes",
+              null
+            ]
+          },
+          "clear": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "yes",
+              null
+            ]
+          },
+          "levelCount": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "accessibleRestroomAbsent": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "seatingAbsent": {
+            "type": "boolean",
+            "nullable": true
+          }
+        }
+      },
+      "CreateMeasurementRequest": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "$ref": "#/components/schemas/MeasurementQuantity"
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "unit": {
+            "$ref": "#/components/schemas/MeasurementUnit"
+          },
+          "method": {
+            "$ref": "#/components/schemas/MeasurementMethod"
+          },
+          "uncertainty": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "measuredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deviceModel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "quantity",
+          "value",
+          "unit",
+          "method"
+        ]
+      },
+      "ReportList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BarrierReport"
+            }
+          },
+          "revision": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "items",
+          "revision",
+          "asOf"
+        ]
+      },
+      "BarrierReport": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "checkpointId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "connectionId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "category": {
+            "$ref": "#/components/schemas/ReportCategory"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ReportState"
+          },
+          "isTest": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "reportedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "confirmedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "resolvedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "recheckAfter": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "corroborations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reportedByMe": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "placeId",
+          "checkpointId",
+          "connectionId",
+          "category",
+          "state",
+          "isTest",
+          "note",
+          "reportedAt",
+          "confirmedAt",
+          "resolvedAt",
+          "recheckAfter",
+          "updatedAt",
+          "corroborations",
+          "reportedByMe"
+        ]
+      },
+      "ReportCategory": {
+        "type": "string",
+        "enum": [
+          "elevator_out_of_service",
+          "blocked_path",
+          "closed_entrance",
+          "closed_door",
+          "temporary_obstruction",
+          "construction",
+          "surface_hazard",
+          "other"
+        ]
+      },
+      "ReportState": {
+        "type": "string",
+        "enum": [
+          "reported",
+          "confirmed",
+          "stale",
+          "resolved",
+          "rejected"
+        ]
+      },
+      "CreateReportResponse": {
+        "type": "object",
+        "properties": {
+          "report": {
+            "$ref": "#/components/schemas/BarrierReport"
+          },
+          "duplicate": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "report",
+          "duplicate"
+        ]
+      },
+      "CreateReportRequest": {
+        "type": "object",
+        "properties": {
+          "checkpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "connectionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "$ref": "#/components/schemas/ReportCategory"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "isTest": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "ReviewReportRequest": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "confirm",
+              "resolve",
+              "reject"
+            ]
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
       },
       "LiveAnalysisResponse": {
         "type": "object",
@@ -2475,161 +4066,6 @@
           "yawDeg",
           "pitchDeg"
         ]
-      },
-      "ObservationAttributes": {
-        "type": "object",
-        "properties": {
-          "visibleStepCount": {
-            "type": "integer",
-            "nullable": true,
-            "minimum": 1,
-            "maximum": 60
-          },
-          "allStepsVisible": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "handrailLeft": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "present",
-              "absent",
-              "not_visible",
-              null
-            ]
-          },
-          "handrailRight": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "present",
-              "absent",
-              "not_visible",
-              null
-            ]
-          },
-          "sides": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "left",
-              "right",
-              "both",
-              "unclear",
-              null
-            ]
-          },
-          "doorOperation": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "automatic_sliding",
-              "automatic_swing",
-              "powered_button",
-              "manual_swing",
-              "manual_sliding",
-              "revolving",
-              "unclear",
-              null
-            ]
-          },
-          "condition": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "firm_even",
-              "uneven",
-              "loose",
-              "damaged",
-              "wet",
-              "unclear",
-              null
-            ]
-          },
-          "kind": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "bin",
-              "furniture",
-              "vehicle",
-              "construction",
-              "goods",
-              "other",
-              null
-            ]
-          },
-          "blocksPassage": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "fully",
-              "partially",
-              "unclear",
-              null
-            ]
-          },
-          "stepFreeRoute": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "yes",
-              "no",
-              null
-            ]
-          },
-          "via": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "level",
-              "ramp",
-              "platform_lift",
-              "elevator",
-              null
-            ]
-          },
-          "status": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "operational",
-              "out_of_service",
-              null
-            ]
-          },
-          "designated": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "yes",
-              null
-            ]
-          },
-          "clear": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "yes",
-              null
-            ]
-          },
-          "levelCount": {
-            "type": "integer",
-            "nullable": true,
-            "minimum": 1,
-            "maximum": 200
-          },
-          "accessibleRestroomAbsent": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "seatingAbsent": {
-            "type": "boolean",
-            "nullable": true
-          }
-        }
       },
       "TourLink": {
         "type": "object",
@@ -3531,133 +4967,6 @@
           "wgs84"
         ]
       },
-      "Measurement": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "observationId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "quantity": {
-            "$ref": "#/components/schemas/MeasurementQuantity"
-          },
-          "value": {
-            "type": "number"
-          },
-          "unit": {
-            "$ref": "#/components/schemas/MeasurementUnit"
-          },
-          "method": {
-            "$ref": "#/components/schemas/MeasurementMethod"
-          },
-          "uncertainty": {
-            "type": "number",
-            "nullable": true,
-            "minimum": 0
-          },
-          "measuredAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "usedForResults": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "id",
-          "observationId",
-          "quantity",
-          "value",
-          "unit",
-          "method",
-          "uncertainty",
-          "measuredAt",
-          "usedForResults"
-        ]
-      },
-      "MeasurementQuantity": {
-        "type": "string",
-        "enum": [
-          "clear_width",
-          "slope",
-          "step_height",
-          "step_count",
-          "threshold_height",
-          "turning_diameter",
-          "ramp_length"
-        ]
-      },
-      "MeasurementUnit": {
-        "type": "string",
-        "enum": [
-          "cm",
-          "mm",
-          "percent",
-          "degrees",
-          "count"
-        ]
-      },
-      "MeasurementMethod": {
-        "type": "string",
-        "enum": [
-          "tape_measure",
-          "laser_measure",
-          "digital_level",
-          "inclinometer_app",
-          "ar_measure_lidar",
-          "ar_measure",
-          "visual_estimate",
-          "venue_declared"
-        ]
-      },
-      "CreateMeasurementRequest": {
-        "type": "object",
-        "properties": {
-          "quantity": {
-            "$ref": "#/components/schemas/MeasurementQuantity"
-          },
-          "value": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 100000
-          },
-          "unit": {
-            "$ref": "#/components/schemas/MeasurementUnit"
-          },
-          "method": {
-            "$ref": "#/components/schemas/MeasurementMethod"
-          },
-          "uncertainty": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 10000
-          },
-          "measuredAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "deviceModel": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 64
-          },
-          "note": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 500
-          }
-        },
-        "required": [
-          "quantity",
-          "value",
-          "unit",
-          "method"
-        ]
-      },
       "VerificationRecorded": {
         "type": "object",
         "properties": {
@@ -3957,25 +5266,6 @@
           "defaultLabel"
         ]
       },
-      "RequirementId": {
-        "type": "string",
-        "enum": [
-          "R01",
-          "R02",
-          "R03",
-          "R04",
-          "R05",
-          "R06",
-          "R07",
-          "R08",
-          "R09",
-          "R10",
-          "R11",
-          "R12",
-          "R13",
-          "R14"
-        ]
-      },
       "ProfileParameterKey": {
         "type": "string",
         "enum": [
@@ -4114,27 +5404,6 @@
           "defaultLabel",
           "settings",
           "parameters"
-        ]
-      },
-      "Importance": {
-        "type": "string",
-        "enum": [
-          "critical",
-          "important",
-          "preferred",
-          "off"
-        ]
-      },
-      "ProfileDoorOperation": {
-        "type": "string",
-        "enum": [
-          "automatic_sliding",
-          "automatic_swing",
-          "powered_button",
-          "manual_swing",
-          "manual_sliding",
-          "revolving",
-          "no_door"
         ]
       },
       "CatalogFeatureType": {
@@ -4507,134 +5776,6 @@
           "maxLon",
           "maxLat"
         ]
-      },
-      "NeedsProfile": {
-        "type": "object",
-        "properties": {
-          "schemaVersion": {
-            "type": "string",
-            "enum": [
-              "1.0"
-            ]
-          },
-          "catalogVersion": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 32
-          },
-          "templateKey": {
-            "type": "string",
-            "nullable": true,
-            "maxLength": 64
-          },
-          "parameters": {
-            "$ref": "#/components/schemas/ProfileParameters"
-          },
-          "settings": {
-            "$ref": "#/components/schemas/ProfileSettings"
-          }
-        },
-        "required": [
-          "catalogVersion",
-          "parameters",
-          "settings"
-        ],
-        "additionalProperties": false
-      },
-      "ProfileParameters": {
-        "type": "object",
-        "properties": {
-          "maxSteps": {
-            "type": "integer",
-            "nullable": true,
-            "minimum": 0,
-            "maximum": 50
-          },
-          "aidClearWidthCm": {
-            "type": "number",
-            "nullable": true,
-            "minimum": 1,
-            "maximum": 300
-          },
-          "maxRampSlopePercent": {
-            "type": "number",
-            "nullable": true,
-            "minimum": 0.1,
-            "maximum": 100
-          },
-          "handrailSides": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "any",
-              "both",
-              null
-            ]
-          },
-          "acceptedEntryDoorOperations": {
-            "type": "array",
-            "nullable": true,
-            "items": {
-              "$ref": "#/components/schemas/ProfileDoorOperation"
-            },
-            "maxItems": 7
-          },
-          "turningDiameterCm": {
-            "type": "number",
-            "nullable": true,
-            "minimum": 1,
-            "maximum": 500
-          }
-        },
-        "additionalProperties": false
-      },
-      "ProfileSettings": {
-        "type": "object",
-        "properties": {
-          "R01": {
-            "$ref": "#/components/schemas/Importance"
-          },
-          "R02": {
-            "$ref": "#/components/schemas/Importance"
-          },
-          "R03": {
-            "$ref": "#/components/schemas/Importance"
-          },
-          "R04": {
-            "$ref": "#/components/schemas/Importance"
-          },
-          "R05": {
-            "$ref": "#/components/schemas/Importance"
-          },
-          "R06": {
-            "$ref": "#/components/schemas/Importance"
-          },
-          "R07": {
-            "$ref": "#/components/schemas/Importance"
-          },
-          "R08": {
-            "$ref": "#/components/schemas/Importance"
-          },
-          "R09": {
-            "$ref": "#/components/schemas/Importance"
-          },
-          "R10": {
-            "$ref": "#/components/schemas/Importance"
-          },
-          "R11": {
-            "$ref": "#/components/schemas/Importance"
-          },
-          "R12": {
-            "$ref": "#/components/schemas/Importance"
-          },
-          "R13": {
-            "$ref": "#/components/schemas/Importance"
-          },
-          "R14": {
-            "$ref": "#/components/schemas/Importance"
-          }
-        },
-        "additionalProperties": false
       },
       "EvaluateSuitabilityResponse": {
         "type": "object",
@@ -6545,6 +7686,900 @@
           },
           "404": {
             "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{placeId}/graph": {
+      "get": {
+        "tags": [
+          "indoor"
+        ],
+        "summary": "Newest published graph version of a place (schematic: no venue coordinates). 404 when none is published.",
+        "operationId": "getPlaceGraph",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published graph",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndoorGraph"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{placeId}/graph/versions": {
+      "get": {
+        "tags": [
+          "indoor"
+        ],
+        "summary": "Published graph versions, newest first.",
+        "operationId": "listGraphVersions",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphVersionList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{placeId}/graph/publish": {
+      "post": {
+        "tags": [
+          "indoor"
+        ],
+        "summary": "Contributor: snapshot the current checkpoints and connections as a new immutable version (or restore an earlier one) and publish pending connection evidence, in one transaction.",
+        "operationId": "publishGraph",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishGraphRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Published",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphVersionSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{placeId}/routes": {
+      "post": {
+        "tags": [
+          "indoor"
+        ],
+        "summary": "Deterministic profile-aware route over the newest published graph, current published evidence and current reports. Unknown conditions are never treated as passable. The profile is not stored or logged.",
+        "operationId": "planRoute",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRouteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Route assessment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{placeId}/connections/{connectionId}/evidence": {
+      "get": {
+        "tags": [
+          "indoor"
+        ],
+        "summary": "Evidence recorded on a connection (published; contributors also see drafts).",
+        "operationId": "listConnectionEvidence",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "connectionId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Evidence",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionEvidenceList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "indoor"
+        ],
+        "summary": "Contributor: record a human-confirmed observation (and optional measurement) on a connection. Stays private until the next graph publication.",
+        "operationId": "addConnectionEvidence",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "connectionId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddConnectionEvidenceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionEvidence"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{placeId}/reports": {
+      "get": {
+        "tags": [
+          "indoor"
+        ],
+        "summary": "Current temporary barrier reports of a place (open, stale; optionally recently closed). Poll and compare `revision`.",
+        "operationId": "listPlaceReports",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "required": false,
+            "name": "includeClosed",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reports",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "indoor"
+        ],
+        "summary": "Report a temporary barrier on a checkpoint or connection. Unconfirmed until a contributor confirms it; an open report of the same kind on the same spot is corroborated instead.",
+        "operationId": "createPlaceReport",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "placeId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created or corroborated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateReportResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/reports/{reportId}/review": {
+      "post": {
+        "tags": [
+          "indoor"
+        ],
+        "summary": "Contributor: confirm, resolve or reject a report.",
+        "operationId": "reviewReport",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "reportId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewReportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BarrierReport"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
             "content": {
               "application/problem+json": {
                 "schema": {
