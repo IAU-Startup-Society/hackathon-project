@@ -12,7 +12,7 @@ struct RootTabView: View {
 
     var body: some View {
         TabView(selection: $selection) {
-            ExploreView(area: configuration.exploreArea)
+            ExploreTab(dataSource: dataSource, onManageProfiles: { selection = .me })
                 .tabItem { Label("Explore", systemImage: "map") }
                 .tag(Tab.explore)
             LensTab()

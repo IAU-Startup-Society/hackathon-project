@@ -160,6 +160,17 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "PlaceFeatureTests"
+               BuildableName = "PlaceFeatureTests"
+               BlueprintName = "PlaceFeatureTests"
+               ReferencedContainer = "container:AccessLensKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "LensFeatureTests"
                BuildableName = "LensFeatureTests"
                BlueprintName = "LensFeatureTests"

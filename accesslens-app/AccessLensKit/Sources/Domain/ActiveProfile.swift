@@ -17,6 +17,6 @@ extension ActiveProfileProvider {
 /// Provider with no profile: the default for previews and before the app injects its own.
 @MainActor
 public final class NoActiveProfile: ActiveProfileProvider {
-    public init() {}
+    public nonisolated init() {}
     public var activeProfile: StoredProfile? { nil }
 }

@@ -19,8 +19,12 @@ final class AccessLensUITests: XCTestCase {
         XCTAssertTrue(tabBar.buttons["Me"].exists)
 
         // Pre-contract shell runs on fixtures, which must carry the "Demo fixture" label.
-        XCTAssertTrue(app.staticTexts["FX-01 Demo fixture building"].waitForExistence(timeout: 10))
-        let row = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "FX-01")).firstMatch
+        // Phase 03: Explore opens on the map; the List view shows the same places as rows.
+        let listMode = app.segmentedControls["explore.mode"].buttons["List"]
+        XCTAssertTrue(listMode.waitForExistence(timeout: 10))
+        listMode.tap()
+        let row = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "FX-01")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
         XCTAssertTrue(row.label.contains("Demo fixture"), "row label: \(row.label)")
         try audit(app)
 

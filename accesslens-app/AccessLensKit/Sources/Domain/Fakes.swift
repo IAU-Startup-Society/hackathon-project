@@ -85,7 +85,12 @@ public enum FixtureData {
                     type: .entrance, name: "Main entrance", isPrimaryEntrance: true, isFixture: true
                 ),
             ],
-            isFixture: true
+            isFixture: true,
+            facts: FixtureSuitability.facts,
+            sources: FixtureSuitability.sources,
+            factsAsOf: FixtureSuitability.asOf,
+            hasTour: false,
+            evidence: EvidenceSummary(publishedObservations: 3, checkpointsWithEvidence: 2)
         ),
     ]
 }

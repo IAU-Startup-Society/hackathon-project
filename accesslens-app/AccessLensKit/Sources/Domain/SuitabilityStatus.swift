@@ -36,9 +36,12 @@ public struct SuitabilitySummary: Codable, Hashable, Sendable {
 
     public var status: SuitabilityStatus
     public var coverage: Coverage?
+    /// The one most important reason (08 §10, §14 E14); nil when every applicable need is satisfied.
+    public var lead: SuitabilityLead?
 
-    public init(status: SuitabilityStatus, coverage: Coverage? = nil) {
+    public init(status: SuitabilityStatus, coverage: Coverage? = nil, lead: SuitabilityLead? = nil) {
         self.status = status
         self.coverage = coverage
+        self.lead = lead
     }
 }

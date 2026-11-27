@@ -106,10 +106,18 @@ public struct PlaceDetail: Codable, Hashable, Sendable, Identifiable {
     public var checkpoints: [Checkpoint]
     public var lastUpdatedAt: Date?
     public var isFixture: Bool
+    // Phase 03 (07 §4.3 as built): general facts, their sources and evidence counts. Optional for older payloads.
+    public var facts: [PlaceFact]?
+    public var sources: PlaceSources?
+    public var factsAsOf: Date?
+    public var hasTour: Bool?
+    public var evidence: EvidenceSummary?
 
     public init(
         id: UUID, name: String, category: PlaceCategory, location: Coordinate,
-        floors: [Floor] = [], checkpoints: [Checkpoint] = [], lastUpdatedAt: Date? = nil, isFixture: Bool
+        floors: [Floor] = [], checkpoints: [Checkpoint] = [], lastUpdatedAt: Date? = nil, isFixture: Bool,
+        facts: [PlaceFact]? = nil, sources: PlaceSources? = nil, factsAsOf: Date? = nil,
+        hasTour: Bool? = nil, evidence: EvidenceSummary? = nil
     ) {
         self.id = id
         self.name = name
@@ -119,5 +127,10 @@ public struct PlaceDetail: Codable, Hashable, Sendable, Identifiable {
         self.checkpoints = checkpoints
         self.lastUpdatedAt = lastUpdatedAt
         self.isFixture = isFixture
+        self.facts = facts
+        self.sources = sources
+        self.factsAsOf = factsAsOf
+        self.hasTour = hasTour
+        self.evidence = evidence
     }
 }

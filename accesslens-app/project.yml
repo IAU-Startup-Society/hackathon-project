@@ -110,6 +110,7 @@ schemes:
         - package: AccessLensKit/ExploreFeatureTests
         - package: AccessLensKit/TourFeatureTests
         - package: AccessLensKit/ProfileFeatureTests
+        - package: AccessLensKit/PlaceFeatureTests
         - package: AccessLensKit/LensFeatureTests
         - package: AccessLensKit/CaptureFeatureTests
     profile:

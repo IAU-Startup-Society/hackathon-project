@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+      "name": "Demo fixture · Fixture Hall (FX-01)",
+      "category": "education",
+      "location": {
+        "lat": 40.85,
+        "lon": 28.85
+      },
+      "evidence": {
+        "publishedObservations": 8,
+        "checkpointsWithEvidence": 3,
+        "lastObservedAt": "2026-11-27T17:53:35.047Z"
+      },
+      "hasTour": true,
+      "isFixture": true,
+      "suitability": {
+        "status": "CANNOT_CONFIRM",
+        "coverage": {
+          "known": 5,
+          "applicable": 11
+        },
+        "lead": {
+          "requirementId": "R03",
+          "state": "unknown",
+          "reason": "NO_MEASUREMENT"
+        }
+      }
+    },
+    {
+      "id": "53a2e98a-904e-8936-8ce6-27fb669542fa",
+      "name": "İAÜ Florya Kampüsü — T Blok",
+      "category": "education",
+      "location": {
+        "lat": 40.989583,
+        "lon": 28.796667
+      },
+      "evidence": {
+        "publishedObservations": 0,
+        "checkpointsWithEvidence": 0,
+        "lastObservedAt": null
+      },
+      "hasTour": false,
+      "isFixture": false,
+      "suitability": {
+        "status": "NO_DATA",
+        "coverage": {
+          "known": 0,
+          "applicable": 11
+        },
+        "lead": {
+          "requirementId": "R01",
+          "state": "unknown",
+          "reason": "NO_EVIDENCE"
+        }
+      }
+    }
+  ],
+  "truncated": false,
+  "asOf": "2026-11-27T18:20:07.693Z",
+  "engineVersion": "1.0.0",
+  "catalogVersion": "2026.11-1"
+}

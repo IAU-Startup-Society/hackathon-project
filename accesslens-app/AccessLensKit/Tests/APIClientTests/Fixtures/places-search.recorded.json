@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "id": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+      "name": "Demo fixture · Fixture Hall (FX-01)",
+      "category": "education",
+      "location": {
+        "lat": 40.85,
+        "lon": 28.85
+      },
+      "evidence": {
+        "publishedObservations": 8,
+        "checkpointsWithEvidence": 3,
+        "lastObservedAt": "2026-11-27T17:53:35.047Z"
+      },
+      "hasTour": true,
+      "isFixture": true
+    }
+  ],
+  "truncated": false
+}

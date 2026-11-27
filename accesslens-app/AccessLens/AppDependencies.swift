@@ -12,6 +12,7 @@ final class AppDependencies {
     let placesService: any PlacesService
     let authService: any AuthService
     let toursService: any ToursService
+    let suitabilityService: any SuitabilityService
     let lensService: any LensService
     let captureService: any CaptureService
     let dataSource: DataSource
@@ -33,6 +34,7 @@ final class AppDependencies {
             authService = live.auth
             toursService = LiveServices.makeToursService(environment: APIEnvironment(baseURL: url), sharingClientOf: live.places)
                 ?? FakeToursService()
+            suitabilityService = LiveServices.makeSuitabilityService(sharingClientOf: live.places) ?? FakeSuitabilityService()
             let lens = LiveServices.makeLensServices(environment: APIEnvironment(baseURL: url), sharingSessionOf: live.auth)
             lensService = lens?.lens ?? FakeLensService()
             captureService = lens?.capture ?? FakeCaptureService()
@@ -42,15 +44,23 @@ final class AppDependencies {
             placesService = FakePlacesService()
             authService = FakeAuthService()
             toursService = FakeToursService()
+            suitabilityService = FakeSuitabilityService()
             lensService = FakeLensService()
             captureService = FakeCaptureService()
             dataSource = .fixtures
         }
     }
 
-    /// Profiles file under Application Support; UI tests pass `-ALInMemoryProfiles YES` (Debug only) to start empty.
+    /// Profiles file under Application Support; UI tests pass `-ALInMemoryProfiles YES` (Debug only) to start empty,
+    /// or `-ALSeedProfiles YES` for two sample profiles.
     private static func makeProfileStore() -> any ProfileStore {
         #if DEBUG
+        if UserDefaults.standard.bool(forKey: "ALSeedProfiles") {
+            // UI tests: two labelled sample profiles, "Me" (manual wheelchair) active and "Dad" (walker).
+            let me = StoredProfile(name: "Me", body: ProfileTemplate.template(.manualWheelchair).makeBody())
+            let dad = StoredProfile(name: "Dad", body: ProfileTemplate.template(.walkerRollator).makeBody())
+            return InMemoryProfileStore(profiles: [me, dad], activeProfileID: me.id)
+        }
         if UserDefaults.standard.bool(forKey: "ALInMemoryProfiles") { return InMemoryProfileStore() }
         #endif
         guard let url = try? FileProfileStore.defaultFileURL() else { return InMemoryProfileStore() }

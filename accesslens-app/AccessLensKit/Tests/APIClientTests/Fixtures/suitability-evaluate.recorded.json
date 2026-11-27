@@ -1,0 +1,333 @@
+{
+  "results": [
+    {
+      "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+      "isFixture": true,
+      "status": "CANNOT_CONFIRM",
+      "engineVersion": "1.0.0",
+      "catalogVersion": "2026.11-1",
+      "asOf": "2026-11-27T18:20:07.709Z",
+      "chosenEntrance": {
+        "checkpointId": "0af8d124-263e-8cc0-ac90-f8b496d62ac2",
+        "name": "E1 Main entrance (north)"
+      },
+      "coverage": {
+        "known": 5,
+        "applicable": 11,
+        "weighted": 0.4615
+      },
+      "results": [
+        {
+          "requirementId": "R03",
+          "importance": "critical",
+          "state": "unknown",
+          "reason": "NO_MEASUREMENT",
+          "checkpointId": "0af8d124-263e-8cc0-ac90-f8b496d62ac2",
+          "facts": [
+            {
+              "key": "step_free_via",
+              "value": "ramp",
+              "tier": 2
+            }
+          ],
+          "evidence": [
+            {
+              "observationId": "01a21e23-8326-7ca0-b181-a46b97db9c4c",
+              "measurementId": null,
+              "observedAt": "2026-11-27T17:52:53.542Z",
+              "tier": 2
+            },
+            {
+              "observationId": "01a21e24-250c-7a21-bf6a-fecc05ab76bf",
+              "measurementId": null,
+              "observedAt": "2026-11-27T17:53:34.988Z",
+              "tier": 2
+            }
+          ],
+          "notes": [],
+          "message": {
+            "key": "R03.NO_MEASUREMENT",
+            "args": {
+              "limit": 8.33,
+              "checkpoint": "E1 Main entrance (north)"
+            }
+          }
+        },
+        {
+          "requirementId": "R04",
+          "importance": "critical",
+          "state": "unknown",
+          "reason": "NO_MEASUREMENT",
+          "checkpointId": "0af8d124-263e-8cc0-ac90-f8b496d62ac2",
+          "facts": [],
+          "evidence": [],
+          "notes": [],
+          "message": {
+            "key": "R04.NO_MEASUREMENT",
+            "args": {
+              "limit": 80,
+              "checkpoint": "E1 Main entrance (north)"
+            }
+          }
+        },
+        {
+          "requirementId": "R01",
+          "importance": "critical",
+          "state": "satisfied",
+          "reason": "STEP_FREE_ROUTE",
+          "checkpointId": "0af8d124-263e-8cc0-ac90-f8b496d62ac2",
+          "facts": [
+            {
+              "key": "step_free_route",
+              "value": "yes",
+              "tier": 2
+            },
+            {
+              "key": "step_free_via",
+              "value": "ramp",
+              "tier": 2
+            }
+          ],
+          "evidence": [
+            {
+              "observationId": "01a21e23-8326-7ca0-b181-a46b97db9c4c",
+              "measurementId": null,
+              "observedAt": "2026-11-27T17:52:53.542Z",
+              "tier": 2
+            },
+            {
+              "observationId": "01a21e24-250c-7a21-bf6a-fecc05ab76bf",
+              "measurementId": null,
+              "observedAt": "2026-11-27T17:53:34.988Z",
+              "tier": 2
+            }
+          ],
+          "notes": [],
+          "message": {
+            "key": "R01.STEP_FREE_ROUTE",
+            "args": {
+              "checkpoint": "E1 Main entrance (north)",
+              "maxSteps": 0
+            }
+          }
+        },
+        {
+          "requirementId": "R05",
+          "importance": "critical",
+          "state": "satisfied",
+          "reason": "DOOR_OPERATION_ACCEPTED",
+          "checkpointId": "0af8d124-263e-8cc0-ac90-f8b496d62ac2",
+          "facts": [
+            {
+              "key": "door.operation",
+              "value": "automatic_sliding",
+              "tier": 2
+            }
+          ],
+          "evidence": [
+            {
+              "observationId": "01a21e23-833c-7b38-aeff-1501210b5505",
+              "measurementId": null,
+              "observedAt": "2026-11-27T17:52:53.564Z",
+              "tier": 2
+            },
+            {
+              "observationId": "01a21e24-251c-765a-a2a6-b7a2e2752305",
+              "measurementId": null,
+              "observedAt": "2026-11-27T17:53:35.004Z",
+              "tier": 2
+            }
+          ],
+          "notes": [],
+          "message": {
+            "key": "R05.DOOR_OPERATION_ACCEPTED",
+            "args": {
+              "checkpoint": "E1 Main entrance (north)",
+              "operation": "automatic_sliding"
+            }
+          }
+        },
+        {
+          "requirementId": "R06",
+          "importance": "critical",
+          "state": "satisfied",
+          "reason": "ELEVATOR_IN_SERVICE",
+          "checkpointId": "0f1e17ee-c8c9-8a7e-8840-8b27c9a73d6d",
+          "facts": [
+            {
+              "key": "elevator.status",
+              "value": "operational",
+              "tier": 2
+            },
+            {
+              "key": "elevator.present",
+              "value": true,
+              "tier": 2
+            }
+          ],
+          "evidence": [
+            {
+              "observationId": "01a21e23-8349-72b8-b4b0-7de59c5d25f9",
+              "measurementId": null,
+              "observedAt": "2026-11-27T17:52:53.577Z",
+              "tier": 2
+            },
+            {
+              "observationId": "01a21e24-2529-7949-a186-a34ad6a3bfce",
+              "measurementId": null,
+              "observedAt": "2026-11-27T17:53:35.017Z",
+              "tier": 2
+            }
+          ],
+          "notes": [],
+          "message": {
+            "key": "R06.ELEVATOR_IN_SERVICE",
+            "args": {
+              "checkpoint": "L1 Lobby elevator"
+            }
+          }
+        },
+        {
+          "requirementId": "R07",
+          "importance": "important",
+          "state": "unknown",
+          "reason": "NO_EVIDENCE",
+          "checkpointId": null,
+          "facts": [],
+          "evidence": [],
+          "notes": [],
+          "message": {
+            "key": "R07.NO_EVIDENCE",
+            "args": {}
+          }
+        },
+        {
+          "requirementId": "R08",
+          "importance": "important",
+          "state": "unknown",
+          "reason": "DEPENDS_ON_UNKNOWN",
+          "checkpointId": null,
+          "facts": [],
+          "evidence": [],
+          "notes": [],
+          "message": {
+            "key": "R08.DEPENDS_ON_UNKNOWN",
+            "args": {}
+          }
+        },
+        {
+          "requirementId": "R09",
+          "importance": "important",
+          "state": "unknown",
+          "reason": "PARTIAL_ROUTE_COVERAGE",
+          "checkpointId": "ca648c19-d16b-88ba-a1c2-4ebba838640b",
+          "facts": [],
+          "evidence": [],
+          "notes": [],
+          "message": {
+            "key": "R09.PARTIAL_ROUTE_COVERAGE",
+            "args": {
+              "limit": 80,
+              "checkpoint": "C1 Ground-floor corridor"
+            }
+          }
+        },
+        {
+          "requirementId": "R10",
+          "importance": "important",
+          "state": "unknown",
+          "reason": "NO_RECENT_CHECK",
+          "checkpointId": null,
+          "facts": [],
+          "evidence": [],
+          "notes": [],
+          "message": {
+            "key": "R10.NO_RECENT_CHECK",
+            "args": {}
+          }
+        },
+        {
+          "requirementId": "R12",
+          "importance": "important",
+          "state": "satisfied",
+          "reason": "SURFACE_CONFIRMED",
+          "checkpointId": "ca648c19-d16b-88ba-a1c2-4ebba838640b",
+          "facts": [
+            {
+              "key": "surface.condition",
+              "value": "firm_even",
+              "tier": 2
+            }
+          ],
+          "evidence": [
+            {
+              "observationId": "01a21e23-8393-7ff9-9dfd-533b96859126",
+              "measurementId": null,
+              "observedAt": "2026-11-27T17:52:53.651Z",
+              "tier": 2
+            },
+            {
+              "observationId": "01a21e24-2547-72cc-8469-796d3877eb83",
+              "measurementId": null,
+              "observedAt": "2026-11-27T17:53:35.047Z",
+              "tier": 2
+            }
+          ],
+          "notes": [],
+          "message": {
+            "key": "R12.SURFACE_CONFIRMED",
+            "args": {
+              "checkpoint": "C1 Ground-floor corridor",
+              "condition": "firm_even"
+            }
+          }
+        },
+        {
+          "requirementId": "R13",
+          "importance": "preferred",
+          "state": "satisfied",
+          "reason": "DOOR_OPERATION_ACCEPTED",
+          "checkpointId": "0af8d124-263e-8cc0-ac90-f8b496d62ac2",
+          "facts": [
+            {
+              "key": "door.operation",
+              "value": "automatic_sliding",
+              "tier": 2
+            }
+          ],
+          "evidence": [
+            {
+              "observationId": "01a21e23-833c-7b38-aeff-1501210b5505",
+              "measurementId": null,
+              "observedAt": "2026-11-27T17:52:53.564Z",
+              "tier": 2
+            },
+            {
+              "observationId": "01a21e24-251c-765a-a2a6-b7a2e2752305",
+              "measurementId": null,
+              "observedAt": "2026-11-27T17:53:35.004Z",
+              "tier": 2
+            }
+          ],
+          "notes": [],
+          "message": {
+            "key": "R13.DOOR_OPERATION_ACCEPTED",
+            "args": {
+              "checkpoint": "E1 Main entrance (north)",
+              "operation": "automatic_sliding"
+            }
+          }
+        }
+      ],
+      "otherEntrances": [
+        {
+          "checkpointId": "3c3c610a-51be-8665-a8d0-c7a23edbee0b",
+          "name": "E2 Side entrance (east)",
+          "failing": []
+        }
+      ],
+      "inactiveRequirements": []
+    }
+  ],
+  "notFound": []
+}

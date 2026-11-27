@@ -29,7 +29,13 @@ enum Mapping {
             floors: dto.floors.map { Floor(id: uuid($0.id), levelIndex: $0.levelIndex, label: $0.label) },
             checkpoints: dto.checkpoints.map(checkpoint),
             lastUpdatedAt: dto.lastUpdatedAt,
-            isFixture: dto.isFixture
+            isFixture: dto.isFixture,
+            // Phase 03 additions (Mapping+Suitability.swift).
+            facts: placeFacts(dto.facts),
+            sources: placeSources(dto.sources),
+            factsAsOf: dto.factsAsOf,
+            hasTour: dto.hasTour,
+            evidence: evidence(dto.evidence)
         )
     }
 

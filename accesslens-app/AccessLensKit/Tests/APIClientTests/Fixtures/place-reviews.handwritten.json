@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "0193a1b2-0000-7000-8000-0000000f0001",
+      "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+      "authorHandle": "ramp-checker",
+      "isMine": false,
+      "visitDate": "2026-11-20",
+      "answers": {
+        "stepFreeEntry": "partly",
+        "passageQuality": 4,
+        "restroomUsable": "not_checked",
+        "restSpots": "yes",
+        "overall": null
+      },
+      "body": "Side door was easier than the main one.",
+      "language": "en",
+      "updatedAt": "2026-11-21T10:00:00.000Z"
+    },
+    {
+      "id": "0193a1b2-0000-7000-8000-0000000f0002",
+      "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+      "authorHandle": null,
+      "isMine": true,
+      "visitDate": null,
+      "answers": {
+        "stepFreeEntry": "yes",
+        "passageQuality": null,
+        "restroomUsable": "yes",
+        "restSpots": "not_checked",
+        "overall": 5
+      },
+      "body": null,
+      "language": null,
+      "updatedAt": "2026-11-22T09:30:00.000Z"
+    }
+  ],
+  "nextCursor": null,
+  "summary": {
+    "count": 2,
+    "stepFreeEntry": {
+      "yes": 1,
+      "no": 0,
+      "partly": 1
+    },
+    "restroomUsable": {
+      "yes": 1,
+      "no": 0,
+      "not_applicable": 0
+    },
+    "restSpots": {
+      "yes": 1,
+      "no": 0
+    }
+  }
+}

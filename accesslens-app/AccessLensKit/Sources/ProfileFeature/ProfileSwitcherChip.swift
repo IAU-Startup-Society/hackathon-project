@@ -51,19 +51,23 @@ public struct ProfileSwitcherChip: View {
                 } label: {
                     chipLabel(Text("For: \(active.name)", bundle: .module), systemImage: "person.crop.circle")
                 }
+                .menuStyle(.button)
+                .buttonStyle(.plain)
                 .accessibilityLabel(Text("For: \(active.name)", bundle: .module))
                 .accessibilityHint(Text("Switch the profile used for personal results.", bundle: .module))
             } else {
                 Button(action: onManage) {
-                    chipLabel(Text("Set your needs", bundle: .module), systemImage: "slider.horizontal.3")
+                    chipLabel(Text("Set your needs", bundle: .module), systemImage: "plus.circle.fill", prominent: true)
                 }
+                .buttonStyle(.plain)
                 .accessibilityHint(Text("Set up a needs profile for personal results.", bundle: .module))
             }
         }
         .accessibilityIdentifier("profileSwitcherChip")
     }
 
-    private func chipLabel(_ title: Text, systemImage: String) -> some View {
+    /// `prominent`: the "Set your needs" call to action, forest on lime like other accent fills (9.46:1, 04 §7.1).
+    private func chipLabel(_ title: Text, systemImage: String, prominent: Bool = false) -> some View {
         HStack(spacing: Spacing.xxs) {
             Image(systemName: systemImage).accessibilityHidden(true)
             title.lineLimit(2)
@@ -72,12 +76,12 @@ public struct ProfileSwitcherChip: View {
                 .accessibilityHidden(true)
         }
         .font(.subheadline.weight(.semibold))
-        .foregroundStyle(Color.al.ink)
+        .foregroundStyle(prominent ? Color.al.onAccent : Color.al.ink)
         .padding(.horizontal, Spacing.s)
         .padding(.vertical, Spacing.xs)
         .frame(minHeight: HitArea.minimum)
-        .background(Color.al.surface, in: Capsule())
-        .overlay(Capsule().strokeBorder(Color.al.border, lineWidth: 1))
+        .background(prominent ? Color.al.accent : Color.al.surface, in: Capsule())
+        .overlay(Capsule().strokeBorder(Color.al.border.opacity(0.6), lineWidth: 1).accessibilityHidden(true))
         .contentShape(Capsule())
     }
 }

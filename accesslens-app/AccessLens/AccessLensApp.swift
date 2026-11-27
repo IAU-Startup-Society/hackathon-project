@@ -16,6 +16,8 @@ struct AccessLensApp: App {
                 .environment(\.placesService, dependencies.placesService)
                 .environment(\.authService, dependencies.authService)
                 .environment(dependencies.profiles)
+                .environment(\.suitabilityService, dependencies.suitabilityService)
+                .environment(\.activeProfile, dependencies.profiles)
                 // First launch creates a guest session silently (phase-01 §5); failures surface in Explore.
                 .task { _ = try? await dependencies.authService.ensureSession() }
         }

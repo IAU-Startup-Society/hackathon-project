@@ -1,6 +1,46 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ Showing the last results.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Son sonuçlar gösteriliyor."
+          }
+        }
+      }
+    },
+    "%@ away": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ uzakta"
+          }
+        }
+      }
+    },
+    "%@, updated %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@ güncellendi"
+          }
+        }
+      }
+    },
+    "%@: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
     "%lld observations": {
       "localizations": {
         "en": {
@@ -33,8 +73,27 @@
             }
           }
         }
-      },
-      "comment": "Number of published observations for a place"
+      }
+    },
+    "Accessible restroom": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir tuvalet"
+          }
+        }
+      }
+    },
+    "Accessible restroom door wide enough": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir tuvalet kapısı yeterince geniş"
+          }
+        }
+      }
     },
     "Accommodation": {
       "localizations": {
@@ -42,6 +101,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Konaklama"
+          }
+        }
+      }
+    },
+    "Automatic or powered door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik veya butonla açılan kapı"
           }
         }
       }
@@ -56,12 +125,12 @@
         }
       }
     },
-    "Couldn't load places": {
+    "Clear search": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mekânlar yüklenemedi"
+            "value": "Aramayı temizle"
           }
         }
       }
@@ -76,6 +145,16 @@
         }
       }
     },
+    "Demo fixture, not real data": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo verisi, gerçek veri değil"
+          }
+        }
+      }
+    },
     "Education": {
       "localizations": {
         "tr": {
@@ -86,12 +165,42 @@
         }
       }
     },
+    "Elevator to other floors": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer katlara asansör"
+          }
+        }
+      }
+    },
+    "Entrance door wide enough": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş kapısı yeterince geniş"
+          }
+        }
+      }
+    },
     "Explore": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Keşfet"
+          }
+        }
+      }
+    },
+    "Firm, even surfaces on the main route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana güzergâhta sağlam ve düz zemin"
           }
         }
       }
@@ -116,12 +225,32 @@
         }
       }
     },
+    "Handrail on entrance steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş basamaklarında tırabzan"
+          }
+        }
+      }
+    },
     "Health": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sağlık"
+          }
+        }
+      }
+    },
+    "List": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste"
           }
         }
       }
@@ -136,6 +265,46 @@
         }
       }
     },
+    "Location off — showing campus": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konum kapalı — kampüs gösteriliyor"
+          }
+        }
+      }
+    },
+    "Map": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harita"
+          }
+        }
+      }
+    },
+    "No observations yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz gözlem yok"
+          }
+        }
+      }
+    },
+    "No places match “%@”": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” ile eşleşen mekân yok"
+          }
+        }
+      }
+    },
     "No places with info here yet": {
       "localizations": {
         "tr": {
@@ -146,12 +315,42 @@
         }
       }
     },
+    "No reported obstructions on the main route, recently checked": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana güzergâhta bildirilmiş engel yok (yakın zamanda kontrol edildi)"
+          }
+        }
+      }
+    },
+    "Not a revolving-only entrance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca döner kapılı giriş olmasın"
+          }
+        }
+      }
+    },
     "Office": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Ofis"
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aç"
           }
         }
       }
@@ -176,12 +375,102 @@
         }
       }
     },
+    "Passages wide enough on the main route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana güzergâhta geçişler yeterince geniş"
+          }
+        }
+      }
+    },
     "Place of worship": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "İbadet yeri"
+          }
+        }
+      }
+    },
+    "Ramp no steeper than my limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampa eğimi sınırımı aşmasın"
+          }
+        }
+      }
+    },
+    "Requirement not available in this app version": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu gereksinim uygulamanın bu sürümünde yok"
+          }
+        }
+      }
+    },
+    "Retry": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar dene"
+          }
+        }
+      }
+    },
+    "Search didn't work. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama yapılamadı. Tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Search places": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mekân ara"
+          }
+        }
+      }
+    },
+    "Search results": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama sonuçları"
+          }
+        }
+      }
+    },
+    "Seating to rest": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinlenmek için oturma yeri"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar"
           }
         }
       }
@@ -226,12 +515,32 @@
         }
       }
     },
+    "Steps I can manage at the entrance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girişte çıkabileceğim basamak sayısı"
+          }
+        }
+      }
+    },
     "The app isn't connected to the AccessLens service yet.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Uygulama henüz AccessLens hizmetine bağlı değil."
+          }
+        }
+      }
+    },
+    "The same places are in the List view.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı mekânlar Liste görünümünde de var."
           }
         }
       }
@@ -256,12 +565,412 @@
         }
       }
     },
+    "Turning space in the accessible restroom": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir tuvalette dönüş alanı"
+          }
+        }
+      }
+    },
+    "View": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünüm"
+          }
+        }
+      }
+    },
     "You're offline. Check your connection and try again.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Çevrimdışısınız. Bağlantınızı kontrol edip tekrar deneyin."
+          }
+        }
+      }
+    },
+    "a door you can use": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kullanabileceğiniz bir kapı"
+          }
+        }
+      }
+    },
+    "as you need it": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ihtiyacınıza uygun"
+          }
+        }
+      }
+    },
+    "checked recently": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yakın zamanda kontrol edildi"
+          }
+        }
+      }
+    },
+    "confirmed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "doğrulandı"
+          }
+        }
+      }
+    },
+    "confirmed absent": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "olmadığı doğrulandı"
+          }
+        }
+      }
+    },
+    "depends on missing information": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "eksik bilgiye bağlı"
+          }
+        }
+      }
+    },
+    "details not available": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ayrıntı yok"
+          }
+        }
+      }
+    },
+    "handrail on one side only": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tırabzan yalnızca bir tarafta"
+          }
+        }
+      }
+    },
+    "in service": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "çalışıyor"
+          }
+        }
+      }
+    },
+    "information is old": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bilgi eski"
+          }
+        }
+      }
+    },
+    "measurement method not accepted yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ölçüm yöntemi henüz kabul edilmiyor"
+          }
+        }
+      }
+    },
+    "measurements disagree": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ölçümler birbirini tutmuyor"
+          }
+        }
+      }
+    },
+    "meets your limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sınırınızı karşılıyor"
+          }
+        }
+      }
+    },
+    "more steps than your limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sınırınızdan fazla basamak"
+          }
+        }
+      }
+    },
+    "narrower than your width": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "genişliğinizden dar"
+          }
+        }
+      }
+    },
+    "needs your setting": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ayarınız gerekli"
+          }
+        }
+      }
+    },
+    "no door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kapı yok"
+          }
+        }
+      }
+    },
+    "no elevator": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asansör yok"
+          }
+        }
+      }
+    },
+    "no handrail": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tırabzan yok"
+          }
+        }
+      }
+    },
+    "no indoor route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iç güzergâh yok"
+          }
+        }
+      }
+    },
+    "no information yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "henüz bilgi yok"
+          }
+        }
+      }
+    },
+    "no ramp on the way in": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "girişte rampa yok"
+          }
+        }
+      }
+    },
+    "no route information yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "henüz güzergâh bilgisi yok"
+          }
+        }
+      }
+    },
+    "no steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "basamak yok"
+          }
+        }
+      }
+    },
+    "not a door you can use": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kullanabileceğiniz bir kapı değil"
+          }
+        }
+      }
+    },
+    "not applicable": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "geçerli değil"
+          }
+        }
+      }
+    },
+    "not checked recently": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yakın zamanda kontrol edilmedi"
+          }
+        }
+      }
+    },
+    "not measured yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "henüz ölçülmedi"
+          }
+        }
+      }
+    },
+    "obstruction reported": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "engel bildirildi"
+          }
+        }
+      }
+    },
+    "only part of the route has information": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "güzergâhın yalnızca bir kısmı için bilgi var"
+          }
+        }
+      }
+    },
+    "reported out of service": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "çalışmadığı bildirildi"
+          }
+        }
+      }
+    },
+    "reports disagree": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bildirimler birbirini tutmuyor"
+          }
+        }
+      }
+    },
+    "single level": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tek kat"
+          }
+        }
+      }
+    },
+    "steeper than your limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sınırınızdan dik"
+          }
+        }
+      }
+    },
+    "step-free way in": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "basamaksız giriş var"
+          }
+        }
+      }
+    },
+    "surface issue reported": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zemin sorunu bildirildi"
+          }
+        }
+      }
+    },
+    "too close to your limit to tell": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "karar vermek için sınırınıza çok yakın"
+          }
+        }
+      }
+    },
+    "within your limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sınırınız içinde"
           }
         }
       }
