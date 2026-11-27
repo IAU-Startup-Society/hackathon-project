@@ -10,6 +10,7 @@ final class AppDependencies {
     let configuration: AppConfiguration
     let placesService: any PlacesService
     let authService: any AuthService
+    let toursService: any ToursService
     let dataSource: DataSource
 
     init(configuration: AppConfiguration = .current) {
@@ -24,11 +25,14 @@ final class AppDependencies {
            ) {
             placesService = live.places
             authService = live.auth
+            toursService = LiveServices.makeToursService(environment: APIEnvironment(baseURL: url), sharingClientOf: live.places)
+                ?? FakeToursService()
             dataSource = .live
         } else {
             // No usable API URL (e.g. the Demo tunnel URL is not set) or UI tests: labelled demo fixtures.
             placesService = FakePlacesService()
             authService = FakeAuthService()
+            toursService = FakeToursService()
             dataSource = .fixtures
         }
     }

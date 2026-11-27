@@ -8,6 +8,8 @@ struct AccessLensApp: App {
     var body: some Scene {
         WindowGroup {
             RootTabView(configuration: dependencies.configuration, dataSource: dependencies.dataSource)
+                .fixtureTourLauncher()
+                .environment(\.toursService, dependencies.toursService)
                 .environment(\.placesService, dependencies.placesService)
                 .environment(\.authService, dependencies.authService)
                 // First launch creates a guest session silently (phase-01 §5); failures surface in Explore.

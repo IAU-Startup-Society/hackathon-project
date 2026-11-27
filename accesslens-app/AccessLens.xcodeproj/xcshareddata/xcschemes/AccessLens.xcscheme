@@ -133,6 +133,17 @@
                ReferencedContainer = "container:AccessLensKit">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "TourFeatureTests"
+               BuildableName = "TourFeatureTests"
+               BlueprintName = "TourFeatureTests"
+               ReferencedContainer = "container:AccessLensKit">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

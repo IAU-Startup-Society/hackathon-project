@@ -60,6 +60,8 @@ targets:
         product: PlaceFeature
       - package: AccessLensKit
         product: ProfileFeature
+      - package: AccessLensKit
+        product: TourFeature
   AccessLensTests:
     type: bundle.unit-test
     platform: iOS
@@ -102,6 +104,7 @@ schemes:
         - package: AccessLensKit/DesignSystemTests
         - package: AccessLensKit/APIClientTests
         - package: AccessLensKit/ExploreFeatureTests
+        - package: AccessLensKit/TourFeatureTests
     profile:
       config: Release
     analyze:
