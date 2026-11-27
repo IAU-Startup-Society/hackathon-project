@@ -174,7 +174,7 @@ Top to bottom:
 
 ### 5.11 Settings and permissions
 
-Location (status + Settings link), camera, cloud analysis consent (toggle), "Highlight what matters to me", language (follows the system), data: **Delete my unpublished scans now**, **Delete account** (Phase 06 with accounts), privacy notice, safety statement, licences and data attributions, app version.
+Location (status + Settings link), camera, cloud analysis consent (toggle), "Highlight what matters to me", language (phone language / Türkçe / English), data: **Delete my unpublished scans now**, **Delete account** (Phase 06 with accounts), privacy notice, safety statement, licences and data attributions, app version.
 
 ## 6. Status language, colour and iconography
 
@@ -241,6 +241,7 @@ The App Store's Accessibility Nutrition Labels should be completed truthfully on
 ## 9. Localization
 
 - **Initial languages: English and Turkish.** English is the development language; Turkish translations ship for every P0 screen. The pitch language follows the event (unconfirmed — see [13 §1](13-hackathon-execution.md#1-assumptions-to-confirm-at-the-start)).
+- **Language choice (founder decision 2026-11-27, [ADR-017](17-decisions-and-open-questions.md#adr-017--english-and-turkish-from-day-one)):** the app follows the phone's language by default, and Me → Language offers Türkçe / English regardless of the phone; the change applies when the app is reopened (the footer says so).
 - Xcode String Catalogs (`Localizable.xcstrings`) with pluralisation; units through `Measurement` and locale formatting (comma decimals in Turkish: "8,3 %").
 - The server sends codes and message keys, never sentences, except author-written text and report exports.
 - Catalog labels, reason codes and mitigation keys have entries in both languages before a catalog version ships.

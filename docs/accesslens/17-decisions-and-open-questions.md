@@ -108,7 +108,7 @@ On 2026-11-27 the founder accepted ADR-002, 003, 004 (Drizzle), 005 (Gemini), 00
 
 ### ADR-017 — English and Turkish from day one
 
-**Decision:** String Catalogs with English development language and Turkish for all P0 strings; codes from the API; demo language follows the event. **Reversibility:** high.
+**Decision:** String Catalogs with English development language and Turkish for all P0 strings; codes from the API; demo language follows the event. **Reversibility:** high. **Update 2026-11-27 (founder):** the app also has an in-app language choice (Me → Language: phone language / Türkçe / English), because demo phones may run in English; it sets the per-app `AppleLanguages` override (same as iOS Settings → Apps → AccessLens → Language) and applies at the next launch. See [04 §9](04-ux-and-design-system.md#9-localization).
 
 ### ADR-018 — Product and module names
 

@@ -33,6 +33,7 @@
 		CD2E973C19F796FAAD8FA78F /* LensPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 602F5FC198F3BADF46178DAB /* LensPlaceholderView.swift */; };
 		E8F529994E87712D876DC6DA /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = CB7A1149A3DD2335447C6C19 /* Localizable.xcstrings */; };
 		EB052A062495E7D567756C41 /* MeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2CBC99F5543EF56C08A0E3 /* MeView.swift */; };
+		F4D85FC701D2313CEA7804DC /* LanguageSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4527771EDDC6BE281824605 /* LanguageSetting.swift */; };
 		FCA8AC13A9156C9F55FB83E3 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66D817BC901F13BDB0847F7E /* RootTabView.swift */; };
 		FF179CEFEA28629F1A360E7C /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = CB3CC194C265F1EA9C8A9654 /* DesignSystem */; };
 /* End PBXBuildFile section */
@@ -79,6 +80,7 @@
 		EBADED8659B1694122265D08 /* ExplorePlaceUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplorePlaceUITests.swift; sourceTree = "<group>"; };
 		F0B704ED5CD5F51804200ADE /* ExploreTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreTab.swift; sourceTree = "<group>"; };
 		F20E297080D1BB1FFDE62C35 /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfiguration.swift; sourceTree = "<group>"; };
+		F4527771EDDC6BE281824605 /* LanguageSetting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSetting.swift; sourceTree = "<group>"; };
 		FA03F7766888472091C7773A /* Demo.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Demo.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -151,6 +153,7 @@
 				F0B704ED5CD5F51804200ADE /* ExploreTab.swift */,
 				11CE758F75377400D9F899F6 /* FixtureTourLauncher.swift */,
 				BFA7C314030765A2D8995F60 /* InfoPlist.xcstrings */,
+				F4527771EDDC6BE281824605 /* LanguageSetting.swift */,
 				602F5FC198F3BADF46178DAB /* LensPlaceholderView.swift */,
 				8D0ADA95228CCEC43AA53616 /* LensTab.swift */,
 				CB7A1149A3DD2335447C6C19 /* Localizable.xcstrings */,
@@ -336,6 +339,7 @@
 				A1FFFE3FD896D4FC780270BA /* AppDependencies.swift in Sources */,
 				3786A3A82C2613CBE474BAE9 /* ExploreTab.swift in Sources */,
 				B91BD1ACA8882A4ABA62783B /* FixtureTourLauncher.swift in Sources */,
+				F4D85FC701D2313CEA7804DC /* LanguageSetting.swift in Sources */,
 				CD2E973C19F796FAAD8FA78F /* LensPlaceholderView.swift in Sources */,
 				A8E68CB71B53C7C4CC8E98AB /* LensTab.swift in Sources */,
 				EB052A062495E7D567756C41 /* MeView.swift in Sources */,

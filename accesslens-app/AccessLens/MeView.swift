@@ -30,6 +30,9 @@ struct MeView: View {
 
                 // Phase 03. Placed last for now: see the hand-off note on the Me-tab audit tolerance.
                 NeedsProfilesSection()
+
+                // In-app language override (ADR-017, 2026-11-27).
+                LanguageSection()
             }
             .navigationTitle("Me")
             .scrollContentBackground(.hidden)
