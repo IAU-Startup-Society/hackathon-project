@@ -21,7 +21,7 @@ import pg from 'pg';
 import { ANALYSIS_PROVIDER, InvalidProviderOutputError, type KeyframeAnalysisProvider, ProviderUnavailableError } from '../analysis/provider.js';
 import { GeminiAnalysisProvider } from '../analysis/gemini.provider.js';
 import { secondsUntilUtcMidnight } from '../analysis/analysis-limits.js';
-import { LIVE_2026_11_1 } from '../analysis/prompts/live-2026.11-1.js';
+import { LIVE_2026_11_2 } from '../analysis/prompts/live-2026.11-2.js';
 import { ProblemException } from '../common/problem/problem.js';
 import { APP_CONFIG, type AppConfig } from '../config/config.js';
 import { PG_POOL } from '../db/database.js';
@@ -108,7 +108,7 @@ export class LiveService {
     const timer = setTimeout(() => controller.abort(new Error('deadline')), this.deadlineMs);
     try {
       const r = await this.provider.generateStructured(
-        { systemInstruction: LIVE_2026_11_1, userText: buildLiveUserTurn(meta), jpeg, responseJsonSchema: geminiLiveResponseSchema() },
+        { systemInstruction: LIVE_2026_11_2, userText: buildLiveUserTurn(meta), jpeg, responseJsonSchema: geminiLiveResponseSchema() },
         { signal: controller.signal, deadlineMs: this.deadlineMs },
       );
       return {

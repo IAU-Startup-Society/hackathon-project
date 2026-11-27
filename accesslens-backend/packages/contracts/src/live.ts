@@ -14,7 +14,8 @@ import { Timestamp, Uuid } from './common.js';
 import { AnalysisProvider, Limitation, SceneQuality } from './registry.js';
 
 export const LIVE_SCHEMA_VERSION = 'live-2';
-export const LIVE_PROMPT_VERSION = 'live-2026.11-1';
+/** Live prompt in use (`live-2026.11-2` since AccessLens 3.0 path first; v1 kept frozen for comparison). */
+export const LIVE_PROMPT_VERSION = 'live-2026.11-2';
 /** Live frames are small: long edge ≤ 1024 px, ≤ 400 kB. */
 export const LIVE_FRAME_MAX_BYTES = 400_000;
 export const LIVE_FRAME_MAX_LONG_EDGE_PX = 1024;
