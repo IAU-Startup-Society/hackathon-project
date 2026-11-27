@@ -553,8 +553,12 @@ SELECT p.id, p.name, p.category,
        ST_Y(p.location::geometry) AS lat, ST_X(p.location::geometry) AS lon
 FROM places p
 WHERE p.status = 'active'
-  AND p.location && ST_MakeEnvelope($1, $2, $3, $4, 4326)::geography   -- min_lon, min_lat, max_lon, max_lat
+  AND p.location::geometry && ST_MakeEnvelope($1, $2, $3, $4, 4326)   -- min_lon, min_lat, max_lon, max_lat (planar)
 LIMIT $5;                                                              -- cap (default 200); cluster on the client
+-- Index: CREATE INDEX places_location_geom_gix ON places USING gist ((location::geometry));
+-- Why planar: cast to geography, the rectangle gets great-circle edges — a box ≥ 180° wide fails with
+-- "Antipodal edge detected" and very wide boxes silently match nothing (found in Phase 01, migration 0003).
+-- The geography GiST index stays for distance queries below.
 
 -- Nearby, nearest first (radius in metres).
 SELECT p.id, p.name,

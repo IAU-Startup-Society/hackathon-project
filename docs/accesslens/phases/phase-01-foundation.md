@@ -1,6 +1,6 @@
 # Phase 01 — Foundation (Walking Skeleton)
 
-> **Phase status:** NOT_STARTED — requires founder approval · **Last updated:** 2026-11-27
+> **Phase status:** IN_PROGRESS — exit gate passed with the fixture place; the real pilot place is pending founder data (see §9 and [STATUS](../STATUS.md)) · **Last updated:** 2026-11-27
 > **Read first:** [README](../README.md) → [12 Roadmap](../12-roadmap.md) → [13 Hackathon execution](../13-hackathon-execution.md) → this file → [05 Architecture](../05-system-architecture.md) · [06 Data model](../06-data-model.md) · [07 API](../07-api-and-ai-contracts.md) · [17 Decisions](../17-decisions-and-open-questions.md) · [STATUS](../STATUS.md).
 
 ---
@@ -69,3 +69,26 @@ Effort is a rough estimate in hours for one person.
 | Generator incompatibility | Fallback to hand-written `Codable` + contract test |
 | Tunnel instability | Deploy early; keep tunnel as fallback |
 | Port conflicts with existing services | Use 5433 and a non-default API port |
+
+## 9. Task status (2026-11-27)
+
+Evidence for each item is in [STATUS §8](../STATUS.md#8-phase-01-evidence-2026-11-27).
+
+| ID | Status | Note |
+|---|---|---|
+| P01-T01 | DONE | iPhone 13 on iOS 26.6; blank app built with Xcode 26.4, installed and launched; the founder confirmed the screen |
+| P01-T02 | DONE | Repository already existed (`main`, GitHub); pnpm workspace in `accesslens-backend/`; founder chose direct commits to `main` |
+| P01-T03 | DONE | PostgreSQL 18.7 + PostGIS 3.7.0, arm64 Docker image, port 5433; `accesslens_test` database |
+| P01-T04 | DONE | NestJS 12.6.3 + Fastify; config, logging, request IDs, problem details, health/ready, throttling |
+| P01-T05 | DONE | Contract v0 frozen; `openapi.json` 3.0.3 committed; Swift OpenAPI Generator 1.14.4 builds the client (probe and app) |
+| P01-T06 | DONE | Drizzle 0.45.4 migrations 0000–0003 apply from empty |
+| P01-T07 | DONE | Guest, refresh rotation with reuse detection, invite redemption, `/me`; invite script |
+| P01-T08 | DONE | Bbox list and detail in one raw-SQL repository; the 06 §6.1 viewport query was corrected (planar envelope) |
+| P01-T09 | PARTIAL | Seed script and FX-01 fixture done; **real pilot place pending founder data** (parametric `seed/pilot/pilot-place.json`) |
+| P01-T10 | DONE | xcodegen project, iOS 18.0, three tabs, `AccessLensKit`, xcconfigs, privacy manifest, EN/TR catalog |
+| P01-T11 | DONE | Tokens and components; increased-contrast variants deferred to Phase 06 as 04 §7.1 schedules |
+| P01-T12 | DONE | Generated client, auth middleware, Keychain, guest bootstrap, Explore list |
+| P01-T13 | DONE | HTTPS via **ngrok** tunnel (cloudflared blocked by the network); Demo xcconfig; build badge |
+| P01-T14 | DONE | Fixture analysis provider returning contract v0 (`isFixture: true`); scans kept in memory until Phase 02 |
+| P01-T15 | DONE (fixture) | Gate run on the iPhone with FX-01; repeat with the real pilot place when its data arrives |
+

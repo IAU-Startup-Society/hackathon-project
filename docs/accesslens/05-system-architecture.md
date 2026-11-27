@@ -140,6 +140,7 @@ A physical iPhone must reach the API over HTTPS (App Transport Security), so the
 
 1. **Deployed API with a public HTTPS URL** — preferred for the demo: no dependence on the laptop or venue Wi-Fi beyond the phone's own connection.
 2. **HTTPS tunnel to the laptop** (`cloudflared` and `ngrok` are both installed on the development Mac) — quick to set up; the tunnel URL goes into the app's Demo build configuration. Risk: the laptop and its network become part of the demo's critical path.
+   *Verified 2026-11-27:* the development network resets TLS to `*.trycloudflare.com` and `*.ngrok-free.dev` by SNI and resets cloudflared's edge connection on port 7844, so the Phase 01 tunnel runs on **ngrok** (`ngrok http 127.0.0.1:3310`, the account's static `*.ngrok-free.dev` domain, stable across restarts). The iPhone reached it over **mobile data**; keep the demo phone on mobile data or a hotspot. The URL lives in the gitignored `accesslens-app/Config/Demo.local.xcconfig`.
 3. **LAN IP over plain HTTP** — needs App Transport Security exceptions and the local-network permission prompt; development only, never the demo.
 
 The app reads `API_BASE_URL` from build configuration files (`Debug.xcconfig`, `Demo.xcconfig`, `Release.xcconfig`), so switching does not require code changes. A visible build badge ("DEMO · tunnel" / "DEMO · cloud") in the Me tab removes guesswork on stage.

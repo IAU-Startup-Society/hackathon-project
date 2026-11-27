@@ -157,6 +157,8 @@ On 2026-11-27 the founder accepted ADR-002, 003, 004 (Drizzle), 005 (Gemini), 00
 ## 5. Blockers (genuinely blocking, as of 2026-11-27)
 
 1. ~~Founder approval of the Phase 01 stack decisions~~ — accepted 2026-11-27; Phase 01 to be started from a new session.
-2. **Device/toolchain match** (Q-TEC-01): unverified until the iPhone is connected.
-3. **AI provider paid account and key** (for live analysis; the fixture provider unblocks development meanwhile).
+2. ~~**Device/toolchain match** (Q-TEC-01)~~ — resolved 2026-11-27: the iPhone 13 runs iOS 26.6 and Xcode 26.4 deploys to it (ADR-009 path "Xcode 26.4 for iOS 26.x"; phone updates frozen until after the demo).
+3. **AI provider paid account and key** (for live analysis; the fixture provider unblocks development meanwhile). As of 2026-11-27 the founder is re-checking whether Gemini is the right provider; ADR-005 stays Accepted until they decide otherwise.
+5. **Real pilot place data** (name, entrance/checkpoint names, coordinates) for the Phase 01 seed — pending from the founder; the gate was run with fixture FX-01 meanwhile.
+6. **Development network filters tunnels** (found 2026-11-27): TLS to `*.trycloudflare.com` / `*.ngrok-free.dev` is reset by SNI on the Mac's network, so the tunnel tool is ngrok and the phone uses mobile data ([05 §6](05-system-architecture.md#6-local-development-and-demo-networking)). The founder's hosting choice (tunnel, not deploy) is unchanged.
 4. **Capture permission** at the pilot location (Q-DATA-02) — without it, no real interior tour and no real campus data.

@@ -495,6 +495,8 @@ Every analysis records provider, model, prompt version, schema version, latency,
 
 ## 7. Contract workflow
 
+**Contract v0 — frozen 2026-11-27** (Phase 01). Changes from now on are additive only and announced to the team. The frozen endpoint list and the deviations from this document (D1–D8: `publicationState` instead of a second `visibility` key, `refreshTokenExpiresAt`, optional guest `clientLabel`, refresh without bearer, `ProblemDetails.code` as an open string, closed enums in Swift, the `/v1/ready` body `{status, checks{database,storage,aiProvider}, aiProviderId}`, minimal `PlaceDetail`) are recorded in [`accesslens-backend/packages/contracts/README.md`](../../accesslens-backend/packages/contracts/README.md); where that README and this document disagree, the README and `openapi.json` win until this document is revised. Validation error pointers are prefixed with their source: `/body/…`, `/query/…`, `/path/…`, `/body/meta/…`.
+
 1. Write or change zod schemas in `accesslens-backend/packages/contracts/src/`.
 2. The API validates requests with them through NestJS 12's built-in Standard Schema validation (the community `nestjs-zod` package does not yet support NestJS 12 [GEO-28]); responses are validated in tests and development.
 3. A script exports `accesslens-backend/packages/contracts/openapi.json` (OpenAPI 3.0.3); the file is committed.
