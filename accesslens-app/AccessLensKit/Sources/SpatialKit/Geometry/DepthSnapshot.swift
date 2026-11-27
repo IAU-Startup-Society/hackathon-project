@@ -47,6 +47,11 @@ extension KeyframeGeometry {
     }
 
     /// The 3×3 grid for a region hint, as sensor pixels.
+    /// Base-fallback samples (bottom edge of the box) in sensor pixels.
+    public func baseSensorSamples(box: NormalizedBox) -> [ImagePoint] {
+        SamplingGrid.basePoints(in: box).map { imageTransform.sensorPixel(fromNormalizedUpright: $0) }
+    }
+
     public func sensorSamples(box: NormalizedBox, featureType: String) -> [ImagePoint] {
         SamplingGrid.points(in: box, featureType: featureType).map { imageTransform.sensorPixel(fromNormalizedUpright: $0) }
     }

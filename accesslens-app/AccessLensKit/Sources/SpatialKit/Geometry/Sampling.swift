@@ -51,6 +51,15 @@ public enum SamplingGrid {
         return rows.flatMap { fy in centralFractions.map { fx in box.point(fx: fx, fy: fy) } }
     }
 
+    /// Rows for the base fallback of upright features: just above the bottom edge of the box, where the feature
+    /// meets the floor. Columns stay central so the points remain inside the box.
+    public static let baseRowFractions: [Double] = [0.92, 0.96, 0.99]
+
+    /// Nine points along the bottom of the box (the floor contact of an upright feature).
+    public static func basePoints(in box: NormalizedBox) -> [ImagePoint] {
+        baseRowFractions.flatMap { fy in centralFractions.map { fx in box.point(fx: fx, fy: fy) } }
+    }
+
     public static func points(in box: NormalizedBox, featureType: String) -> [ImagePoint] {
         points(in: box, floorBiased: SpatialFeatureType.isFloorLevel(featureType))
     }

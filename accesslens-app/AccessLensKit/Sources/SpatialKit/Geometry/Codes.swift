@@ -81,4 +81,13 @@ public enum SpatialFeatureType {
     ]
 
     public static func isFloorLevel(_ featureType: String) -> Bool { floorLevel.contains(featureType) }
+
+    /// Upright features that stand on the floor (doors, entrances, lifts…). On non-LiDAR devices their own faces are
+    /// often not detected as planes; their floor contact (the bottom edge of the box) usually is (device run 2026-11-27).
+    public static let upright: Set<String> = [
+        "door", "entrance", "elevator", "platform_lift", "escalator", "accessible_restroom", "passage_narrowing",
+        "obstruction", "seating", "handrail",
+    ]
+
+    public static func isUpright(_ featureType: String) -> Bool { upright.contains(featureType) }
 }

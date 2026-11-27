@@ -48,6 +48,7 @@ public enum RegionAnchoring {
     /// 2. Tier A (`context.depth` present): depth samples (medium/high confidence) → aggregate → `.autoDepth`.
     /// 3. Otherwise, or if depth was rejected: raycasts along the keyframe rays → aggregate → `.autoRaycast`.
     ///    When both fail, the raycast's reason is reported (or the depth reason when no raycaster is available).
+    /// 4. Upright features only: if 2–3 fail, raycasts along the bottom edge of the box (floor contact) → `.autoRaycast`.
     public static func resolve(
         context: KeyframeContext,
         box: NormalizedBox,
@@ -75,9 +76,18 @@ public enum RegionAnchoring {
 
         guard let raycast else { return .notPlaced(depthFailure ?? .arUnavailable) }
         let hits = samples.compactMap { raycast(geometry.worldRay(sensorPixel: $0)) }
+        let firstFailure: NotPlacedReason
         switch HitAggregation.aggregate(hits: hits, geometry: geometry, box: box, rules: rules) {
         case .success(let point): return .placed(transform: SpatialMath.translation(point), method: .autoRaycast)
-        case .failure(let reason): return .notPlaced(reason)
+        case .failure(let reason): firstFailure = reason
+        }
+        // 4. Upright features (doors, entrances…): their faces are often not detected as planes on Tier B, but the
+        //    floor where they stand usually is. Sample the bottom edge of the box; same validation rules apply.
+        guard SpatialFeatureType.isUpright(featureType) else { return .notPlaced(firstFailure) }
+        let baseHits = geometry.baseSensorSamples(box: box).compactMap { raycast(geometry.worldRay(sensorPixel: $0)) }
+        switch HitAggregation.aggregate(hits: baseHits, geometry: geometry, box: box, rules: rules) {
+        case .success(let point): return .placed(transform: SpatialMath.translation(point), method: .autoRaycast)
+        case .failure: return .notPlaced(firstFailure)
         }
     }
 }

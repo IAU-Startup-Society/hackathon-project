@@ -92,7 +92,31 @@ struct RegionAnchoringTests {
         #expect(resolve(keyframe(), box: stairsBox, raycast: { _ in nil }) == .notPlaced(.tooFewHits))
         // A box straddling the floor/wall edge: some rays hit the floor near the feet, others the wall 30 m away.
         let tall = NormalizedBox(x0: 0.3, y0: 0.2, x1: 0.7, y1: 0.95)
-        #expect(resolve(keyframe(), box: tall, feature: "door", raycast: planes(wallZ: 30)) == .notPlaced(.spreadTooLarge))
+        #expect(resolve(keyframe(), box: tall, feature: "accessible_parking", raycast: planes(wallZ: 30)) == .notPlaced(.spreadTooLarge))
+    }
+
+    /// Floor only (y = 0): what a non-LiDAR device often has in front of a door it has not detected as a plane.
+    var floorOnly: RegionAnchoring.Raycast { { ray in
+        ray.direction.y < -1e-4 ? ray.point(at: -ray.origin.y / ray.direction.y) : nil
+    } }
+    let doorBox = NormalizedBox(x0: 0.35, y0: 0.3, x1: 0.65, y1: 0.75)
+
+    @Test("Upright feature with no detectable face: the bottom edge (floor contact) places it")
+    func uprightBaseFallback() throws {
+        let ctx = keyframe()
+        let result = resolve(ctx, box: doorBox, feature: "door", raycast: floorOnly)
+        guard case .placed(let t, let method) = result else { Issue.record("not placed: \(result)"); return }
+        #expect(method == .autoRaycast)
+        #expect(abs(t.translation.y) < 1e-3) // on the floor, at the door's foot
+        let p = try #require(ctx.geometry.projectToNormalizedUpright(worldPoint: t.translation))
+        #expect(doorBox.contains(p, margin: 0.02))
+        #expect(p.y > 0.85 * doorBox.y1) // near the bottom edge of the box
+    }
+
+    @Test("The base fallback is for upright features only")
+    func baseFallbackOnlyUpright() {
+        #expect(resolve(keyframe(), box: doorBox, feature: "accessible_parking", raycast: floorOnly).method == nil)
+        #expect(resolve(keyframe(), box: doorBox, feature: "entrance", raycast: floorOnly).method == .autoRaycast)
     }
 }
 
