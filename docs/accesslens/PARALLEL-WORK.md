@@ -90,3 +90,4 @@ Check `git log --oneline -- <path>` to see whether a hand-off has landed. Do not
 
 | Date/time | Phase | Change (paths, schemas, tables) | Commit |
 |---|---|---|---|
+| 2026-11-27 20:31 | 02 | Migration `0004_p02_lens`: tables `scans`, `media_assets`, `scan_frames`, `ai_analyses` (+ `scene_type`, `is_fixture`), `observations` (06 §5 trust constraints; `connection_id` **without FK** — Phase 04 adds `observations_connection_id_checkpoint_connections_id_fk`), `spatial_anchors`; Drizzle defs `src/db/schema-lens.ts`; contracts `media.ts`, `observations.ts` (enum lists only, no OpenAPI change) | `fb0c5a0` |
