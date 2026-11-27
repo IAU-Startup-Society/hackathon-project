@@ -57,5 +57,6 @@ let package = Package(
             resources: [.copy("Fixtures")]
         ),
         .testTarget(name: "ExploreFeatureTests", dependencies: ["ExploreFeature", "Domain"]),
+        .testTarget(name: "SpatialKitTests", dependencies: ["SpatialKit"]),
     ]
 )
