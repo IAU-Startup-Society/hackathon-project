@@ -5,7 +5,7 @@
  * for someone comes only from observations on it (06 §4.3).
  */
 import { z } from 'zod';
-import { LatLon, Uuid } from './common.js';
+import { LatLon, Timestamp, Uuid } from './common.js';
 import { Checkpoint } from './places.js';
 import { CHECKPOINT_TYPES, CONNECTION_MODES, PlaceCategory } from './registry.js';
 
@@ -97,3 +97,62 @@ export const DuplicateCandidate = z.object({
 }).meta({ id: 'DuplicateCandidate' });
 export type DuplicateCandidate = z.infer<typeof DuplicateCandidate>;
 
+
+// ── Presigned media uploads (07 §4.8, 09 §6.5) ───────────────────────────────
+
+/** Kinds uploaded through the presigned flow (tour photos and panoramas). */
+export const UPLOAD_MEDIA_KINDS = ['photo', 'panorama_equirect'] as const;
+/** Accepted upload types; checked again by magic bytes. HEIC is not accepted (ADR-010). */
+export const UPLOAD_MIME_TYPES = ['image/jpeg', 'image/png'] as const;
+/** 09 §6.5: photo ≤ 10 MB, panorama ≤ 25 MB. */
+export const UPLOAD_MAX_BYTES: Record<(typeof UPLOAD_MEDIA_KINDS)[number], number> = {
+  photo: 10_000_000,
+  panorama_equirect: 25_000_000,
+};
+
+export const CreateUploadRequest = z.object({
+  kind: z.enum(UPLOAD_MEDIA_KINDS),
+  mimeType: z.enum(UPLOAD_MIME_TYPES),
+  byteSize: z.number().int().min(1).max(25_000_000),
+  /** Hex SHA-256 of the exact bytes that will be PUT. */
+  sha256: z.string().regex(/^[0-9a-f]{64}$/),
+  placeId: Uuid.optional(),
+}).meta({ id: 'CreateUploadRequest' });
+export type CreateUploadRequest = z.infer<typeof CreateUploadRequest>;
+
+export const UploadCreated = z.object({
+  mediaId: Uuid,
+  upload: z.object({
+    method: z.literal('PUT'),
+    /**
+     * Opaque pre-signed URL, valid 10 minutes, bound to the declared size and type. May be relative to
+     * the API base URL (local storage) or absolute (object storage). Send no Authorization header.
+     */
+    url: z.string().min(1),
+    headers: z.record(z.string(), z.string()),
+    expiresAt: Timestamp,
+  }),
+}).meta({ id: 'UploadCreated' });
+export type UploadCreated = z.infer<typeof UploadCreated>;
+
+export const UPLOAD_REJECTION_REASONS = [
+  'size_mismatch',
+  'checksum_mismatch',
+  'unsupported_type',
+  'too_many_pixels',
+  'undecodable',
+  'panorama_not_2_to_1',
+] as const;
+
+export const UploadCompleted = z.object({
+  mediaId: Uuid,
+  /** `ready`: re-encoded without metadata, display + thumbnail stored. `rejected`: final; upload again. */
+  status: z.enum(['ready', 'rejected']),
+  width: z.number().int().min(1).nullable(),
+  height: z.number().int().min(1).nullable(),
+  rejectionReason: z.enum(UPLOAD_REJECTION_REASONS).nullable(),
+}).meta({ id: 'UploadCompleted' });
+export type UploadCompleted = z.infer<typeof UploadCompleted>;
+
+export const MediaIdParams = z.object({ mediaId: Uuid });
+export type MediaIdParams = z.infer<typeof MediaIdParams>;

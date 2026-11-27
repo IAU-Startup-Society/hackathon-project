@@ -1,0 +1,49 @@
+{
+  "placeId": "e8c85cf1-57ab-856b-bc34-2c197ae0461b",
+  "kind": "photo_walkthrough",
+  "title": { "en": "Demo fixture · Sample walkthrough (FX-01)", "tr": "Demo verisi · Örnek tur (FX-01)" },
+  "capturePermission": "Not a real capture: synthetic sample images for the FX-01 demo fixture",
+  "manualObservations": [
+    { "key": "e1-entrance", "stop": "entrance", "featureType": "entrance", "attributes": { "stepFreeRoute": "yes", "via": "ramp" } },
+    { "key": "e1-door", "stop": "entrance", "featureType": "door", "attributes": { "doorOperation": "automatic_sliding" } },
+    { "key": "l1-elevator", "stop": "elevator", "featureType": "elevator", "attributes": { "status": "operational" } },
+    { "key": "c1-surface", "stop": "corridor", "featureType": "surface", "attributes": { "condition": "firm_even" } }
+  ],
+  "stops": [
+    {
+      "key": "entrance",
+      "image": "sample:1",
+      "caption": { "en": "Main entrance (north)", "tr": "Ana giriş (kuzey)" },
+      "checkpoint": { "type": "entrance", "name": "E1 Main entrance (north)" },
+      "hotspots": [
+        { "kind": "observation", "observationKey": "e1-entrance", "anchor": { "kind": "image", "x": 0.5, "y": 0.62 } },
+        { "kind": "observation", "observationKey": "e1-door", "anchor": { "kind": "image", "x": 0.62, "y": 0.45 } },
+        { "kind": "info", "label": { "en": "Sample image — not a real place", "tr": "Örnek görüntü — gerçek bir yer değil" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.12 } }
+      ]
+    },
+    {
+      "key": "elevator",
+      "image": "sample:2",
+      "caption": { "en": "Lobby elevator", "tr": "Lobi asansörü" },
+      "checkpoint": { "type": "elevator", "name": "L1 Lobby elevator" },
+      "hotspots": [
+        { "kind": "observation", "observationKey": "l1-elevator", "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } }
+      ]
+    },
+    {
+      "key": "corridor",
+      "image": "sample:3",
+      "caption": { "en": "Ground-floor corridor", "tr": "Zemin kat koridoru" },
+      "checkpoint": { "type": "corridor", "name": "C1 Ground-floor corridor" },
+      "hotspots": [
+        { "kind": "observation", "observationKey": "c1-surface", "anchor": { "kind": "image", "x": 0.4, "y": 0.8 } }
+      ]
+    }
+  ],
+  "links": [
+    { "from": "entrance", "to": "elevator", "label": { "en": "To the lobby elevator", "tr": "Lobi asansörüne" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.4 } },
+    { "from": "elevator", "to": "entrance", "label": { "en": "Back to the entrance", "tr": "Girişe dön" }, "anchor": { "kind": "image", "x": 0.15, "y": 0.6 } },
+    { "from": "elevator", "to": "corridor", "label": { "en": "To the corridor", "tr": "Koridora" }, "anchor": { "kind": "image", "x": 0.85, "y": 0.6 } },
+    { "from": "corridor", "to": "elevator", "label": { "en": "Back to the elevator", "tr": "Asansöre dön" }, "anchor": { "kind": "image", "x": 0.2, "y": 0.55 } }
+  ]
+}

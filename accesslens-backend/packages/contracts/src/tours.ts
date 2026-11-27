@@ -6,8 +6,8 @@
  * ("Photo walkthrough" / "360° tour").
  */
 import { z } from 'zod';
-import { FeatureAttributes } from './analysis.js';
 import { Timestamp, Uuid } from './common.js';
+import { ObservationAttributes } from './observations.js';
 import {
   CHECKPOINT_TYPES,
   CONNECTION_MODES,
@@ -132,7 +132,8 @@ const checkpointRefShape = {
 const hotspotObservationShape = {
   id: Uuid,
   featureType: FeatureType,
-  attributes: FeatureAttributes,
+  /** Same attribute set as observations (AI-visible plus human-only answers such as `stepFreeRoute`). */
+  attributes: ObservationAttributes,
   checkpointId: Uuid.nullable(),
   /** Verification tier (06 §4.6). */
   verificationLevel: z.enum(VERIFICATION_LEVELS),

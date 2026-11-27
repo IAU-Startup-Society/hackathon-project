@@ -28,6 +28,8 @@ export const ROUTES = {
   createTourLink: { method: 'POST', path: '/v1/tours/{tourId}/links', auth: 'bearer' },
   createTourHotspot: { method: 'POST', path: '/v1/tours/{tourId}/hotspots', auth: 'bearer' },
   publishTour: { method: 'POST', path: '/v1/tours/{tourId}/publish', auth: 'bearer' },
+  createUpload: { method: 'POST', path: '/v1/media/uploads', auth: 'bearer' },
+  completeUpload: { method: 'POST', path: '/v1/media/{mediaId}/complete', auth: 'bearer' },
   // Phase 02 — scans, review, anchors, publish (07 §4.6, §4.7)
   getScan: { method: 'GET', path: '/v1/scans/{scanId}', auth: 'bearer' },
   deleteScan: { method: 'DELETE', path: '/v1/scans/{scanId}', auth: 'bearer' },

@@ -6,6 +6,8 @@ import { AnalysisModule } from './analysis/analysis.module.js';
 import { BearerAuthGuard, UserThrottlerGuard } from './auth/auth.guard.js';
 import { AuthModule } from './auth/auth.module.js';
 import { CheckpointsModule } from './checkpoints/checkpoints.module.js';
+import { UploadsModule } from './media/uploads.module.js';
+import { ToursModule } from './tours/tours.module.js';
 import { ProblemDetailsFilter } from './common/problem/problem.filter.js';
 import { createValidationPipe } from './common/validation.js';
 import { APP_CONFIG, AppConfig } from './config/config.js';
@@ -46,6 +48,8 @@ export class AppModule {
         PlacesModule,
         ScansModule,
         CheckpointsModule,
+        UploadsModule,
+        ToursModule,
       ],
       controllers: [HealthController, ...extraControllers],
       providers: [

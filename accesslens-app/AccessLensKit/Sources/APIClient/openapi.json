@@ -1812,7 +1812,7 @@
                 "$ref": "#/components/schemas/FeatureType"
               },
               "attributes": {
-                "$ref": "#/components/schemas/FeatureAttributes"
+                "$ref": "#/components/schemas/ObservationAttributes"
               },
               "checkpointId": {
                 "type": "string",
@@ -1945,6 +1945,161 @@
           "yawDeg",
           "pitchDeg"
         ]
+      },
+      "ObservationAttributes": {
+        "type": "object",
+        "properties": {
+          "visibleStepCount": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 60
+          },
+          "allStepsVisible": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "handrailLeft": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "present",
+              "absent",
+              "not_visible",
+              null
+            ]
+          },
+          "handrailRight": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "present",
+              "absent",
+              "not_visible",
+              null
+            ]
+          },
+          "sides": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "left",
+              "right",
+              "both",
+              "unclear",
+              null
+            ]
+          },
+          "doorOperation": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "automatic_sliding",
+              "automatic_swing",
+              "powered_button",
+              "manual_swing",
+              "manual_sliding",
+              "revolving",
+              "unclear",
+              null
+            ]
+          },
+          "condition": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "firm_even",
+              "uneven",
+              "loose",
+              "damaged",
+              "wet",
+              "unclear",
+              null
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "bin",
+              "furniture",
+              "vehicle",
+              "construction",
+              "goods",
+              "other",
+              null
+            ]
+          },
+          "blocksPassage": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "fully",
+              "partially",
+              "unclear",
+              null
+            ]
+          },
+          "stepFreeRoute": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "yes",
+              "no",
+              null
+            ]
+          },
+          "via": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "level",
+              "ramp",
+              "platform_lift",
+              "elevator",
+              null
+            ]
+          },
+          "status": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "operational",
+              "out_of_service",
+              null
+            ]
+          },
+          "designated": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "yes",
+              null
+            ]
+          },
+          "clear": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "yes",
+              null
+            ]
+          },
+          "levelCount": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "accessibleRestroomAbsent": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "seatingAbsent": {
+            "type": "boolean",
+            "nullable": true
+          }
+        }
       },
       "TourLink": {
         "type": "object",
@@ -2559,161 +2714,6 @@
           "isFixture"
         ]
       },
-      "ObservationAttributes": {
-        "type": "object",
-        "properties": {
-          "visibleStepCount": {
-            "type": "integer",
-            "nullable": true,
-            "minimum": 1,
-            "maximum": 60
-          },
-          "allStepsVisible": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "handrailLeft": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "present",
-              "absent",
-              "not_visible",
-              null
-            ]
-          },
-          "handrailRight": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "present",
-              "absent",
-              "not_visible",
-              null
-            ]
-          },
-          "sides": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "left",
-              "right",
-              "both",
-              "unclear",
-              null
-            ]
-          },
-          "doorOperation": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "automatic_sliding",
-              "automatic_swing",
-              "powered_button",
-              "manual_swing",
-              "manual_sliding",
-              "revolving",
-              "unclear",
-              null
-            ]
-          },
-          "condition": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "firm_even",
-              "uneven",
-              "loose",
-              "damaged",
-              "wet",
-              "unclear",
-              null
-            ]
-          },
-          "kind": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "bin",
-              "furniture",
-              "vehicle",
-              "construction",
-              "goods",
-              "other",
-              null
-            ]
-          },
-          "blocksPassage": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "fully",
-              "partially",
-              "unclear",
-              null
-            ]
-          },
-          "stepFreeRoute": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "yes",
-              "no",
-              null
-            ]
-          },
-          "via": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "level",
-              "ramp",
-              "platform_lift",
-              "elevator",
-              null
-            ]
-          },
-          "status": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "operational",
-              "out_of_service",
-              null
-            ]
-          },
-          "designated": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "yes",
-              null
-            ]
-          },
-          "clear": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "yes",
-              null
-            ]
-          },
-          "levelCount": {
-            "type": "integer",
-            "nullable": true,
-            "minimum": 1,
-            "maximum": 200
-          },
-          "accessibleRestroomAbsent": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "seatingAbsent": {
-            "type": "boolean",
-            "nullable": true
-          }
-        }
-      },
       "TemporalClass": {
         "type": "string",
         "enum": [
@@ -2999,6 +2999,134 @@
           "ar_world_map",
           "venue_local",
           "wgs84"
+        ]
+      },
+      "UploadCreated": {
+        "type": "object",
+        "properties": {
+          "mediaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "upload": {
+            "type": "object",
+            "properties": {
+              "method": {
+                "type": "string",
+                "enum": [
+                  "PUT"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "headers": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "expiresAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "method",
+              "url",
+              "headers",
+              "expiresAt"
+            ]
+          }
+        },
+        "required": [
+          "mediaId",
+          "upload"
+        ]
+      },
+      "CreateUploadRequest": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "photo",
+              "panorama_equirect"
+            ]
+          },
+          "mimeType": {
+            "type": "string",
+            "enum": [
+              "image/jpeg",
+              "image/png"
+            ]
+          },
+          "byteSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25000000
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "placeId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "kind",
+          "mimeType",
+          "byteSize",
+          "sha256"
+        ]
+      },
+      "UploadCompleted": {
+        "type": "object",
+        "properties": {
+          "mediaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "rejected"
+            ]
+          },
+          "width": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1
+          },
+          "rejectionReason": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "size_mismatch",
+              "checksum_mismatch",
+              "unsupported_type",
+              "too_many_pixels",
+              "undecodable",
+              "panorama_not_2_to_1",
+              null
+            ]
+          }
+        },
+        "required": [
+          "mediaId",
+          "status",
+          "width",
+          "height",
+          "rejectionReason"
         ]
       }
     },
@@ -5450,6 +5578,209 @@
           },
           "404": {
             "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/media/uploads": {
+      "post": {
+        "tags": [
+          "capture"
+        ],
+        "summary": "Start a presigned photo/panorama upload (contributor). PUT the exact bytes to `upload.url` with `upload.headers`, then call completeUpload.",
+        "operationId": "createUpload",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUploadRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Upload slot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadCreated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "payload_too_large",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "unsupported_media_type",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited (see Retry-After)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error (internal_error)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/media/{mediaId}/complete": {
+      "post": {
+        "tags": [
+          "capture"
+        ],
+        "summary": "Finish an upload: size and checksum check, magic-byte sniffing, re-encode without metadata, display (2048 px / 4096×2048) + 512 px thumbnail. 409 when the bytes were not PUT yet.",
+        "operationId": "completeUpload",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "mediaId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ready or rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadCompleted"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized — refresh the access token once, then start a new guest session",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found (or not visible to the caller)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict / stale_state / analysis_in_progress",
             "content": {
               "application/problem+json": {
                 "schema": {

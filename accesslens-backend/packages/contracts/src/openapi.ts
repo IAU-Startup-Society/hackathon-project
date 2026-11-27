@@ -285,6 +285,20 @@ export function buildOpenApiDocument(): OpenApiDocument {
     responses: { '201': json(observations.AnchorRecorded, 'Anchor recorded'), ...errors('400', '401', '404', '429') },
   });
 
+  // ── Phase 04: presigned uploads (07 §4.8) ─────────────────────────────────
+  route('createUpload', {
+    tags: ['capture'],
+    summary: 'Start a presigned photo/panorama upload (contributor). PUT the exact bytes to `upload.url` with `upload.headers`, then call completeUpload.',
+    request: body(capture.CreateUploadRequest),
+    responses: { '201': json(capture.UploadCreated, 'Upload slot'), ...errors('400', '401', '403', '404', '413', '415', '429') },
+  });
+  route('completeUpload', {
+    tags: ['capture'],
+    summary: 'Finish an upload: size and checksum check, magic-byte sniffing, re-encode without metadata, display (2048 px / 4096×2048) + 512 px thumbnail. 409 when the bytes were not PUT yet.',
+    request: { params: capture.MediaIdParams },
+    responses: { '200': json(capture.UploadCompleted, 'ready or rejected'), ...errors('400', '401', '404', '409', '429') },
+  });
+
   const generator = new OpenApiGeneratorV3(r.definitions);
   return generator.generateDocument({
     openapi: '3.0.3',

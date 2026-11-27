@@ -1,0 +1,54 @@
+{
+  "placeId": "53a2e98a-904e-8936-8ce6-27fb669542fa",
+  "kind": "photo_walkthrough",
+  "title": { "en": "T Blok, floor -2: entrance to classroom 19", "tr": "T Blok, -2. kat: girişten Sınıf 19'a" },
+  "capturePermission": "İAÜ Rectorate (Rektörlük), written, as part of the event — founder statement 2026-11-27",
+  "mediaDir": "~/dev/accesslens-media/tours/iau-florya-t-blok",
+  "stops": [
+    {
+      "key": "entrance",
+      "image": "01-entrance.jpg",
+      "caption": { "en": "T Blok entrance", "tr": "T Blok girişi" },
+      "checkpoint": { "type": "entrance", "name": "T Blok girişi", "floorLevelIndex": 0, "floorLabel": "Zemin kat" },
+      "hotspots": []
+    },
+    {
+      "key": "lobby",
+      "image": "02-lobby.jpg",
+      "caption": { "en": "Entrance hall", "tr": "Giriş holü" },
+      "checkpoint": { "type": "lobby", "name": "Giriş holü", "floorLevelIndex": 0, "floorLabel": "Zemin kat" },
+      "hotspots": []
+    },
+    {
+      "key": "stairs",
+      "image": "03-stairs.jpg",
+      "caption": { "en": "Stairs down to floor -2", "tr": "-2. kata inen merdiven" },
+      "checkpoint": { "type": "stairs", "name": "-2. kata inen merdiven", "floorLevelIndex": 0, "floorLabel": "Zemin kat" },
+      "hotspots": []
+    },
+    {
+      "key": "corridor",
+      "image": "04-corridor.jpg",
+      "caption": { "en": "Floor -2 corridor", "tr": "-2. kat koridoru" },
+      "checkpoint": { "type": "corridor", "name": "-2. kat koridoru", "floorLevelIndex": -2, "floorLabel": "-2. kat" },
+      "hotspots": []
+    },
+    {
+      "key": "classroom-19",
+      "image": "05-classroom-19.jpg",
+      "caption": { "en": "Classroom 19 door", "tr": "Sınıf 19 kapısı" },
+      "checkpoint": { "type": "room", "name": "Sınıf 19 (-2. kat)" },
+      "hotspots": []
+    }
+  ],
+  "links": [
+    { "from": "entrance", "to": "lobby", "label": { "en": "Into the entrance hall", "tr": "Giriş holüne" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } },
+    { "from": "lobby", "to": "entrance", "label": { "en": "Back to the entrance", "tr": "Girişe dön" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } },
+    { "from": "lobby", "to": "stairs", "label": { "en": "To the stairs", "tr": "Merdivene" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } },
+    { "from": "stairs", "to": "lobby", "label": { "en": "Back to the entrance hall", "tr": "Giriş holüne dön" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } },
+    { "from": "stairs", "to": "corridor", "label": { "en": "Down to the floor -2 corridor", "tr": "-2. kat koridoruna in" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 }, "connectionMode": "stairs" },
+    { "from": "corridor", "to": "stairs", "label": { "en": "Back to the stairs", "tr": "Merdivene dön" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } },
+    { "from": "corridor", "to": "classroom-19", "label": { "en": "To classroom 19", "tr": "Sınıf 19'a" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } },
+    { "from": "classroom-19", "to": "corridor", "label": { "en": "Back to the corridor", "tr": "Koridora dön" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } }
+  ]
+}
