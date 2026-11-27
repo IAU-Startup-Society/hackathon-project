@@ -142,12 +142,17 @@ public final class LensModel {
     public private(set) var busyFindingIDs: Set<UUID> = []
     /// Last failed review/manual action, in plain words.
     public var actionError: String?
+    /// Measurements recorded in this session, by finding (P04-T10, 04 §5.6).
+    public private(set) var measurements: [UUID: [RecordedMeasurement]] = [:]
+    /// Last failed "Add measurement", in plain words.
+    public var measurementError: String?
 
     public let camera: any LensCamera
 
     // MARK: Dependencies
 
     @ObservationIgnored private let lens: any LensService
+    @ObservationIgnored private let facts: (any ObservationFactsService)?
     @ObservationIgnored private let consentStore: any CloudConsentStoring
     @ObservationIgnored private let appVersion: String
     @ObservationIgnored private let announce: @MainActor (String) -> Void
@@ -158,6 +163,7 @@ public final class LensModel {
 
     public init(
         lens: any LensService,
+        facts: (any ObservationFactsService)? = nil,
         camera: any LensCamera,
         consentStore: any CloudConsentStoring = UserDefaultsConsentStore(),
         appVersion: String = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0",
@@ -165,6 +171,7 @@ public final class LensModel {
         announce: @escaping @MainActor (String) -> Void = { _ in }
     ) {
         self.lens = lens
+        self.facts = facts
         self.camera = camera
         self.consentStore = consentStore
         self.appVersion = appVersion
@@ -529,6 +536,48 @@ public final class LensModel {
         switch error as? DomainError {
         case .offline, .unreachable, .notConnected: L("Can't reach AccessLens. Check your connection and try again.")
         case .server(let code, _, _) where code == "conflict": L("This finding was already published and can't be changed here.")
+        case .rateLimited: L("Too many requests in a short time. Try again in a minute.")
+        default: L("That didn't work. Try again.")
+        }
+    }
+
+    // MARK: Measurements (P04-T10)
+
+    /// Quantities that can be measured on this finding's saved feature type (empty: none, or no service).
+    public func measurableQuantities(_ id: UUID) -> [MeasurementQuantity] {
+        guard facts != nil, let item = item(id), item.finding.reviewState != .rejected else { return [] }
+        return MeasurementQuantity.applicable(to: item.finding.featureType)
+    }
+
+    /// **Add measurement**: sent to the finding's observation (a private draft of this person, or a published one).
+    @discardableResult
+    public func addMeasurement(_ id: UUID, _ measurement: NewMeasurement) async -> Bool {
+        guard let facts, let item = item(id) else { return false }
+        guard measurement.isValid(for: item.finding.featureType) else {
+            measurementError = L("Check the value and unit for this measurement.")
+            return false
+        }
+        busyFindingIDs.insert(id)
+        defer { busyFindingIDs.remove(id) }
+        do {
+            let recorded = try await facts.addMeasurement(observationID: id, measurement)
+            measurements[id, default: []].append(recorded)
+            measurementError = nil
+            announce(L("Measurement added"))
+            return true
+        } catch {
+            measurementError = Self.measurementMessage(error)
+            return false
+        }
+    }
+
+    static func measurementMessage(_ error: any Error) -> String {
+        switch error as? DomainError {
+        case .offline, .unreachable, .notConnected: L("Can't reach AccessLens. Check your connection and try again.")
+        case .notFound: L("This finding isn't available any more.")
+        case .some(let e) where e.isForbidden: L("Only contributors can add measurements to published findings.")
+        case .server(let code, _, _) where code == "validation_failed": L("Check the value and unit for this measurement.")
+        case .server(let code, _, _) where code == "stale_state": L("This finding was removed, so it can't take measurements.")
         case .rateLimited: L("Too many requests in a short time. Try again in a minute.")
         default: L("That didn't work. Try again.")
         }

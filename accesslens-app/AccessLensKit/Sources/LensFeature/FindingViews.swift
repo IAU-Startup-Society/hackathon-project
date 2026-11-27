@@ -194,6 +194,7 @@ struct FindingDetailView: View {
                         ForEach(item.finding.limitations, id: \.self) { Text(LensText.limitation($0)) }
                     }
                 }
+                MeasurementsSection(model: model, item: item)
                 if model.mode == .ar, item.finding.reviewState != .rejected {
                     PlacementSection(model: model, item: item)
                 }

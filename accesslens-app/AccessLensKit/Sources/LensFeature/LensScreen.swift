@@ -11,6 +11,7 @@ import UIKit
 /// Simulator, or by choice). The save-to-place flow is supplied by the app target (features never import each other).
 public struct LensScreen<CaptureFlow: View>: View {
     @Environment(\.lensService) private var lens
+    @Environment(\.observationFactsService) private var facts
     @State private var model: LensModel?
     private let makeCamera: @MainActor () -> any LensCamera
     private let captureFlow: (CaptureDraft, @escaping () -> Void) -> CaptureFlow
@@ -28,7 +29,7 @@ public struct LensScreen<CaptureFlow: View>: View {
             LensContent(model: model, captureFlow: captureFlow)
         } else {
             Color.black.ignoresSafeArea().onAppear {
-                model = LensModel(lens: lens, camera: makeCamera(), announce: { text in
+                model = LensModel(lens: lens, facts: facts, camera: makeCamera(), announce: { text in
                     AccessibilityNotification.Announcement(text).post()
                 })
             }

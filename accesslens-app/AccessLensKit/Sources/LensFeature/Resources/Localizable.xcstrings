@@ -143,6 +143,26 @@
         }
       }
     },
+    "AR measuring": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR ile ölçüm"
+          }
+        }
+      }
+    },
+    "AR measuring (LiDAR)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR ile ölçüm (LiDAR)"
+          }
+        }
+      }
+    },
     "AccessLens is an information tool, not a navigation or safety device. A missing marker does not mean a path is clear.": {
       "localizations": {
         "tr": {
@@ -209,6 +229,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elle ekle"
+          }
+        }
+      }
+    },
+    "Add measurement": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçüm ekle"
           }
         }
       }
@@ -433,12 +463,32 @@
         }
       }
     },
+    "Check the value and unit for this measurement.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ölçümün değerini ve birimini kontrol edin."
+          }
+        }
+      }
+    },
     "Choose photo": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Fotoğraf seç"
+          }
+        }
+      }
+    },
+    "Clear width": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net genişlik"
           }
         }
       }
@@ -603,6 +653,16 @@
         }
       }
     },
+    "Declared by the venue": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mekânın beyanı"
+          }
+        }
+      }
+    },
     "Demo images (synthetic)": {
       "localizations": {
         "tr": {
@@ -639,6 +699,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Demo modu: hiçbir fotoğraf üçüncü bir tarafa gönderilmez; sonuçlar kayıtlı demo sonuçlarıdır. Analiz et'e dokunduğunuzda o tek fotoğraf AccessLens'e gönderilir ve gizli tutulur. Siz seçmedikçe hiçbir şey yayımlanmaz."
+          }
+        }
+      }
+    },
+    "Digital level": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dijital su terazisi"
           }
         }
       }
@@ -689,6 +759,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Asansör"
+          }
+        }
+      }
+    },
+    "Enter a number, for example %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sayı girin, örneğin %@."
           }
         }
       }
@@ -863,6 +943,16 @@
         }
       }
     },
+    "How did you measure?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl ölçtünüz?"
+          }
+        }
+      }
+    },
     "How the door opens": {
       "localizations": {
         "tr": {
@@ -893,12 +983,42 @@
         }
       }
     },
+    "Inclinometer app": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eğim ölçer uygulaması"
+          }
+        }
+      }
+    },
     "Is it in the way?": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yolu kapatıyor mu?"
+          }
+        }
+      }
+    },
+    "Kept, but not used for personal results.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saklanır, ancak kişisel sonuçlarda kullanılmaz."
+          }
+        }
+      }
+    },
+    "Laser measure": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lazer metre"
           }
         }
       }
@@ -1039,6 +1159,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "İşaret yerleştirildi"
+          }
+        }
+      }
+    },
+    "Measurement added": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçüm eklendi"
+          }
+        }
+      }
+    },
+    "Measurements": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçümler"
+          }
+        }
+      }
+    },
+    "Measurements with a tape or level are used for personal results; visual estimates are not.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şerit metre veya su terazisiyle yapılan ölçümler kişisel sonuçlarda kullanılır; göz kararı tahminler kullanılmaz."
           }
         }
       }
@@ -1273,12 +1423,32 @@
         }
       }
     },
+    "Number of steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamak sayısı"
+          }
+        }
+      }
+    },
     "Obstruction": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Engel"
+          }
+        }
+      }
+    },
+    "Only contributors can add measurements to published findings.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayımlanmış bulgulara yalnızca katkıda bulunanlar ölçüm ekleyebilir."
           }
         }
       }
@@ -1323,6 +1493,16 @@
         }
       }
     },
+    "Optional. Only add what you measured on site.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İsteğe bağlı. Yalnızca yerinde ölçtüğünüzü ekleyin."
+          }
+        }
+      }
+    },
     "Other feature": {
       "localizations": {
         "tr": {
@@ -1339,6 +1519,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diğer sınırlama"
+          }
+        }
+      }
+    },
+    "Other measurement": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer ölçüm"
+          }
+        }
+      }
+    },
+    "Other method": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer yöntem"
           }
         }
       }
@@ -1533,6 +1733,16 @@
         }
       }
     },
+    "Plus or minus, in %@, optional": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artı eksi, %@ cinsinden, isteğe bağlı"
+          }
+        }
+      }
+    },
     "Present": {
       "localizations": {
         "tr": {
@@ -1579,6 +1789,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rampa"
+          }
+        }
+      }
+    },
+    "Ramp length": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampa uzunluğu"
           }
         }
       }
@@ -1783,6 +2003,16 @@
         }
       }
     },
+    "Slope": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eğim"
+          }
+        }
+      }
+    },
     "Slow down": {
       "localizations": {
         "tr": {
@@ -1819,6 +2049,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Basamak"
+          }
+        }
+      }
+    },
+    "Step height": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamak yüksekliği"
           }
         }
       }
@@ -1923,6 +2163,16 @@
         }
       }
     },
+    "Tape measure": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şerit metre"
+          }
+        }
+      }
+    },
     "Text in the photo was ignored.": {
       "localizations": {
         "tr": {
@@ -1983,12 +2233,32 @@
         }
       }
     },
+    "This finding isn't available any more.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bulgu artık mevcut değil."
+          }
+        }
+      }
+    },
     "This finding was already published and can't be changed here.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bu bulgu zaten yayımlandı, burada değiştirilemez."
+          }
+        }
+      }
+    },
+    "This finding was removed, so it can't take measurements.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bulgu kaldırıldı; ölçüm eklenemez."
           }
         }
       }
@@ -2009,6 +2279,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eşik"
+          }
+        }
+      }
+    },
+    "Threshold height": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşik yüksekliği"
           }
         }
       }
@@ -2073,6 +2353,16 @@
         }
       }
     },
+    "Turning space (diameter)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dönüş alanı (çap)"
+          }
+        }
+      }
+    },
     "Type": {
       "localizations": {
         "tr": {
@@ -2113,12 +2403,42 @@
         }
       }
     },
+    "Unit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birim"
+          }
+        }
+      }
+    },
     "Use the current photo as evidence": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Mevcut fotoğrafı kanıt olarak kullan"
+          }
+        }
+      }
+    },
+    "Value": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değer"
+          }
+        }
+      }
+    },
+    "Value in %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değer, %@ cinsinden"
           }
         }
       }
@@ -2153,6 +2473,16 @@
         }
       }
     },
+    "Visual estimate": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göz kararı tahmin"
+          }
+        }
+      }
+    },
     "Way in without steps": {
       "localizations": {
         "tr": {
@@ -2179,6 +2509,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Islak"
+          }
+        }
+      }
+    },
+    "What did you measure?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neyi ölçtünüz?"
           }
         }
       }
@@ -2259,6 +2599,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bunu istediğiniz zaman Lens menüsünden değiştirebilirsiniz. İzin vermeseniz de özellikleri kendiniz ekleyebilirsiniz."
+          }
+        }
+      }
+    },
+    "cm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cm"
+          }
+        }
+      }
+    },
+    "degrees": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "derece"
+          }
+        }
+      }
+    },
+    "mm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mm"
+          }
+        }
+      }
+    },
+    "percent": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yüzde"
+          }
+        }
+      }
+    },
+    "steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "basamak"
+          }
+        }
+      }
+    },
+    "± uncertainty (optional)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "± hata payı (isteğe bağlı)"
           }
         }
       }
