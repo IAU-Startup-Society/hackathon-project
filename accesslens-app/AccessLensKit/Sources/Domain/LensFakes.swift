@@ -20,19 +20,19 @@ public enum LensFixtures {
             findings: [
                 Finding(
                     id: UUID(), featureType: .stairs, visibility: .clearlyVisible,
-                    region: RegionBox(x0: 0.22, y0: 0.58, x1: 0.78, y1: 0.95),
+                    region: RegionBox(x0: 0.31, y0: 0.42, x1: 0.78, y1: 0.97),
                     attributes: FindingAttributes(visibleStepCount: 4, allStepsVisible: true, handrailLeft: .present, handrailRight: .notVisible),
                     limitations: [], origin: .aiSuggested, reviewState: .suggested, isFixture: true, evidenceFrameId: frameId
                 ),
                 Finding(
                     id: UUID(), featureType: .handrail, visibility: .partiallyVisible,
-                    region: RegionBox(x0: 0.12, y0: 0.50, x1: 0.24, y1: 0.92),
+                    region: RegionBox(x0: 0.25, y0: 0.36, x1: 0.33, y1: 0.95),
                     attributes: FindingAttributes(sides: .left),
                     limitations: [.partiallyOutOfFrame], origin: .aiSuggested, reviewState: .suggested, isFixture: true, evidenceFrameId: frameId
                 ),
                 Finding(
                     id: UUID(), featureType: .door, visibility: .clearlyVisible,
-                    region: RegionBox(x0: 0.38, y0: 0.20, x1: 0.62, y1: 0.58),
+                    region: RegionBox(x0: 0.42, y0: 0.10, x1: 0.66, y1: 0.42),
                     attributes: FindingAttributes(doorOperation: .manualSwing),
                     limitations: [.scaleNotDeterminable], origin: .aiSuggested, reviewState: .suggested, isFixture: true, evidenceFrameId: frameId
                 ),
