@@ -1,6 +1,6 @@
 # Phase 03 — AccessMap + AccessDNA
 
-> **Phase status:** NOT_STARTED — requires founder approval · **Last updated:** 2026-11-27
+> **Phase status:** IN_PROGRESS (started 2026-11-27 in parallel with 02 and 04 under [PARALLEL-WORK](../PARALLEL-WORK.md)) · **Last updated:** 2026-11-27
 > **Read first:** [12 Roadmap](../12-roadmap.md) → this file → [08 Accessibility engine](../08-accessibility-engine.md) · [04 UX §5.2–5.4, §6](../04-ux-and-design-system.md#52-needs-profile-editor-accessdna) · [07 API §4.2–4.4](../07-api-and-ai-contracts.md#42-catalog) · [06 Data model](../06-data-model.md) · [STATUS](../STATUS.md).
 
 ---
@@ -61,3 +61,30 @@ People can find real places on a native map, open a place and see the evidence (
 | Real data too sparse to show contrast | Capture the entrance carefully in Phase 02 (steps, handrails, ramp, door); show FX-01 only as a labelled fixture |
 | Engine edge cases eat time | Implement scopes incrementally: entrance → facility → route |
 | Map pin clutter | Limit to 200 per viewport; clustering later |
+
+## 9. Evidence (2026-11-27)
+
+### 9.1 Task status
+
+| ID | Status | Evidence |
+|---|---|---|
+| P03-T01 | DONE | `packages/engine` 1.0.0 (catalog `2026.11-1`): `catalog.ts`, `resolve.ts`, `evaluate.ts`, `facts.ts`; commits `a9f873d` + `e52757a` (the first missed the untracked files) |
+| P03-T02 | DONE | `pnpm --filter @accesslens/engine test` → **30/30**: 14 fixture cases of 08 §12.2–12.3 (A–E, FX-01-M ×2, -O, -C, -S, -B, FX-00 ×2, no-must-haves), FX-01-AI identical to FX-01 for A–E, the seven §12.4 invariants with fast-check (400 runs each; invariant 6 for single-source evidence — see [08 §14 E15](../08-accessibility-engine.md#14-implementation-notes--engine-100-catalog-202611-1-phase-03-2026-11-27)), general-facts tests. Fixtures in `packages/engine/fixtures/`, all `dataset: "fixture"` |
+| P03-T03 | DONE | Migration `0007_p03_facts` (`7d48179`); `test/integration/facts-schema.test.ts` (CHECK lists = contract registries, unit/quantity, uniqueness, cascade). `PlaceFactsRepository` assembles `PlaceFacts` from published observations (Phase 02 `0004`) + measurements + verifications; FX-01 uses the labelled fixture facts while it has no published rows |
+| P03-T04 | DONE | `GET /v1/catalog`, `POST /v1/suitability/evaluate`, `POST /v1/places/query`, `GET /v1/places/search`, place-detail facts/sources (`e52757a`, `0508c23` hasTour). `test/integration/suitability.test.ts`; **profile never logged**: `test/e2e/profile-logging.test.ts` starts the real API at `LOG_LEVEL=trace`, sends canary profiles (valid and invalid) and asserts no canary in stdout/stderr — a deliberate `stdout.write(body)` mutation made it fail, so the test bites |
+| P03-T05 | DONE (simulator) | iOS `2b6c952`: Domain profile model/templates/store; DomainTests 27 + ProfileFeatureTests 13 pass on iPhone 17 simulator; backup exclusion asserted; **complete file protection still to be confirmed on a device** (the simulator may not report it) |
+| P03-T06 | IN_PROGRESS | — |
+| P03-T07 | IN_PROGRESS | — |
+| P03-T08 | DONE (simulator) | Template picker, editor, Me list, `ProfileSwitcherChip`; `ProfilesUITests` with accessibility audits passes. Chip placement on Explore/detail comes with T06/T07 |
+| P03-T09 | IN_PROGRESS | ProfileFeature catalog 114 keys EN+TR done; Explore/Place strings pending |
+| P03-T10 | DONE (API) | `ce25f18`: list with summary + cursor, put mine; reviews proven not to change results. iOS display with T07 |
+| P03-T11 | NOT_STARTED | P1; the endpoint lives under `/observations/{id}` (Phase 02's module) and maintains `observations.verification_level` — to agree with Phase 02 in Phase 05 |
+
+API suite on `accesslens_test_p03`: **219/219** (all sessions' committed tests).
+
+### 9.2 Carry forward
+
+- Catalog `2026.11-1`, engine `1.0.0`. Implementation choices E1–E16: [08 §14](../08-accessibility-engine.md#14-implementation-notes--engine-100-catalog-202611-1-phase-03-2026-11-27) (Q-ENG-01); registry additions `no_door`, `elevatorAbsent` (Q-ENG-02).
+- FX-01 fixture facts are dated 2026-11-20/22: the elevator report leaves its 30-day window on **2026-12-22**, after which FX-01 shows R06 `EVIDENCE_STALE` (correct behaviour, not a bug).
+- The real place (T Blok) has **no published observations yet** → `NO_DATA` until Phase 02 publishes.
+
