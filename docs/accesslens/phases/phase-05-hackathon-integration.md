@@ -1,6 +1,6 @@
 # Phase 05 — Hackathon Integration and Demo
 
-> **Phase status:** NOT_STARTED — requires founder approval · **Last updated:** 2026-11-27
+> **Phase status:** IN_PROGRESS — started 2026-11-27 ~23:30 with founder approval (Phase 02's exit gate still needs the device run; Mac-side tasks first) · **Last updated:** 2026-11-27
 > **Read first:** [13 Hackathon execution](../13-hackathon-execution.md) → this file → [14 Pitch & demo](../14-pitch-and-demo.md) · [11 Testing §4, §8](../11-testing-and-evaluation.md#4-end-to-end-scenario-capture-to-discovery) · [10 Security §11](../10-security-privacy-and-trust.md#11-security-controls-checklist) · [STATUS](../STATUS.md).
 
 ---
@@ -53,3 +53,42 @@ Everything shown is real or visibly labelled (recorded result, fixture, added ma
 | Late integration surprises | Integration run 1 by mid-day |
 | Stage network | Phone hotspot; labelled replay |
 | Overclaiming under pressure | Claims checklist reviewed by a second person |
+
+## 8. Progress and evidence (2026-11-27, session hackathon-e5)
+
+| ID | Status | Evidence |
+|---|---|---|
+| P05-T01, T03, T11, T12 | NOT_STARTED — need the founder with the iPhone at T Blok | Integration runs and real capture through the app cannot be done from the Mac |
+| P05-T04 | PARTLY DONE | `/v1/ready` on :3310 → `{"status":"ready", database ok, storage ok, aiProvider ok, aiProviderId "gemini"}`; tunnel `https://publisher-facing-congrats.ngrok-free.dev` → :3310; AI budget cap = config default **$2/day** (`AI_DAILY_BUDGET_USD` not set in `.env`); model `gemini-3.5-flash-lite`. **Open:** the :3310 process predates `b701ce7` (no measurements/verifications endpoints) — the founder restarts it (STATUS §7); the permission guard refused a session restart twice |
+| P05-T08 | DONE (small sample) | See §8.1 |
+| P05-T10 | DONE | See §8.2 |
+
+### 8.1 Mini AI evaluation (P05-T08)
+
+**Setup:** 14 real, people-free İAÜ Florya T Blok frames (founder's photos 2026-11-27; 0824 left out because of a large portrait poster; frames with people were never used), prepared exactly like keyframes (`reencodeImage`: upright, metadata stripped, long edge 1920, q82), run through the production adapter `GeminiAnalysisProvider` + `postProcess` — model `gemini-3.5-flash-lite`, prompt `kf-2026.11-1`, 2026-11-27 20:49 UTC, from the Mac (not the phone, not through the API). Ground truth labelled by a person (this session) from the images: stairs, door, elevator, handrail per frame. Scripts and raw results are outside git (`accesslens-backend/var/eval/`, scratchpad) — 14 frames is a smoke test, **not an accuracy claim** (target was 20; only 14 permitted people-free frames exist).
+
+| Measure | Result |
+|---|---|
+| Stairs found (frames) | 3 / 3 (all boxed) |
+| Elevator found | 3 / 3 |
+| Door found | 9 / 10 — missed: 7143c, a close-up of the classroom-19 door with its sign (no observations at all) |
+| Handrails found (stairs frames with handrails) | 2 / 2 |
+| Step-free / ramp hallucinations | **0** — no ramp, curb ramp or step-free claim in any frame |
+| Misleading positives | `entrance` suggested for 4 interior doors (0820, 0821, 0822, 0825 — fire/corridor doors), i.e. the entrance step-free question would be offered at a non-entrance; outdoor stairs 0813c: `handrailRight: present`, while the founder's published observation says absent on the right (the image shows posts on the right — a person must decide) |
+| Step counts | Not reliable: 0812 reports `visibleStepCount 6, allStepsVisible true` for an entrance flight that shows clearly more steps; human confirmation stays required (as designed) |
+| Latency (adapter, Mac → Gemini) | median **1.48 s**, max 2.09 s (n = 14) |
+| Cost (price-table estimate) | **$0.0194** total, ≈ $0.0014 per frame (plus one discarded run of the same 14 frames, ≈ $0.02, due to a script bug) |
+
+**For the pitch:** say "suggestions on 14 real campus frames found every staircase and elevator; it never suggested a ramp that wasn't there; a person confirms every suggestion" — not an accuracy percentage. Carry to Phase 07: entrance-vs-interior-door confusion, step counts.
+
+### 8.2 Security smoke checks (P05-T10, 13 §6)
+
+| Check | How | Result |
+|---|---|---|
+| No provider key in the app bundle | `grep -rla` over the four built `Demo-iphoneos/AccessLens.app` bundles (`DerivedData/device`, `e5`, `p02`, `p03`) for `AIza`, `sk-ant`, `sk-proj` and the first/last characters of the configured key; positive control: the ngrok host is found in each bundle | ✅ 0 matches |
+| Guest cannot publish | Live :3310, fixture place FX-01: guest scan + manual observation → `POST /scans/{id}/publish` | ✅ 403 |
+| Another user's scan / observation | Second guest: `GET /scans/{id}` and `PATCH /observations/{id}` | ✅ 404 / 404; no token → 401; smoke scan deleted (204) |
+| Public images have no EXIF/GPS | All 20 served images of tour v3 (10 display + 10 thumbnails) checked with sharp (`exif`, `xmp`, `iptc`) and for the strings iPhone/Apple/GPS | ✅ no metadata; one "GPS" byte match was inside the entropy-coded scan data (after SOS; segments only DQT/SOF2/DHT), not a metadata block |
+| Logs clean | `var/device-server-3310.log` (259 lines) for `Bearer `, `"accessToken"`, `"refreshToken"`, `"authorization"`, profile keys, base64/JPEG bytes | ✅ 0 matches; API test `profile-logging.test.ts` also guards this |
+| **Finding** | ngrok's local inspector (`127.0.0.1:4040`, running now) keeps full request bodies incl. evaluate profiles | ⚠️ For the demo run ngrok with `--inspect=false` (or clear the inspector) |
+
