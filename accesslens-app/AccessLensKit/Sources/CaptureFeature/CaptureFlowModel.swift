@@ -11,6 +11,8 @@ public final class CaptureFlowModel {
         case addPlace
         case checkpoint
         case stepFree
+        /// "From here you can reach…" (P04-T11, optional, contributors only).
+        case connect
         case publish
         case done
     }
@@ -87,12 +89,23 @@ public final class CaptureFlowModel {
     @ObservationIgnored private let capture: any CaptureService
     @ObservationIgnored private let lens: any LensService
     @ObservationIgnored private let locationProvider: any LocationProviding
+    @ObservationIgnored let connectionsService: (any ConnectionsService)?
 
-    public init(draft: CaptureDraft, capture: any CaptureService, lens: any LensService, location: any LocationProviding) {
+    // Connections (P04-T11)
+    public internal(set) var existingConnections: [CheckpointConnection] = []
+    public internal(set) var addedConnections: [CheckpointConnection] = []
+    public internal(set) var savingConnection = false
+    public var connectError: String?
+
+    public init(
+        draft: CaptureDraft, capture: any CaptureService, lens: any LensService, location: any LocationProviding,
+        connections: (any ConnectionsService)? = nil
+    ) {
         self.draft = draft
         self.capture = capture
         self.lens = lens
         self.locationProvider = location
+        self.connectionsService = connections
         if let fix = draft.location { self.location = .located(fix) }
     }
 
@@ -267,7 +280,7 @@ public final class CaptureFlowModel {
 
     public func chooseCheckpoint(_ checkpoint: Checkpoint) {
         self.checkpoint = checkpoint
-        path.append(checkpoint.type == .entrance ? .stepFree : .publish)
+        path.append(checkpoint.type == .entrance ? .stepFree : stepAfterEntrance)
     }
 
     public func createCheckpoint(_ new: NewCheckpoint) async -> Bool {
@@ -300,7 +313,7 @@ public final class CaptureFlowModel {
     public func answerStepFree(_ answer: StepFreeAnswer) async {
         guard answer != .notSure else {
             stepFreeSaved = .notSure
-            path.append(.publish)
+            path.append(stepAfterEntrance)
             return
         }
         var attributes = FindingAttributes()
@@ -326,7 +339,7 @@ public final class CaptureFlowModel {
             stepFreeSaved = answer
             formError = nil
             await loadScan()
-            path.append(.publish)
+            path.append(stepAfterEntrance)
         } catch {
             formError = CaptureText.message(error)
         }

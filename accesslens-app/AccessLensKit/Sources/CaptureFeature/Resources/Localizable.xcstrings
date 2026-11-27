@@ -111,6 +111,26 @@
         }
       }
     },
+    "Add a link": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı ekle"
+          }
+        }
+      }
+    },
+    "Add link": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantıyı ekle"
+          }
+        }
+      }
+    },
     "Add place": {
       "localizations": {
         "tr": {
@@ -131,12 +151,32 @@
         }
       }
     },
+    "Already linked": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaten bağlı"
+          }
+        }
+      }
+    },
     "Already published.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Zaten yayımlandı."
+          }
+        }
+      }
+    },
+    "Another checkpoint": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir kontrol noktası"
           }
         }
       }
@@ -167,6 +207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yayımlamadan önce"
+          }
+        }
+      }
+    },
+    "Both ways": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki yönde"
           }
         }
       }
@@ -211,12 +261,32 @@
         }
       }
     },
+    "Choose a checkpoint": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol noktası seçin"
+          }
+        }
+      }
+    },
     "Close": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kapat"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam"
           }
         }
       }
@@ -257,6 +327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaldırım rampası"
+          }
+        }
+      }
+    },
+    "Direction": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yön"
           }
         }
       }
@@ -391,6 +471,16 @@
         }
       }
     },
+    "From here you can reach…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buradan şuraya ulaşabilirsiniz…"
+          }
+        }
+      }
+    },
     "Further away": {
       "localizations": {
         "tr": {
@@ -447,6 +537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sağlık"
+          }
+        }
+      }
+    },
+    "How": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl"
           }
         }
       }
@@ -521,6 +621,16 @@
         }
       }
     },
+    "Link added": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı eklendi"
+          }
+        }
+      }
+    },
     "Link an Apple Maps place (optional)": {
       "localizations": {
         "tr": {
@@ -537,6 +647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple Haritalar'a bağlandı: %@"
+          }
+        }
+      }
+    },
+    "Links": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantılar"
           }
         }
       }
@@ -891,6 +1011,16 @@
         }
       }
     },
+    "Only contributors can add links between checkpoints.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol noktaları arasında bağlantıyı yalnızca katkıda bulunanlar ekleyebilir."
+          }
+        }
+      }
+    },
     "Only contributors can add places. Your findings stay saved privately.": {
       "localizations": {
         "tr": {
@@ -907,6 +1037,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bunu yalnızca katkıda bulunanlar yapabilir. Davet kodunuz var mı?"
+          }
+        }
+      }
+    },
+    "Only from here to there": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca buradan oraya"
+          }
+        }
+      }
+    },
+    "Only from there to here": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca oradan buraya"
+          }
+        }
+      }
+    },
+    "Optional. Record which other checkpoint you can get to from %@, and how. This only records that the two spots are linked and how — it doesn't say whether the way is usable.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İsteğe bağlı. %@ noktasından hangi kontrol noktasına, nasıl gidilebildiğini kaydedin. Bu yalnızca iki noktanın bağlı olduğunu ve nasıl bağlandığını kaydeder — yolun kullanılabilir olup olmadığını söylemez."
           }
         }
       }
@@ -1301,6 +1461,16 @@
         }
       }
     },
+    "Skip": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atla"
+          }
+        }
+      }
+    },
     "Some details aren't valid. Check them and try again.": {
       "localizations": {
         "tr": {
@@ -1347,6 +1517,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zemin"
+          }
+        }
+      }
+    },
+    "That checkpoint isn't available any more.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O kontrol noktası artık mevcut değil."
           }
         }
       }
@@ -1431,6 +1611,16 @@
         }
       }
     },
+    "This link is already recorded.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bağlantı zaten kayıtlı."
+          }
+        }
+      }
+    },
     "This name is already taken. Try another.": {
       "localizations": {
         "tr": {
@@ -1447,6 +1637,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eşik"
+          }
+        }
+      }
+    },
+    "To": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nereye"
           }
         }
       }
@@ -1527,6 +1727,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu noktayı kullan"
+          }
+        }
+      }
+    },
+    "Walkway or corridor": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüme yolu veya koridor"
           }
         }
       }
@@ -1617,6 +1827,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Herkese açık adınız yayımladıklarınızla birlikte gösterilir. 3–32 küçük harf, rakam veya tire kullanın."
+          }
+        }
+      }
+    },
+    "both ways": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iki yönde"
+          }
+        }
+      }
+    },
+    "only from here": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yalnızca buradan"
+          }
+        }
+      }
+    },
+    "only towards here": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yalnızca buraya doğru"
           }
         }
       }

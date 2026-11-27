@@ -9,6 +9,7 @@ import UIKit
 public struct CaptureFlowView: View {
     @Environment(\.captureService) private var capture
     @Environment(\.lensService) private var lens
+    @Environment(\.connectionsService) private var connections
     @State private var model: CaptureFlowModel?
     private let draft: CaptureDraft
     private let makeLocation: @MainActor () -> any LocationProviding
@@ -29,7 +30,7 @@ public struct CaptureFlowView: View {
             CaptureFlowContent(model: model, onClose: onClose)
         } else {
             ProgressView().onAppear {
-                model = CaptureFlowModel(draft: draft, capture: capture, lens: lens, location: makeLocation())
+                model = CaptureFlowModel(draft: draft, capture: capture, lens: lens, location: makeLocation(), connections: connections)
             }
         }
     }
@@ -48,6 +49,7 @@ struct CaptureFlowContent: View {
                     case .addPlace: AddPlaceView(model: model, invite: { invitePresented = true })
                     case .checkpoint: CheckpointStepView(model: model, invite: { invitePresented = true })
                     case .stepFree: StepFreeView(model: model)
+                    case .connect: ConnectStepView(model: model)
                     case .publish: PublishView(model: model, invite: { invitePresented = true })
                     case .done: DoneView(model: model, invite: { invitePresented = true }, close: onClose)
                     }
