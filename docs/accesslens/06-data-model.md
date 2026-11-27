@@ -397,6 +397,8 @@ Reviews are **subjective experience**. They are shown separately from verified f
 
 ### 4.8 Tours (AccessView)
 
+> **Implemented (Phase 04, migration `0005_p04_tours`) with these deviations:** author text is bilingual — `tours.title`, `tour_nodes.caption`, `tour_links.label`, `hotspots.label_override` are `jsonb {"en": …, "tr": …}` with both languages non-empty (ADR-017; [09 §6.3](09-spatial-experience.md#63-capture-and-authoring-workflow) step 6), not `text`; `created_at` on every table; extra integrity: anchor-shape CHECKs, `UNIQUE (from_node_id, to_node_id)`, `UNIQUE (tour_id, sort_index)`, at most one published tour per `(place_id, kind)`, published tours need `published_at`, info hotspots need a label.
+
 ```sql
 CREATE TABLE tours (
   id             uuid PRIMARY KEY,
