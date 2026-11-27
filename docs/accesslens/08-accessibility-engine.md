@@ -378,3 +378,26 @@ Coverage for case A: applicable = 11 (R01, R03, R04, R05, R06, R07, R08, R09, R1
 - Decide whether imported OpenStreetMap accessibility tags should ever count as tier-1 evidence, and how to label them (Q-DATA-03).
 - Calibrate measurement method uncertainties with a small field study (Phase 07).
 - Decide whether route-scope requirements need distance or effort measures (stamina profiles) before route geometry exists.
+
+## 14. Implementation notes — engine 1.0.0, catalog 2026.11-1 (Phase 03, 2026-11-27)
+
+Implemented in `accesslens-backend/packages/engine` (pure TypeScript, no I/O). Every fixture in §12 passes ([phase-03 evidence](phases/phase-03-map-and-personalization.md#9-evidence-2026-11-27)). Where this spec left a choice open, the engine does the following; each point is covered by a fixture or property test.
+
+| # | Topic | What the engine does | Why |
+|---|---|---|---|
+| E1 | Missing parameters (§3) | A requirement turned on whose required parameter is `null` is left out of `results` and coverage and listed in `inactiveRequirements` with `PARAMETER_MISSING` | §3 says such requirements become `off`; listing them lets the UI ask for the value ("Needs your width") |
+| E2 | Elevator status (R06) | Satisfied only with a **fresh** (30-day) `operational` report; presence alone gives `NO_RECENT_CHECK` | Required by FX-01-S (stale report → unknown) |
+| E3 | `step-free = no` with `maxSteps = 0` (R01) | `not_satisfied` (`STEPS_EXCEED_LIMIT`) even without a step count | No step-free route means at least one step |
+| E4 | R03 scope | Entrance only: n/a when entry is via steps or step-free by level/lift/elevator; main-route ramps are **not yet** merged in | Keeps entrance results single-source (invariant 7); route ramps follow with the Phase 05 chain |
+| E5 | Route checkpoints (R09, R12) | Main-route checkpoints of type `corridor`, `lobby`, `outdoor_path` (entrances and elevators are evaluated in their own scopes) | §6.3 maps passages to these types; FX-01 case A needs R09 ✓ |
+| E6 | R10 scope | Obstructions and route checks on route checkpoints, the chosen entrance and place level | Other entrances are not on the route used |
+| E7 | Facility "every known facility fails" (R08, R14) | `not_satisfied` only when **every** designated accessible restroom has a decisive fail; an unmeasured one keeps it `unknown` (+ `DESIGNATED_NOT_MEASURED`) | Conservative: unknown is never turned into a fail by omission |
+| E8 | Designated restroom + "none here" survey | R07 `conflicting` | Two human statements disagree |
+| E9 | `no_door` | Accepted as a profile door operation (R05) and as a fact value (R04/R13 → `NO_DOOR`); the 07 §5.2 `doorOperation` registry has no such value yet, so no observation produces it today | Matches the §3 profile example |
+| E10 | `place.elevator_absent` | Read from `place_survey.elevatorAbsent = true` if present → `ELEVATOR_ABSENT`; the attribute is not in the 07 §5.2 registry yet | Makes the reason code reachable once the registry adds it (Q-ENG-02) |
+| E11 | Disputes | A `dispute` counts against the observation's categorical facts; measurements of a disputed observation are still used | Measurement disputes need a measured counter-value (Phase 06) |
+| E12 | `venue_declared` measurements without uncertainty | Method default ±1 cm / ±1.0 pp, note `VENUE_DECLARED_ONLY` | Provisional, like the other defaults (§6.4) |
+| E13 | Unit conversion | `mm` → cm; slope `degrees` → percent via tan, interval converted at both ends | 06 allows these units |
+| E14 | Lead reason | `results` are sorted critical → preferred, then not satisfied → conflicting → unknown → satisfied → n/a; the first non-satisfied line is the lead (`SuitabilitySummary.lead`) | §10 "one most important reason" |
+| E15 | Invariant 6 (§12.4) | Tested for single-source evidence. With competing reports, an older disagreeing report ageing out can uncover a newer one and move a result to satisfied (e.g. old "no restroom" vs newer "designated restroom") — intended by §6.4/§6.5 | The literal invariant contradicts the newest-evidence rules |
+| E16 | `NO_DATA` | No observation passes eligibility **including** freshness (§6.1 rule 4) | Literal reading of §7.4 |

@@ -149,6 +149,8 @@ Schemas are abbreviated: `?` marks optional fields; every response object carrie
 
 `POST /v1/suitability/evaluate` → `{ placeIds: [...≤ 50], profile, asOf? }` → `{ results: [SuitabilityResult] }`. `SuitabilityResult` is specified in [08 §9](08-accessibility-engine.md#9-output-contract-summary). The server never stores or logs the profile; `asOf` defaults to the request time and is echoed in the result.
 
+> **As built (Phase 03, 2026-11-27, additive):** the response also has `notFound: [placeId]` (unknown, hidden, or a fixture in production); each result adds `isFixture` and `inactiveRequirements` (on but missing a parameter — [08 §14 E1](08-accessibility-engine.md#14-implementation-notes--engine-100-catalog-202611-1-phase-03-2026-11-27)); results are sorted so the first non-satisfied line is the lead reason. A profile whose `catalogVersion` differs from the server's is rejected with `400 validation_failed` (`/body/profile/catalogVersion`). `POST /v1/places/query` items carry `suitability: { status, coverage: { known, applicable }, lead: { requirementId, state, reason } | null }` and the response echoes `asOf`, `engineVersion`, `catalogVersion`. `GET /v1/places/{id}` adds optional `facts[]` (general facts with tier, date, unit, uncertainty, observation ids), `sources` and `factsAsOf` — still no personal result. Reviews: `GET /v1/places/{id}/reviews?cursor=&limit=` returns `{ items, nextCursor, summary }`. Schemas: `@accesslens/contracts` `suitability.ts`, `catalog.ts`, `places.ts`, `reviews.ts`.
+
 ### 4.5 Checkpoints and connections
 
 | Method & path | Purpose |

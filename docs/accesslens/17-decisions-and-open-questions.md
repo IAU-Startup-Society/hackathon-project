@@ -158,6 +158,8 @@ On 2026-11-27 the founder accepted ADR-002, 003, 004 (Drizzle), 005 (Gemini), 00
 | Q-USR-02 | Which information do stroller users and people with limited stamina need most? (evidence is thin) | Research | Phase 08 |
 | Q-EVT-01 | Pitch length, language, judging criteria, live-demo setup | Founder | Kickoff |
 | Q-NAME-01 | Final product name ([ADR-018](#adr-018--product-and-module-names)) | Founder | Before public release |
+| Q-ENG-01 | Engine 1.0.0 choices where 08 was open (E1–E16 in [08 §14](08-accessibility-engine.md#14-implementation-notes--engine-100-catalog-202611-1-phase-03-2026-11-27)) — confirm or change; changes need a new engine/catalog version and fixtures | Founder + product | Phase 05 |
+| Q-ENG-02 | Add `no_door` to `doorOperation` and `elevatorAbsent` to `place_survey` in the 07 §5.2 registry (engine already reads both) | Phase 02 owner + product | Phase 05 |
 
 ## 5. Blockers (genuinely blocking, as of 2026-11-27)
 

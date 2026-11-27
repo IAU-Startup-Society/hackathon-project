@@ -372,7 +372,9 @@ CREATE TABLE verifications (
 );
 ```
 
-`verification_level` is maintained by the API inside the same transaction that inserts a verification; it is never set directly by clients. A verifier cannot verify their own observation or one from a scan they took part in (checked in the service layer; covered by tests).
+`verification_level` is maintained by the API inside the same transaction that inserts a verification; it is never set directly by clients.
+
+> **As built (Phase 03, migration `0007_p03_facts`, 2026-11-27):** all three tables also have `created_at`; `measurements` adds `measurements_unit_matches_quantity` (lengths in `cm`/`mm`, slope in `percent`/`degrees`, `step_count` in `count`), `value >= 0` and `note` ≤ 500 characters; `reviews` adds `answers` must be a JSON object; indexes `measurements_observation`, `verifications_observation`, `reviews_place_updated` (visible reviews, newest first). Enum lists: `@accesslens/contracts` `facts.ts`. A verifier cannot verify their own observation or one from a scan they took part in (checked in the service layer; covered by tests).
 
 ### 4.7 Reviews
 
