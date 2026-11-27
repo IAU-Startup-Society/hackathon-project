@@ -8,7 +8,7 @@
  *                  [--publish --i-reviewed-the-images [--restroom-images-reviewed]]
  *
  * Contributor session: the first run needs TOUR_INVITE_CODE (and optionally TOUR_HANDLE) in the
- * environment; the refresh token is then kept in var/tour-loader.session.json (gitignored, 0600).
+ * environment; the refresh token is then kept in var/tour-loader[.<handle>].session.json (gitignored, 0600).
  *
  * Images: real photos are read from the manifest's `mediaDir` (OUTSIDE the repository, e.g.
  * ~/dev/accesslens-media/tours/<venue>/). `"image": "sample:<n>"` renders a labelled sample image
@@ -185,7 +185,10 @@ class Api {
   }
 }
 
-const SESSION_FILE = resolve('var/tour-loader.session.json');
+/** One saved session per contributor handle (TOUR_HANDLE), so fixture and real tours keep separate authors. */
+const SESSION_FILE = resolve(
+  process.env.TOUR_HANDLE ? `var/tour-loader.${process.env.TOUR_HANDLE.replace(/[^a-z0-9-]/g, '')}.session.json` : 'var/tour-loader.session.json',
+);
 
 async function signIn(api: Api): Promise<void> {
   try {

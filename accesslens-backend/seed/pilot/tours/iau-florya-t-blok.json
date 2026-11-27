@@ -1,54 +1,90 @@
 {
   "placeId": "53a2e98a-904e-8936-8ce6-27fb669542fa",
   "kind": "photo_walkthrough",
-  "title": { "en": "T Blok, floor -2: entrance to classroom 19", "tr": "T Blok, -2. kat: girişten Sınıf 19'a" },
+  "title": { "en": "T Blok: ground-floor entrance to floor -2", "tr": "T Blok: zemin girişten -2. kata" },
   "capturePermission": "İAÜ Rectorate (Rektörlük), written, as part of the event — founder statement 2026-11-27",
   "mediaDir": "~/dev/accesslens-media/tours/iau-florya-t-blok",
   "stops": [
     {
       "key": "entrance",
-      "image": "01-entrance.jpg",
-      "caption": { "en": "T Blok entrance", "tr": "T Blok girişi" },
-      "checkpoint": { "type": "entrance", "name": "T Blok girişi", "floorLevelIndex": 0, "floorLabel": "Zemin kat" },
+      "image": "raw/IMG_0812.HEIC",
+      "caption": { "en": "T Blok ground-floor entrance, at the top of the outdoor steps", "tr": "T Blok zemin kat girişi, dış basamakların üstünde" },
+      "checkpoint": { "type": "entrance", "name": "T Blok zemin girişi", "floorLevelIndex": 0, "floorLabel": "Zemin kat" },
       "hotspots": []
     },
     {
-      "key": "lobby",
-      "image": "02-lobby.jpg",
-      "caption": { "en": "Entrance hall", "tr": "Giriş holü" },
-      "checkpoint": { "type": "lobby", "name": "Giriş holü", "floorLevelIndex": 0, "floorLabel": "Zemin kat" },
+      "key": "outdoor-stairs",
+      "image": "derived/0813-outdoor-stairs-cropped.jpg",
+      "caption": { "en": "Outdoor stairs down to floor -1, to the right of the entrance", "tr": "Girişin sağından -1. kata inen dış merdiven" },
+      "checkpoint": { "type": "stairs", "name": "-1. kata inen dış merdiven", "floorLevelIndex": 0, "floorLabel": "Zemin kat" },
       "hotspots": []
     },
     {
-      "key": "stairs",
-      "image": "03-stairs.jpg",
+      "key": "b1-entrance",
+      "image": "raw/IMG_0816.HEIC",
+      "caption": { "en": "Floor -1 entrance (B1): sliding glass doors", "tr": "-1. kat girişi (B1): sürgülü cam kapılar" },
+      "checkpoint": { "type": "entrance", "name": "-1. kat girişi (B1)", "floorLevelIndex": -1, "floorLabel": "-1. kat" },
+      "hotspots": []
+    },
+    {
+      "key": "b1-corridor",
+      "image": "raw/IMG_0817.HEIC",
+      "caption": { "en": "Floor -1 corridor with the elevator", "tr": "-1. kat koridoru, asansörün olduğu yer" },
+      "checkpoint": { "type": "corridor", "name": "-1. kat asansör koridoru", "floorLevelIndex": -1, "floorLabel": "-1. kat" },
+      "hotspots": []
+    },
+    {
+      "key": "elevator",
+      "image": "raw/IMG_0818.HEIC",
+      "caption": { "en": "Elevator on floor -1", "tr": "-1. kat asansörü" },
+      "checkpoint": { "type": "elevator", "name": "-1. kat asansörü", "floorLevelIndex": -1, "floorLabel": "-1. kat" },
+      "hotspots": []
+    },
+    {
+      "key": "stair-door",
+      "image": "raw/IMG_0822.HEIC",
+      "caption": { "en": "Emergency exit door to the stairwell", "tr": "Merdiven boşluğuna açılan acil çıkış kapısı" },
+      "checkpoint": { "type": "stairs", "name": "İç merdiven (-1 → -2)", "floorLevelIndex": -1, "floorLabel": "-1. kat" },
+      "hotspots": []
+    },
+    {
+      "key": "inner-stairs",
+      "image": "raw/IMG_0823.HEIC",
       "caption": { "en": "Stairs down to floor -2", "tr": "-2. kata inen merdiven" },
-      "checkpoint": { "type": "stairs", "name": "-2. kata inen merdiven", "floorLevelIndex": 0, "floorLabel": "Zemin kat" },
+      "checkpoint": { "type": "stairs", "name": "İç merdiven (-1 → -2)", "floorLevelIndex": -1, "floorLabel": "-1. kat" },
       "hotspots": []
     },
     {
-      "key": "corridor",
-      "image": "04-corridor.jpg",
-      "caption": { "en": "Floor -2 corridor", "tr": "-2. kat koridoru" },
+      "key": "b2-door",
+      "image": "raw/IMG_0825.HEIC",
+      "caption": { "en": "Door to floor -2 (sign \"KAT:-2\")", "tr": "-2. kat kapısı (\"KAT:-2\" tabelası)" },
       "checkpoint": { "type": "corridor", "name": "-2. kat koridoru", "floorLevelIndex": -2, "floorLabel": "-2. kat" },
       "hotspots": []
     },
     {
-      "key": "classroom-19",
-      "image": "05-classroom-19.jpg",
-      "caption": { "en": "Classroom 19 door", "tr": "Sınıf 19 kapısı" },
-      "checkpoint": { "type": "room", "name": "Sınıf 19 (-2. kat)" },
+      "key": "b2-corridor",
+      "image": "raw/IMG_0826.HEIC",
+      "caption": { "en": "Floor -2 corridor", "tr": "-2. kat koridoru" },
+      "checkpoint": { "type": "corridor", "name": "-2. kat koridoru", "floorLevelIndex": -2, "floorLabel": "-2. kat" },
       "hotspots": []
     }
   ],
   "links": [
-    { "from": "entrance", "to": "lobby", "label": { "en": "Into the entrance hall", "tr": "Giriş holüne" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } },
-    { "from": "lobby", "to": "entrance", "label": { "en": "Back to the entrance", "tr": "Girişe dön" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } },
-    { "from": "lobby", "to": "stairs", "label": { "en": "To the stairs", "tr": "Merdivene" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } },
-    { "from": "stairs", "to": "lobby", "label": { "en": "Back to the entrance hall", "tr": "Giriş holüne dön" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } },
-    { "from": "stairs", "to": "corridor", "label": { "en": "Down to the floor -2 corridor", "tr": "-2. kat koridoruna in" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 }, "connectionMode": "stairs" },
-    { "from": "corridor", "to": "stairs", "label": { "en": "Back to the stairs", "tr": "Merdivene dön" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } },
-    { "from": "corridor", "to": "classroom-19", "label": { "en": "To classroom 19", "tr": "Sınıf 19'a" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } },
-    { "from": "classroom-19", "to": "corridor", "label": { "en": "Back to the corridor", "tr": "Koridora dön" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.5 } }
+    { "from": "entrance", "to": "outdoor-stairs", "label": { "en": "To the stairs down to floor -1", "tr": "-1. kata inen merdivene" }, "anchor": { "kind": "image", "x": 0.9, "y": 0.6 } },
+    { "from": "outdoor-stairs", "to": "entrance", "label": { "en": "Back to the entrance", "tr": "Girişe dön" }, "anchor": { "kind": "image", "x": 0.9, "y": 0.15 } },
+    { "from": "outdoor-stairs", "to": "b1-entrance", "label": { "en": "Down to the floor -1 entrance", "tr": "-1. kat girişine in" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.35 }, "connectionMode": "stairs" },
+    { "from": "b1-entrance", "to": "outdoor-stairs", "label": { "en": "Back to the outdoor stairs", "tr": "Dış merdivene dön" }, "anchor": { "kind": "image", "x": 0.08, "y": 0.85 } },
+    { "from": "b1-entrance", "to": "b1-corridor", "label": { "en": "Into the floor -1 corridor", "tr": "-1. kat koridoruna" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.6 } },
+    { "from": "b1-corridor", "to": "b1-entrance", "label": { "en": "Back to the floor -1 entrance", "tr": "-1. kat girişine dön" }, "anchor": { "kind": "image", "x": 0.08, "y": 0.85 } },
+    { "from": "b1-corridor", "to": "elevator", "label": { "en": "To the elevator", "tr": "Asansöre" }, "anchor": { "kind": "image", "x": 0.52, "y": 0.55 } },
+    { "from": "elevator", "to": "b1-corridor", "label": { "en": "Back to the corridor", "tr": "Koridora dön" }, "anchor": { "kind": "image", "x": 0.1, "y": 0.85 } },
+    { "from": "b1-corridor", "to": "stair-door", "label": { "en": "To the stairwell door", "tr": "Merdiven kapısına" }, "anchor": { "kind": "image", "x": 0.88, "y": 0.6 } },
+    { "from": "stair-door", "to": "b1-corridor", "label": { "en": "Back to the corridor", "tr": "Koridora dön" }, "anchor": { "kind": "image", "x": 0.9, "y": 0.85 } },
+    { "from": "stair-door", "to": "inner-stairs", "label": { "en": "Through the door to the stairs", "tr": "Kapıdan merdivene" }, "anchor": { "kind": "image", "x": 0.52, "y": 0.6 } },
+    { "from": "inner-stairs", "to": "stair-door", "label": { "en": "Back to the stairwell door", "tr": "Merdiven kapısına dön" }, "anchor": { "kind": "image", "x": 0.15, "y": 0.12 } },
+    { "from": "inner-stairs", "to": "b2-door", "label": { "en": "Down to floor -2", "tr": "-2. kata in" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.72 }, "connectionMode": "stairs" },
+    { "from": "b2-door", "to": "inner-stairs", "label": { "en": "Back up the stairs", "tr": "Merdivene geri dön" }, "anchor": { "kind": "image", "x": 0.1, "y": 0.85 } },
+    { "from": "b2-door", "to": "b2-corridor", "label": { "en": "Into the floor -2 corridor", "tr": "-2. kat koridoruna" }, "anchor": { "kind": "image", "x": 0.5, "y": 0.55 } },
+    { "from": "b2-corridor", "to": "b2-door", "label": { "en": "Back to the stairwell door", "tr": "Merdiven kapısına dön" }, "anchor": { "kind": "image", "x": 0.1, "y": 0.85 } }
   ]
 }
