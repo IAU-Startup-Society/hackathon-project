@@ -28,6 +28,7 @@ import { createPool, runMigrations } from '../../src/db/database.js';
 import { FX01 } from '../../src/seed/fixtures.js';
 import { seedDatabase } from '../../src/seed/seed.js';
 import { expectContract, expectProblem, fakeJpeg, injector, multipart } from '../helpers.js';
+import { jpegWithMetadata } from '../media-fixtures.js';
 
 const url = process.env.TEST_DATABASE_URL;
 
@@ -88,7 +89,8 @@ describe.skipIf(!url)('API (integration)', () => {
     inject = injector(app);
 
     prodApp = await createApp(
-      loadConfig({ ...baseEnv(), APP_ENV: 'production', AI_PROVIDER: 'gemini', GEMINI_API_KEY: 'dummy-not-used' }),
+      // GEMINI_BASE_URL points at a closed local port: tests never reach Google.
+      loadConfig({ ...baseEnv(), APP_ENV: 'production', AI_PROVIDER: 'gemini', GEMINI_API_KEY: 'dummy-not-used', GEMINI_BASE_URL: 'http://127.0.0.1:9' }),
     );
     await prodApp.init();
     await prodApp.getHttpAdapter().getInstance().ready();
@@ -409,9 +411,12 @@ describe.skipIf(!url)('API (integration)', () => {
       const mp = multipart(parts);
       return i({ method: 'POST', url: `/v1/scans/${id}/frames`, headers: { ...bearer(t), ...mp.headers }, payload: mp.payload });
     };
-    const image = (jpeg = fakeJpeg(1440, 1920)) => ({ name: 'image', value: jpeg, filename: 'k.jpg', contentType: 'image/jpeg' });
+    // A real, decodable JPEG (Phase 02 re-encodes every keyframe with sharp); fakeJpeg only for header-level checks.
+    let keyframe: Buffer;
+    const image = (jpeg: Buffer = keyframe) => ({ name: 'image', value: jpeg, filename: 'k.jpg', contentType: 'image/jpeg' });
 
     beforeAll(async () => {
+      keyframe = await jpegWithMetadata(1440, 1920);
       token = (await guest()).accessToken;
       const res = await inject({
         method: 'POST',
@@ -517,18 +522,19 @@ describe.skipIf(!url)('API (integration)', () => {
       expect(extra.errors![0]!.pointer).toBe('/body/profile');
     });
 
-    it('with AI_PROVIDER=gemini (no adapter yet) analysis is 503 and readiness says error', async () => {
+    it('with AI_PROVIDER=gemini and the provider unreachable, analysis is 503 analysis_provider_unavailable', async () => {
       const t = (await guest(injectProd)).accessToken;
       const scan = expectContract(
         ScanCreated,
         (await injectProd({ method: 'POST', url: '/v1/scans', headers: bearer(t), payload: { deviceTier: 'photo_only', appVersion: '1' } })).json(),
       );
       expectProblem(await frame(scan.id, [image(), { name: 'meta', value: meta() }], t, injectProd), 503, 'analysis_provider_unavailable');
+      // Readiness only checks configuration (a key is set), never the network.
       const ready = await injectProd({ method: 'GET', url: '/v1/ready' });
-      expect(ready.statusCode).toBe(503);
+      expect(ready.statusCode).toBe(200);
       expect(ready.json()).toEqual({
-        status: 'not_ready',
-        checks: { database: 'ok', storage: 'ok', aiProvider: 'error' },
+        status: 'ready',
+        checks: { database: 'ok', storage: 'ok', aiProvider: 'ok' },
         aiProviderId: 'gemini',
       });
     });

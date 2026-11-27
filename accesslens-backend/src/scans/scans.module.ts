@@ -1,12 +1,15 @@
 import { Module } from '@nestjs/common';
 import { AnalysisModule } from '../analysis/analysis.module.js';
+import { MediaModule } from '../media/media.module.js';
+import { ObservationsModule } from '../observations/observations.module.js';
 import { PlacesModule } from '../places/places.module.js';
-import { ScanStore } from './scan.store.js';
 import { ScansController } from './scans.controller.js';
+import { ScansService } from './scans.service.js';
 
+/** Imports ObservationsModule so its controller is registered without touching app.module.ts. */
 @Module({
-  imports: [AnalysisModule, PlacesModule],
+  imports: [AnalysisModule, MediaModule, PlacesModule, ObservationsModule],
   controllers: [ScansController],
-  providers: [ScanStore],
+  providers: [ScansService],
 })
 export class ScansModule {}

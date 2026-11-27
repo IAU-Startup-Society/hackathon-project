@@ -2816,7 +2816,8 @@
               "rejected",
               "already_published",
               "no_place",
-              "checkpoint_mismatch"
+              "checkpoint_mismatch",
+              "fixture_data"
             ]
           }
         },

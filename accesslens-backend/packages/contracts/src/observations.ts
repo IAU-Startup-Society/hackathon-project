@@ -224,6 +224,8 @@ export const PUBLISH_SKIP_CODES = [
   'already_published',
   'no_place',
   'checkpoint_mismatch',
+  /** Fixture/recorded results never reach a real (non-fixture) place. */
+  'fixture_data',
 ] as const;
 
 export const PublishAttestation = z.object({

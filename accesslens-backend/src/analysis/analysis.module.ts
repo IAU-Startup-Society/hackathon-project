@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { APP_CONFIG, type AppConfig } from '../config/config.js';
+import { AnalysisLimits } from './analysis-limits.js';
 import { AnalysisService } from './analysis.service.js';
-import { FixtureAnalysisProvider, NotImplementedProvider } from './fixture.provider.js';
+import { FixtureAnalysisProvider } from './fixture.provider.js';
+import { GeminiAnalysisProvider } from './gemini.provider.js';
 import { ANALYSIS_PROVIDER } from './provider.js';
 
 @Module({
@@ -9,12 +11,19 @@ import { ANALYSIS_PROVIDER } from './provider.js';
     {
       provide: ANALYSIS_PROVIDER,
       inject: [APP_CONFIG],
-      // AI_PROVIDER selects the adapter (07 §5.6). Gemini arrives in Phase 02.
+      // AI_PROVIDER selects the adapter (07 §5.6). Config validation requires GEMINI_API_KEY for gemini.
       useFactory: (config: AppConfig) =>
-        config.AI_PROVIDER === 'fixture' ? new FixtureAnalysisProvider() : new NotImplementedProvider('gemini'),
+        config.AI_PROVIDER === 'gemini'
+          ? new GeminiAnalysisProvider({
+              apiKey: config.GEMINI_API_KEY!,
+              model: config.GEMINI_MODEL,
+              ...(config.GEMINI_BASE_URL ? { baseUrl: config.GEMINI_BASE_URL } : {}),
+            })
+          : new FixtureAnalysisProvider(),
     },
     AnalysisService,
+    AnalysisLimits,
   ],
-  exports: [ANALYSIS_PROVIDER, AnalysisService],
+  exports: [ANALYSIS_PROVIDER, AnalysisService, AnalysisLimits],
 })
 export class AnalysisModule {}

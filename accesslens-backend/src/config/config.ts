@@ -34,6 +34,15 @@ export const configSchema = z
     AI_PROVIDER: z.enum(['fixture', 'gemini']).default('fixture'),
     GEMINI_API_KEY: z.string().min(1).optional(),
     GEMINI_MODEL: z.string().min(1).default('gemini-4-hydrogen'),
+    /** Override only for tests/proxies (e.g. an unreachable local URL so tests never call Google). */
+    GEMINI_BASE_URL: z.url().optional(),
+
+    // Analysis limits and budget (07 §3.3, P02-T05)
+    ANALYSES_PER_DAY_GUEST: z.coerce.number().int().positive().default(20),
+    ANALYSES_PER_DAY_CONTRIBUTOR: z.coerce.number().int().positive().default(200),
+    ANALYSES_PER_MINUTE: z.coerce.number().int().positive().default(6),
+    /** Global daily AI spend cap in USD (estimate from the price table, 16); 0 disables live analysis. */
+    AI_DAILY_BUDGET_USD: z.coerce.number().min(0).default(2),
   })
   .superRefine((cfg, ctx) => {
     if (cfg.AI_PROVIDER === 'fixture' && cfg.APP_ENV === 'production') {
