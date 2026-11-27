@@ -1,6 +1,6 @@
 # Phase 04 — AccessView + AccessCapture
 
-> **Phase status:** NOT_STARTED — requires founder approval · **Last updated:** 2026-11-27
+> **Phase status:** IN_PROGRESS (started 2026-11-27 in parallel with 02 and 03, [PARALLEL-WORK](../PARALLEL-WORK.md)) · **Last updated:** 2026-11-27
 > **Read first:** [12 Roadmap](../12-roadmap.md) → this file → [09 Spatial experience §6](../09-spatial-experience.md#6-accessview-tours) · [06 Data model §4.3, §4.8](../06-data-model.md#48-tours-accessview) · [07 API §4.8–4.9](../07-api-and-ai-contracts.md#48-media-uploads-photos-panoramas) · [04 UX §5.7–5.8](../04-ux-and-design-system.md#57-save-to-place-capture-flow) · [STATUS](../STATUS.md).
 
 ---
@@ -62,3 +62,42 @@ Let people explore one real pilot venue remotely through a connected walkthrough
 | No 360° camera | Photo walkthrough is the P0 design |
 | People in images | Capture early or at quiet times; blur or retake |
 | Hotspot placement takes long | Debug coordinate mode; one hotspot per stop in the 4-h plan |
+
+## 9. Progress and evidence
+
+Task status: `NOT_STARTED` · `IN_PROGRESS` · `BLOCKED (reason)` · `DONE (evidence)` · `SKIPPED (reason)`.
+
+| ID | Status | Evidence / notes |
+|---|---|---|
+| P04-T01 | IN_PROGRESS — plan done, photos pending | Plan and permission below (§9.1) |
+| P04-T02 | NOT_STARTED | Waits for P02-T01 (`media_assets`, `observations` are FK targets) |
+| P04-T03 | NOT_STARTED | Waits for P02-T02 (`media/` pipeline) |
+| P04-T04 | NOT_STARTED | |
+| P04-T05 | NOT_STARTED | |
+| P04-T06 | NOT_STARTED | |
+| P04-T07 | NOT_STARTED | |
+| P04-T08 | SKIPPED (no 360° camera — founder, 2026-11-27) | Revisit only if real spherical images become available |
+| P04-T09 | NOT_STARTED | Waits for P02-T15 (save-to-place) |
+| P04-T10 | NOT_STARTED | Waits for P03-T03 (`measurements`) |
+| P04-T11 | NOT_STARTED | |
+
+### 9.1 Capture plan — İAÜ Florya T Blok (P04-T01)
+
+**Permission:** İAÜ Rectorate (Rektörlük), written, as part of the event — founder statement 2026-11-27; recorded in [STATUS §6](../STATUS.md#6-kickoff-facts-fill-in-at-the-start-of-the-hackathon) and in every tour's `capture_permission`. **360° camera:** none.
+
+**Route (founder, 2026-11-27):** ground-floor building entrance → stairs down → floor -2 → classroom 19. No step-free route is known yet; the founder checks on site whether an elevator exists (if so it becomes an extra stop). The walkthrough's links only record that the photographer walked that way — they do not say the stairs or any other segment is usable ([09 §6.4](../09-spatial-experience.md#64-tour-links-are-not-traversability-evidence)).
+
+| # | Stop | Checkpoint type | Level | Must show |
+|---|---|---|---|---|
+| 1 | T Blok entrance (outside, facing the door) | `entrance` | 0 | Door, threshold, steps/ramp if any |
+| 2 | Entrance hall / lobby | `lobby` | 0 | The way to the stairs (and elevator, if any) |
+| 3 | Stairs down to -2 | `stairs` | 0 → -2 | Top of the flight, handrails, step edges |
+| 4 | Floor -2 corridor | `corridor` | -2 | The corridor towards classroom 19 |
+| 5 | Classroom 19 door | `room` | -2 | Door, threshold, sign; one interior frame from the doorway only if empty |
+| 6 | Restroom door (if near) | `restroom` | -2 | **Door and sign only**, never the interior |
+
+Exit gate needs ≥ 3 stops (e.g. 3 → 4 → 5).
+
+**Capture instructions given to the founder:** iPhone Settings › Camera › Formats › **Most Compatible** (JPEG; sharp cannot read HEIC, ADR-010); Live Photo and flash off; Location Services for Camera off (GPS is stripped on the server anyway). **0.5× ultra-wide**, every photo in the **same orientation** (portrait, plus a landscape backup in wide spaces); phone at chest height (≈ 1.3 m), level (grid/level on). At each stop 2–3 frames **facing the next stop**, optionally one facing back; detail frames for hotspots (handle, threshold, handrail, sign). **No people** (wait and retake), no readable personal information (named timetables, screens, name plates). Note stop name, level, time, direction. AirDrop unedited to the Mac.
+
+**Raw media location (founder decision 2026-11-27):** `~/dev/accesslens-media/tours/iau-florya-t-blok/` — **outside the repository**. Only the manifest `accesslens-backend/seed/pilot/tours/iau-florya-t-blok.json` is committed; the loader reads images from the media folder, uploads them through the API (metadata stripped server-side) and creates the tour.

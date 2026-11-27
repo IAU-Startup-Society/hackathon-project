@@ -58,8 +58,8 @@ Link check result (2026-11-27, script with GitHub heading-slug rules): **406 rel
 | Hosting: deployed URL or tunnel | Tunnel (`cloudflared` quick tunnel) — founder decision 2026-11-27 |
 | Branch strategy | Commit directly to `main` (small path-scoped commits, no history rewrite, no force push; pushes approved by the founder) — founder decision 2026-11-27 |
 | Pilot place data | **İAÜ Florya Kampüsü — T Blok**, floor -2, classroom 19 (the founder first named the Mor Salon, then switched to classroom 19). Coordinate 40.989583, 28.796667 from the founder's iPhone Compass app inside the building at floor -2 at 20:12 (40°59′22–23″ N, 28°47′48″ E over four readings); stored as `gps_capture`, accuracy 50 m (indoor reading, not verified against an outdoor fix). Entrances not yet named |
-| Capture permission (who, where, when) | Founder states permission exists for filming at İAÜ Florya T Blok, floor -2, classroom 19 (2026-11-27); who granted it and its scope are not recorded yet — still no identifiable people in frames |
-| 360° camera available? | — |
+| Capture permission (who, where, when) | Founder states permission exists for filming at İAÜ Florya T Blok, floor -2, classroom 19 (2026-11-27). **Granted by:** İAÜ Rectorate (Rektörlük), **written**, as part of the event — founder statement 2026-11-27 (the document itself is not in the repository; scope beyond "the event" not stated). Still no identifiable people in frames |
+| 360° camera available? | **No** (founder, 2026-11-27) — P04-T08 (360° viewer) skipped; photo walkthrough only |
 | Pitch format and language | — |
 
 ## 7. Next recommended action
@@ -98,4 +98,4 @@ Started in parallel on 2026-11-27 under [PARALLEL-WORK.md](PARALLEL-WORK.md). Ea
 |---|---|---|---|
 | 02 — Lens + AI | NOT_STARTED | — | AI provider decision and key (fixture provider until then); iOS versions of iPhone 15 / 18 Pro Max |
 | 03 — Map + AccessDNA | NOT_STARTED | — | — |
-| 04 — Tours + Capture | NOT_STARTED | — | Walkthrough photos (T Blok -2, ≥ 3 stops) from the team |
+| 04 — Tours + Capture | IN_PROGRESS (2026-11-27) | T01 plan done (photos pending) | Walkthrough photos (T Blok, ≥ 3 stops) from the founder → `~/dev/accesslens-media/tours/iau-florya-t-blok/`; P02-T01 migration (FKs to `media_assets`, `observations`); P02 `media/` (uploads); P02 publish (hotspots) |
