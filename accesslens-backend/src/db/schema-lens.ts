@@ -94,6 +94,8 @@ export const aiAnalyses = pgTable('ai_analyses', {
   rawOutputKey: text('raw_output_key'),
   errorCode: text('error_code'),
   isFixture: boolean('is_fixture').notNull().default(false),
+  /** Migration 0006. */
+  sceneTextFlagged: boolean('scene_text_flagged').notNull().default(false),
   createdAt: createdAt(),
 });
 
@@ -134,6 +136,9 @@ export const observations = pgTable('observations', {
   publishedAt: tstz('published_at'),
   hiddenReason: text('hidden_reason'),
   isFixture: boolean('is_fixture').notNull().default(false),
+  /** Migration 0006: the model's feature visibility and limitation codes; null/empty for manual rows. */
+  aiVisibility: text('ai_visibility'),
+  aiLimitations: text('ai_limitations').array().notNull().default([]),
   updatedAt: tstz('updated_at').notNull().defaultNow(),
   createdAt: createdAt(),
 });

@@ -8,7 +8,9 @@ import {
   ANALYSIS_STATUSES,
   DEVICE_TIERS,
   FEATURE_TYPES,
+  FEATURE_VISIBILITIES,
   FRAME_ORIENTATIONS,
+  LIMITATIONS,
   MEDIA_KINDS,
   MEDIA_MIME_TYPES,
   MEDIA_STATUSES,
@@ -92,6 +94,8 @@ describe.skipIf(!url)('lens schema (integration)', () => {
     ['observations', 'observations_temporal_class_check', TEMPORAL_CLASSES],
     ['spatial_anchors', 'spatial_anchors_frame_kind_check', SPATIAL_FRAME_KINDS],
     ['spatial_anchors', 'spatial_anchors_placement_method_check', PLACEMENT_METHODS],
+    ['observations', 'observations_ai_visibility_check', FEATURE_VISIBILITIES],
+    ['observations', 'observations_ai_limitations_check', LIMITATIONS],
   ] as const)('%s.%s equals the contract registry', async (table, name, values) => {
     const { rows } = await pool.query<{ def: string }>(
       `SELECT pg_get_constraintdef(oid) AS def FROM pg_constraint WHERE conrelid = $1::regclass AND conname = $2`,
@@ -183,6 +187,11 @@ describe.skipIf(!url)('lens schema (integration)', () => {
     await expect(insert({ status: 'processing' })).rejects.toThrow(/public_media_is_clean/);
     await expect(insert({})).resolves.toBeDefined();
     await expect(insert({ visibility: 'private', metadata_stripped: false, redaction_status: 'pending' })).resolves.toBeDefined();
+  });
+
+  it('accepts only known limitation codes in ai_limitations (migration 0006)', async () => {
+    await expect(insertObservation({ ai_limitations: ['occluded', 'far_away'], ai_visibility: 'uncertain' })).resolves.toBeDefined();
+    await expect(insertObservation({ ai_limitations: ['made_up'] })).rejects.toThrow(/observations_ai_limitations_check/);
   });
 
   it('rejects fixture analyses from a non-fixture provider and malformed pose arrays', async () => {

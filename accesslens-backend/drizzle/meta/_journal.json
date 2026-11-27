@@ -43,6 +43,13 @@
       "when": 1795800992967,
       "tag": "0005_p04_tours",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795801213993,
+      "tag": "0006_p02_ai_fields",
+      "breakpoints": true
     }
   ]
 }
