@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "auth_sessions_rotated_from_unique" ON "auth_sessions" USING btree ("rotated_from_id");

@@ -1,0 +1,5 @@
+# Local object storage (StorageService local adapter)
+var/
+
+# Real pilot seed data stays local until the founder decides otherwise
+seed/pilot/pilot-place.json

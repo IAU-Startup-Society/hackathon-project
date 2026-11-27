@@ -1,0 +1,38 @@
+{
+  "places": [
+    {
+      "key": "pilot-main",
+      "name": "<REPLACE: building name as the team will say it on stage>",
+      "category": "education",
+      "location": { "lat": 0, "lon": 0 },
+      "locationAccuracyM": 5,
+      "addressText": "<REPLACE: optional, typed by the team — never copied from Apple Maps>",
+      "floors": [
+        { "levelIndex": 0, "label": "<REPLACE: e.g. Zemin kat>" }
+      ],
+      "checkpoints": [
+        {
+          "key": "E1",
+          "type": "entrance",
+          "name": "<REPLACE: e.g. Main entrance (north)>",
+          "isPrimaryEntrance": true,
+          "levelIndex": 0,
+          "location": { "lat": 0, "lon": 0 }
+        },
+        {
+          "key": "E2",
+          "type": "entrance",
+          "name": "<REPLACE: e.g. Side entrance (east)>",
+          "levelIndex": 0,
+          "location": { "lat": 0, "lon": 0 }
+        },
+        {
+          "key": "L1",
+          "type": "lobby",
+          "name": "<REPLACE: e.g. Ground-floor lobby>",
+          "levelIndex": 0
+        }
+      ]
+    }
+  ]
+}

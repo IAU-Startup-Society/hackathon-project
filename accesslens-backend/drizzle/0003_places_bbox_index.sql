@@ -1,0 +1,1 @@
+CREATE INDEX "places_location_geom_gix" ON "places" USING gist (("location"::geometry));

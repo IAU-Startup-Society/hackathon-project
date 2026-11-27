@@ -1,0 +1,59 @@
+{
+  "name": "@accesslens/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=24.22"
+  },
+  "scripts": {
+    "build:packages": "pnpm --filter @accesslens/contracts --filter @accesslens/engine build",
+    "dev": "pnpm run build:packages && node --env-file-if-exists=.env --import @swc-node/register/esm-register --watch src/main.ts",
+    "build": "pnpm run build:packages && tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "typecheck": "pnpm run build:packages && tsc -p tsconfig.json --noEmit",
+    "test": "pnpm run build:packages && vitest run",
+    "test:unit": "pnpm run build:packages && vitest run test/unit",
+    "test:e2e": "pnpm run build:packages && vitest run test/e2e",
+    "test:integration": "pnpm run build:packages && vitest run test/integration",
+    "db:up": "docker compose up -d --build --wait db",
+    "db:down": "docker compose stop db",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env --import @swc-node/register/esm-register src/scripts/migrate.ts",
+    "seed": "node --env-file-if-exists=.env --import @swc-node/register/esm-register src/scripts/seed.ts",
+    "invite:create": "node --env-file-if-exists=.env --import @swc-node/register/esm-register src/scripts/create-invite.ts"
+  },
+  "dependencies": {
+    "@accesslens/contracts": "workspace:*",
+    "@accesslens/engine": "workspace:*",
+    "@fastify/multipart": "10.1.7",
+    "@nestjs/common": "12.6.3",
+    "@nestjs/core": "12.6.3",
+    "@nestjs/platform-fastify": "12.6.3",
+    "@nestjs/throttler": "6.8.0",
+    "drizzle-orm": "0.45.4",
+    "fastify": "5.12.8",
+    "jose": "6.2.18",
+    "nestjs-pino": "5.3.2",
+    "pg": "8.23.1",
+    "pino": "10.4.0",
+    "pino-http": "11.0.0",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "12.6.3",
+    "@swc-node/register": "1.12.1",
+    "@swc/core": "1.16.22",
+    "@types/node": "^24.19.4",
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
+    "pino-pretty": "13.2.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "unplugin-swc": "2.0.0",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,28 @@
+# Local PostgreSQL 18 + PostGIS for AccessLens on host port 5433.
+# Port 5432 belongs to a separate Homebrew PostgreSQL 17 on the dev Mac — never use it.
+# Credentials come from accesslens-backend/.env (see .env.example); compose reads it automatically.
+name: accesslens
+
+services:
+  db:
+    build:
+      context: ./docker/db
+    image: accesslens-postgis:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-accesslens}
+      POSTGRES_USER: ${POSTGRES_USER:-accesslens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in accesslens-backend/.env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # PostgreSQL 18 images keep data under /var/lib/postgresql/18/docker
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:
