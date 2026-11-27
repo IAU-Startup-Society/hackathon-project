@@ -35,6 +35,7 @@
 | 17 | [Decisions & open questions](17-decisions-and-open-questions.md) | ADRs, assumptions, blockers, backlog |
 | 18 | [Source register](18-source-register.md) | Every external source with claims and limitations |
 | — | [STATUS](STATUS.md) | Current phase, verified facts, next approved action |
+| — | [PARALLEL-WORK](PARALLEL-WORK.md) | Rules for running Phases 02–04 in parallel sessions on one checkout |
 
 Phase files: [00](phases/phase-00-research-and-planning.md) · [01](phases/phase-01-foundation.md) · [02](phases/phase-02-live-ar-and-ai.md) · [03](phases/phase-03-map-and-personalization.md) · [04](phases/phase-04-tours-and-capture.md) · [05](phases/phase-05-hackathon-integration.md) · [06](phases/phase-06-community-and-verification.md) · [07](phases/phase-07-advanced-spatial-intelligence.md) · [08](phases/phase-08-scale-and-pilots.md)
 

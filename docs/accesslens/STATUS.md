@@ -88,4 +88,14 @@ Commits on `main` (local; pushed only with founder approval): `279bdec` contract
 
 **Not verified in Phase 01:** the app on the phone over Wi-Fi; a deployed (non-tunnel) URL; anything about AR, AI, latency or accessibility on the device beyond the simulator audit.
 
-**Carry forward:** base URL `https://publisher-facing-congrats.ngrok-free.dev` (in `accesslens-app/Config/Demo.local.xcconfig`); run `pnpm db:up && pnpm build && pnpm start` in `accesslens-backend/` and `ngrok http 127.0.0.1:3310`; invite codes via `pnpm invite:create` (codes are printed once and never stored in plain text); seed IDs are deterministic (FX-01 = `e8c85cf1-57ab-856b-bc34-2c197ae0461b`; T Blok = `53a2e98a-904e-8936-8ce6-27fb669542fa`). The pilot seed file `accesslens-backend/seed/pilot/pilot-place.json` is committed (founder decision 2026-11-27: the repository is private and hackathon-only).
+**Carry forward (Phase 01):** base URL `https://publisher-facing-congrats.ngrok-free.dev` (in `accesslens-app/Config/Demo.local.xcconfig`); run `pnpm db:up && pnpm build && pnpm start` in `accesslens-backend/` and `ngrok http 127.0.0.1:3310`; invite codes via `pnpm invite:create` (codes are printed once and never stored in plain text); seed IDs are deterministic (FX-01 = `e8c85cf1-57ab-856b-bc34-2c197ae0461b`; T Blok = `53a2e98a-904e-8936-8ce6-27fb669542fa`). The pilot seed file `accesslens-backend/seed/pilot/pilot-place.json` is committed (founder decision 2026-11-27: the repository is private and hackathon-only).
+
+## 9. Phases 02–04 progress
+
+Started in parallel on 2026-11-27 under [PARALLEL-WORK.md](PARALLEL-WORK.md). Each session edits **only its own row** (exact-string edit); details and evidence go in its phase file.
+
+| Phase | Session state | Tasks done (with evidence in the phase file) | Blocked on |
+|---|---|---|---|
+| 02 — Lens + AI | NOT_STARTED | — | AI provider decision and key (fixture provider until then); iOS versions of iPhone 15 / 18 Pro Max |
+| 03 — Map + AccessDNA | NOT_STARTED | — | — |
+| 04 — Tours + Capture | NOT_STARTED | — | Walkthrough photos (T Blok -2, ≥ 3 stops) from the team |

@@ -1,0 +1,92 @@
+# Parallel work rules — Phases 02, 03, 04
+
+> **Status:** in force from 2026-11-27 (founder decision: Phases 02–04 run at the same time in three separate Claude Code sessions on this one checkout). **Owner of this file:** the founder; sessions only append to §10.
+> Read this before touching code. If a rule blocks you, stop and ask the founder — do not work around it.
+
+## 1. The setup
+
+- **One checkout** (`~/dev/hackathon`), **one branch** (`main`), three sessions writing at the same time. No worktrees, no second clone, no feature branches.
+- Another session's uncommitted files are in your working tree. **Never** `git stash`, `git reset`, `git checkout -- <file>`, `git clean`, `git rebase` or `git pull` while other sessions are active, and never edit, format or delete files you do not own (§2) beyond the tiny shared edits in §3.
+- Commit often, **by pathspec**: `git commit -m "…" -- <your paths>`. Never `git add -A` / `git add .` / `git commit -a`.
+- **Push:** `git fetch origin`; if `origin/main` is not ahead of `main`, `git push origin main` (never `--force`, never `--no-verify`). If `origin/main` is ahead (a teammate pushed from another machine), **stop and ask the founder** — do not pull or rebase yourself.
+- Commit messages end with the co-author line used in this repository.
+
+## 2. Ownership
+
+| Area | Phase 02 (Lens + AI) | Phase 03 (Map + AccessDNA) | Phase 04 (Tours + Capture) |
+|---|---|---|---|
+| Backend modules (`accesslens-backend/src/`) | `scans/`, `analysis/` (incl. `prompts/`), `observations/` (new), `media/` (new — creates the sharp re-encode + storage pipeline) | `places/` (from Phase 01 — now owned by 03), `catalog/`, `suitability/`, `reviews/` | `tours/` (new), `checkpoints/` (new: create checkpoint, connections), `media/uploads*` files inside `media/` **after** Phase 02 has committed `media/`, `places/places-write.*` (create place) as separate files |
+| Tables (migrations) | `scans`, `media_assets`, `scan_frames`, `ai_analyses`, `observations`, `spatial_anchors` | `measurements`, `verifications`, `reviews` | `checkpoint_connections`, `tours`, `tour_nodes`, `tour_links`, `hotspots` |
+| Drizzle table definitions | `src/db/schema-lens.ts` (new) | `src/db/schema-facts.ts` (new) | `src/db/schema-tours.ts` (new) |
+| Contracts (`packages/contracts/src/`) | `analysis.ts`, `observations.ts` (new), `media.ts` (new) | `places.ts` (additive), `catalog.ts`, `suitability.ts` (new) | `tours.ts`, `capture.ts` (new) |
+| Other backend | — | `packages/engine/**` | `seed/pilot/tours/**`, the manifest loader script |
+| iOS (`accesslens-app/AccessLensKit/Sources/`) | `SpatialKit/`, `LensFeature/` (new), `CaptureFeature/` (new: save-to-place + publish) | `ExploreFeature/`, `PlaceFeature/`, `ProfileFeature/` | `TourFeature/` (new); new files in `CaptureFeature/` **after** Phase 02 has committed its save-to-place flow |
+| Docs | `phases/phase-02-…md`, its row in [STATUS §9](STATUS.md#9-phases-0204-progress) | `phases/phase-03-…md`, its row | `phases/phase-04-…md`, its row |
+
+Anything not listed (e.g. `app.module.ts`, `src/db/schema.ts`, `Package.swift`, the app target `AccessLens/`, `project.yml`, `DesignSystem/`, `Domain/`, `APIClient/`, `07`, `06`, `17`) is **shared**: small additive edits only (§3).
+
+## 3. Shared files
+
+- Keep edits to shared files minimal and additive (register a module, add a target, add a new file). Do not reorganise, rename or reformat shared code.
+- `Domain/`, `DesignSystem/`, `APIClient/`: add **new files** (e.g. `Domain/Profile.swift`, `APIClient/Mapping+Tours.swift`); change an existing type only when necessary and only additively.
+- **Committing a shared file that another session has also changed:** stage only your hunks — `git diff <file> > /tmp/x.patch`, delete the other session's hunks from the patch, `git apply --cached /tmp/x.patch`, then `git commit -m "…"` (no pathspec, so only the index is committed). Check with `git diff --cached` first.
+- Strings: put user-facing strings in the **feature module's own** `Resources/Localizable.xcstrings` (English + Turkish), loaded with `Bundle.module`, not in the app target's catalog.
+- Docs owned by nobody (06, 07, 17, STATUS outside your row): exact-string edits of the lines you need, never whole-file rewrites.
+
+## 4. Database migrations
+
+- Migrations are **hand-written custom migrations**, one session at a time:
+  1. Take the lock: `mkdir accesslens-backend/drizzle/.lock` (fails if another session holds it — wait and retry; never delete someone else's lock).
+  2. `pnpm drizzle-kit generate --custom --name=<phase>_<what>` (e.g. `p02_scans`), write the SQL for **your tables only** (constraints, indexes and CHECKs from [06 §4–5](06-data-model.md#4-schema-postgresql-17-with-postgis), enum lists from `@accesslens/contracts`).
+  3. Apply to the dev DB (`pnpm db:migrate`) and to your test DB, run your tests.
+  4. Commit the `.sql`, `drizzle/meta/_journal.json` and your schema file **immediately**, then `rmdir accesslens-backend/drizzle/.lock`.
+- Never edit or renumber a committed migration. Never run `pnpm db:generate` (the non-custom one): it would pick up other sessions' unfinished tables.
+
+## 5. Contracts (v0 is frozen — changes are additive only)
+
+- Add new schemas/paths in your own contract file; do not rename or remove fields, change types, or make optional fields required.
+- After a change: `pnpm --filter @accesslens/contracts build && pnpm --filter @accesslens/contracts export:openapi`, then `accesslens-app/scripts/sync-openapi.sh`; commit your source files **with** the regenerated `openapi.json` and its iOS copy, and append one line to §10.
+- `openapi.json` is generated from the whole working tree. If `git diff` shows it contains another session's not-yet-committed schemas, wait until they commit theirs (or commit only once your own are the only difference).
+
+## 6. Per-session resources (do not use another session's)
+
+| | Phase 02 | Phase 03 | Phase 04 |
+|---|---|---|---|
+| Local API port for your own runs | 3320 (`PORT=3320 pnpm dev`) | 3330 | 3340 |
+| Integration test database | `accesslens_test_p02` | `accesslens_test_p03` | `accesslens_test_p04` |
+| Simulator | iPhone 17 Pro | iPhone 17 | iPhone Air |
+| `xcodebuild -derivedDataPath` | `accesslens-app/DerivedData/p02` | `…/p03` | `…/p04` |
+
+- Test database: once, `pnpm db:create-test accesslens_test_p0X`; then `TEST_DATABASE_URL=postgres://…/accesslens_test_p0X pnpm test` (same credentials as `.env`'s `TEST_DATABASE_URL`, only the database name differs). Never point tests at `accesslens_test` or the dev database `accesslens`.
+- Build iOS with `xcodebuild … -derivedDataPath <yours> -skipPackagePluginValidation`; do not run `swift test` inside `AccessLensKit/` (its `.build/` would be shared).
+- The **dev database** (`accesslens` on 5433) and its seed are shared: add rows only through your migrations, seeds or the API; never truncate or reseed destructively.
+- Do not touch PostgreSQL on port 5432 or the Docker container's configuration.
+
+## 7. The shared device server (3310 + ngrok)
+
+- The physical iPhones reach `https://publisher-facing-congrats.ngrok-free.dev` → `127.0.0.1:3310`. It runs the **whole working tree**.
+- If it is not running: in `accesslens-backend/`, `pnpm build && pnpm start` (port 3310 from `.env`) and `ngrok http 127.0.0.1:3310`.
+- Restart it only when `pnpm typecheck` and `pnpm test` pass for the whole tree. If another session's unfinished code breaks the build, do not fix their files — use your own port or wait.
+- **Physical devices are used by one session at a time**; ask the founder before installing on a phone. Devices: iPhone 13 (iOS 26.6, no LiDAR — Tier B), iPhone 15 (no LiDAR — Tier B, iOS not yet checked), iPhone 18 Pro Max (LiDAR — Tier A, iOS not yet checked; if it is on iOS 27.x, Xcode 26.4 cannot deploy to it — ask the founder, see [ADR-009](17-decisions-and-open-questions.md#adr-009--ios-deployment-target-toolchain-and-devices)). Every feature must work on Tier B; LiDAR is an enhancement detected at runtime ([09 §2](09-spatial-experience.md#2-device-tiers)).
+
+## 8. Dependencies
+
+- npm: `pgrep -fl pnpm` first; add with `pnpm add -E …` (root = API) or `pnpm --filter <pkg> add -E …`; commit `package.json` and `pnpm-lock.yaml` together right away.
+- Swift packages: adding one edits the shared `Package.swift` and `Package.resolved` — keep it rare and commit promptly.
+
+## 9. Cross-phase hand-offs
+
+| Needed by | Comes from | Until it lands |
+|---|---|---|
+| Phase 03 facts from observations (P03-T03) | Phase 02 `observations` migration (P02-T01) — **Phase 02 does this first and commits it early** | Engine, catalog, profiles and map work need nothing from 02; use clearly labelled fixture facts |
+| Phase 04 presigned uploads (P04-T03) | Phase 02 `media/` pipeline (P02-T02) | Tour tables, tour API, viewer and photos first |
+| Phase 04 capture flow (P04-T09) | Phase 02 save-to-place (P02-T15) | Do it last |
+| Phase 04 measurements (P04-T10, P1) | Phase 03 `measurements` table (P03-T03) | Skip until it lands |
+| Phase 04 hotspots → published observations | Phase 02 publish (P02-T06) | Author hotspots against fixture observations, labelled; relink in Phase 05 |
+
+Check `git log --oneline -- <path>` to see whether a hand-off has landed. Do not implement another phase's part yourself.
+
+## 10. Contract and schema change log (append one line per change)
+
+| Date/time | Phase | Change (paths, schemas, tables) | Commit |
+|---|---|---|---|
