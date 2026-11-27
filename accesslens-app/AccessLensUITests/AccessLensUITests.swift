@@ -92,8 +92,13 @@ final class AccessLensUITests: XCTestCase {
         // none clipped on screen). AX3 on the finding detail stays on the manual checklist (11 §8).
         let noDynamicType = XCUIAccessibilityAuditType.all.subtracting([.dynamicType, .textClipped])
         try audit(app, types: noDynamicType)
-        // Not automated yet: on the Simulator, tapping Add measurement here closed the tray and Lens came back with
-        // "Findings (0)" instead of showing the Add measurement sheet (P05-T09 finding, 2026-11-28) — open issue.
+        // Regression (P05-T09 finding, 2026-11-28): Add measurement used to dismiss the tray ("Findings (0)")
+        // because its sheet hung on a Section. The sheet now opens, and Cancel returns to the same finding.
+        addMeasurement.tap()
+        let sheetBar = app.navigationBars.matching(NSPredicate(format: "identifier IN %@", ["Add measurement", "Ölçüm ekle"])).firstMatch
+        XCTAssertTrue(sheetBar.waitForExistence(timeout: 5), "Add measurement sheet opens")
+        sheetBar.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(addMeasurement.waitForExistence(timeout: 5), "Back on the finding detail after Cancel")
     }
 
     /// Runs Xcode's accessibility audit. `allowDynamicTypeBelowFoldInLists` tolerates the Dynamic Type finding the

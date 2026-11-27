@@ -198,11 +198,13 @@ struct AddMeasurementSheet: View {
     }
 }
 
-/// Measurements section of the finding detail.
+/// Measurements section of the finding detail. The add sheet is presented by `FindingDetailView`
+/// on the Form, not here: a `.sheet` on a `Section` is applied to every row, and inside the findings
+/// tray sheet that dismissed the tray instead of opening the measurement sheet (P05-T09 finding).
 struct MeasurementsSection: View {
     let model: LensModel
     let item: LensModel.Item
-    @State private var addPresented = false
+    @Binding var addPresented: Bool
 
     var body: some View {
         let quantities = model.measurableQuantities(item.id)
@@ -220,9 +222,6 @@ struct MeasurementsSection: View {
             } footer: {
                 // Design-system grey: the system footer grey is just under 4.5:1 on the grouped background (P05-T09).
                 Text(L("Optional. Only add what you measured on site.")).foregroundStyle(Color.al.inkSecondary)
-            }
-            .sheet(isPresented: $addPresented) {
-                AddMeasurementSheet(model: model, findingID: item.id, quantities: quantities)
             }
         }
     }

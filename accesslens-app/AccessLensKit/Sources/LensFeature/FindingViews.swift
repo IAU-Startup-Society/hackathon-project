@@ -161,6 +161,7 @@ struct FindingDetailView: View {
     @State private var attributes = FindingAttributes()
     @State private var showRegion = true
     @State private var loaded = false
+    @State private var measurementSheet = false
 
     var body: some View {
         if let item = model.item(findingID) {
@@ -199,7 +200,7 @@ struct FindingDetailView: View {
                         SectionHeader(text: L("What the photo can't show"))
                     }
                 }
-                MeasurementsSection(model: model, item: item)
+                MeasurementsSection(model: model, item: item, addPresented: $measurementSheet)
                 if model.mode == .ar, item.finding.reviewState != .rejected {
                     PlacementSection(model: model, item: item)
                 }
@@ -214,6 +215,9 @@ struct FindingDetailView: View {
             }
             .navigationTitle(LensText.featureName(item.finding.featureType))
             .navigationBarTitleDisplayMode(.inline)
+            .sheet(isPresented: $measurementSheet) {
+                AddMeasurementSheet(model: model, findingID: item.id, quantities: model.measurableQuantities(item.id))
+            }
             .onAppear {
                 guard !loaded else { return }
                 loaded = true
