@@ -24,7 +24,8 @@
     "db:migrate": "node --env-file-if-exists=.env --import @swc-node/register/esm-register src/scripts/migrate.ts",
     "seed": "node --env-file-if-exists=.env --import @swc-node/register/esm-register src/scripts/seed.ts",
     "invite:create": "node --env-file-if-exists=.env --import @swc-node/register/esm-register src/scripts/create-invite.ts",
-    "tour:load": "node --env-file-if-exists=.env --import @swc-node/register/esm-register src/scripts/load-tour.ts"
+    "tour:load": "node --env-file-if-exists=.env --import @swc-node/register/esm-register src/scripts/load-tour.ts",
+    "graph:publish": "node --env-file-if-exists=.env --import @swc-node/register/esm-register src/scripts/publish-graph.ts"
   },
   "dependencies": {
     "@accesslens/contracts": "workspace:*",
