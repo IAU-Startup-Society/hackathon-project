@@ -1,0 +1,14 @@
+{
+  "items": [
+    {"id": "0193a1b2-0000-7000-8000-0000000000f1", "placeId": "0193a1b2-0000-7000-8000-00000000b001",
+     "checkpointId": null, "connectionId": "0193a1b2-0000-7000-8000-00000000e001", "category": "elevator_out_of_service", "state": "stale",
+     "isTest": true, "note": null, "reportedAt": "2026-11-27T08:00:00.000Z", "confirmedAt": "2026-11-27T09:00:00Z", "resolvedAt": null,
+     "recheckAfter": "2026-11-28T09:00:00.000Z", "updatedAt": "2026-11-27T09:00:00.000Z", "corroborations": 2, "reportedByMe": false},
+    {"id": "0193a1b2-0000-7000-8000-0000000000f2", "placeId": "0193a1b2-0000-7000-8000-00000000b001",
+     "checkpointId": "0193a1b2-0000-7000-8000-00000000c001", "connectionId": null, "category": "future_category", "state": "future_state",
+     "isTest": false, "note": "Boxes by the door", "reportedAt": "2026-11-28T08:00:00.000Z", "confirmedAt": null, "resolvedAt": null,
+     "recheckAfter": "2026-11-28T20:00:00.000Z", "updatedAt": "2026-11-28T08:00:00.000Z", "corroborations": 0, "reportedByMe": true}
+  ],
+  "revision": "7",
+  "asOf": "2026-11-28T09:15:00.000Z"
+}

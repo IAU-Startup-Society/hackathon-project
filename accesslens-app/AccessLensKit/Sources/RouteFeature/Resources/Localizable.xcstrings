@@ -1,0 +1,2516 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ is not on this route.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bu rotada değil."
+          }
+        }
+      }
+    },
+    "%@ recorded length": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kayıtlı uzunluk"
+          }
+        }
+      }
+    },
+    "%@ steps — more than your limit of %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ basamak — sınırınız olan %2$@ değerinden fazla"
+          }
+        }
+      }
+    },
+    "%@ steps — within your limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ basamak — sınırınız içinde"
+          }
+        }
+      }
+    },
+    "%@ → %@ (%@)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ → %2$@ (%3$@)"
+          }
+        }
+      }
+    },
+    "%lld characters left": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld karakter kaldı"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld character left"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld characters left"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld checkpoints": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kontrol noktası"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld checkpoint"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld checkpoints"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld checkpoints are not linked yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kontrol noktası henüz bağlanmadı"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld checkpoint is not linked yet"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld checkpoints are not linked yet"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld conditions are not verified. Check them before you go.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld koşul doğrulanmadı. Gitmeden önce kontrol edin."
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld condition is not verified. Check it before you go."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld conditions are not verified. Check them before you go."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld connections": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld bağlantı"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld connection"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld connections"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld floor changes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kat değişimi"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld floor change"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld floor changes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld more people reported this": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kişi daha bunu bildirdi"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld more person reported this"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld more people reported this"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld stops": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld durak"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stop"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stops"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "A condition %@ does not match your needs.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bir koşul ihtiyaçlarınıza uymuyor."
+          }
+        }
+      }
+    },
+    "A confirmed report says the way %@ is closed.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrulanmış bir bildirime göre %@ yol kapalı."
+          }
+        }
+      }
+    },
+    "A shorter way exists in the mapped data, but some conditions on it are not verified. It is shown separately and is not the route above.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haritalanan verilerde daha kısa bir yol var, ancak üzerindeki bazı koşullar doğrulanmadı. Ayrı gösterilir; yukarıdaki rota değildir."
+          }
+        }
+      }
+    },
+    "AR guidance needs an aligned venue map; use these steps.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR yönlendirmesi hizalanmış bir mekân haritası gerektirir; bu adımları kullanın."
+          }
+        }
+      }
+    },
+    "Alternative with fewer stops — not verified": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha az duraklı alternatif — doğrulanmadı"
+          }
+        }
+      }
+    },
+    "At %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konum: %@"
+          }
+        }
+      }
+    },
+    "Begin from here": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buradan başla"
+          }
+        }
+      }
+    },
+    "Between %@ and %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ile %2$@ arasında"
+          }
+        }
+      }
+    },
+    "Blocked path": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı yol"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "Checkpoint": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol noktası"
+          }
+        }
+      }
+    },
+    "Choose destination": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varış noktasını seç"
+          }
+        }
+      }
+    },
+    "Choose start": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıcı seç"
+          }
+        }
+      }
+    },
+    "Choose where": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeri seçin"
+          }
+        }
+      }
+    },
+    "Clear width %@ — below the %@ you need": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbest genişlik %1$@ — ihtiyacınız olan %2$@ değerinin altında"
+          }
+        }
+      }
+    },
+    "Clear width %@ — enough for your %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbest genişlik %1$@ — ihtiyacınız olan %2$@ için yeterli"
+          }
+        }
+      }
+    },
+    "Clear width enough for you": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbest genişlik sizin için yeterli"
+          }
+        }
+      }
+    },
+    "Clear width not measured": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbest genişlik ölçülmemiş"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
+        }
+      }
+    },
+    "Closed door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı kapı"
+          }
+        }
+      }
+    },
+    "Closed entrance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı giriş"
+          }
+        }
+      }
+    },
+    "Conditions as of %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koşullar: %@ itibarıyla"
+          }
+        }
+      }
+    },
+    "Conditions changed — re-check route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koşullar değişti — rotayı yeniden kontrol et"
+          }
+        }
+      }
+    },
+    "Confirm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrula"
+          }
+        }
+      }
+    },
+    "Confirmed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrulandı"
+          }
+        }
+      }
+    },
+    "Confirmed %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrulandı: %@"
+          }
+        }
+      }
+    },
+    "Confirmed report of a problem": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrulanmış sorun bildirimi"
+          }
+        }
+      }
+    },
+    "Confirmed report: closed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrulanmış bildirim: kapalı"
+          }
+        }
+      }
+    },
+    "Connection": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı"
+          }
+        }
+      }
+    },
+    "Construction work": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnşaat çalışması"
+          }
+        }
+      }
+    },
+    "Continue to %@ — how this link is made is not recorded": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ noktasına devam edin — bu bağlantının türü kaydedilmemiş"
+          }
+        }
+      }
+    },
+    "Couldn't load the indoor map of this place.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yerin iç mekân haritası yüklenemedi."
+          }
+        }
+      }
+    },
+    "Couldn't plan the route.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rota planlanamadı."
+          }
+        }
+      }
+    },
+    "Couldn't refresh reports.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimler yenilenemedi."
+          }
+        }
+      }
+    },
+    "Couldn't send the report.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim gönderilemedi."
+          }
+        }
+      }
+    },
+    "Current conditions": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncel durum"
+          }
+        }
+      }
+    },
+    "Current conditions: %lld reports": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncel durum: %lld bildirim"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Current conditions: %lld report"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Current conditions: %lld reports"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Current conditions: no reports": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncel durum: bildirim yok"
+          }
+        }
+      }
+    },
+    "Destination": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varış noktası"
+          }
+        }
+      }
+    },
+    "Doesn't match your needs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyaçlarınıza uymuyor"
+          }
+        }
+      }
+    },
+    "Don't include names, faces or other personal details.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İsim, yüz veya başka kişisel bilgi eklemeyin."
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
+          }
+        }
+      }
+    },
+    "Door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapı"
+          }
+        }
+      }
+    },
+    "Elevator": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asansör"
+          }
+        }
+      }
+    },
+    "Elevator out of service": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asansör çalışmıyor"
+          }
+        }
+      }
+    },
+    "Elevator recorded as working": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asansör çalışıyor olarak kaydedilmiş"
+          }
+        }
+      }
+    },
+    "Elevator reported out of service": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asansörün çalışmadığı bildirildi"
+          }
+        }
+      }
+    },
+    "Elevator status not confirmed recently": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asansörün durumu yakın zamanda doğrulanmadı"
+          }
+        }
+      }
+    },
+    "End navigation": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigasyonu bitir"
+          }
+        }
+      }
+    },
+    "Entrance has steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girişte basamak var"
+          }
+        }
+      }
+    },
+    "Escalator": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüyen merdiven"
+          }
+        }
+      }
+    },
+    "Escalator %@ — you need step-free access.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ yürüyen merdiven var — basamaksız erişime ihtiyacınız var."
+          }
+        }
+      }
+    },
+    "Escalator — not step-free": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüyen merdiven — basamaksız değil"
+          }
+        }
+      }
+    },
+    "Every critical condition for your settings has recorded evidence.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlarınız için her kritik koşulun kayıtlı kanıtı var."
+          }
+        }
+      }
+    },
+    "Floor: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat: %@"
+          }
+        }
+      }
+    },
+    "For: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kimin için: %@"
+          }
+        }
+      }
+    },
+    "For: no needs profile — only closures and unknown links are checked. Set up a profile in the Me tab.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kimin için: ihtiyaç profili yok — yalnızca kapanışlar ve bilinmeyen bağlantılar kontrol edilir. Ben sekmesinden bir profil oluşturun."
+          }
+        }
+      }
+    },
+    "Go along the walkway to %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüme yolundan %@ noktasına gidin"
+          }
+        }
+      }
+    },
+    "Go through the door to %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapıdan geçerek %@ noktasına gidin"
+          }
+        }
+      }
+    },
+    "How this link is made is not recorded": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bağlantının türü kaydedilmemiş"
+          }
+        }
+      }
+    },
+    "I'm at %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ noktasındayım"
+          }
+        }
+      }
+    },
+    "I'm not sure where I am": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nerede olduğumdan emin değilim"
+          }
+        }
+      }
+    },
+    "Indoor route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İç mekân rotası"
+          }
+        }
+      }
+    },
+    "Journey preview": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yolculuk önizlemesi"
+          }
+        }
+      }
+    },
+    "Link type not recorded": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı türü kaydedilmemiş"
+          }
+        }
+      }
+    },
+    "Loading…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükleniyor…"
+          }
+        }
+      }
+    },
+    "Location not in the current map": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konum güncel haritada yok"
+          }
+        }
+      }
+    },
+    "Main entrance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana giriş"
+          }
+        }
+      }
+    },
+    "Map version %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harita sürümü %lld"
+          }
+        }
+      }
+    },
+    "Mark resolved": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çözüldü olarak işaretle"
+          }
+        }
+      }
+    },
+    "More steps than your limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırınızdan fazla basamak"
+          }
+        }
+      }
+    },
+    "Narrower than you need": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyacınızdan dar"
+          }
+        }
+      }
+    },
+    "Needs recheck — status unknown": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden kontrol gerekli — durum bilinmiyor"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki"
+          }
+        }
+      }
+    },
+    "Next: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki: %@"
+          }
+        }
+      }
+    },
+    "No checkpoint matches your search.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aramanızla eşleşen kontrol noktası yok."
+          }
+        }
+      }
+    },
+    "No current reports for this place.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yer için güncel bildirim yok."
+          }
+        }
+      }
+    },
+    "No floor recorded": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kat kaydedilmemiş"
+          }
+        }
+      }
+    },
+    "No photo for this stop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu durak için fotoğraf yok"
+          }
+        }
+      }
+    },
+    "No route matches your needs in the mapped data": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haritalanan verilerde ihtiyaçlarınıza uyan rota yok"
+          }
+        }
+      }
+    },
+    "Nobody has recorded a link between them. This does not mean there is no way.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aralarında henüz kimse bağlantı kaydetmedi. Bu, yol olmadığı anlamına gelmez."
+          }
+        }
+      }
+    },
+    "Nobody has recorded how the way %@ is made.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ yolun türünü henüz kimse kaydetmedi."
+          }
+        }
+      }
+    },
+    "Not verified": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrulanmadı"
+          }
+        }
+      }
+    },
+    "Note": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not"
+          }
+        }
+      }
+    },
+    "Note (optional)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not (isteğe bağlı)"
+          }
+        }
+      }
+    },
+    "Note: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not: %@"
+          }
+        }
+      }
+    },
+    "Now at %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi %@ noktasındasınız"
+          }
+        }
+      }
+    },
+    "Number of steps not recorded": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamak sayısı kaydedilmemiş"
+          }
+        }
+      }
+    },
+    "Obstruction blocks the way": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engel yolu kapatıyor"
+          }
+        }
+      }
+    },
+    "Obstruction reported — not confirmed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engel bildirildi — doğrulanmadı"
+          }
+        }
+      }
+    },
+    "Older report — needs recheck, status unknown": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eski bildirim — yeniden kontrol gerekli, durum bilinmiyor"
+          }
+        }
+      }
+    },
+    "Only contributors can do this.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu yalnızca katkıda bulunanlar yapabilir."
+          }
+        }
+      }
+    },
+    "Other condition (%@)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer koşul (%@)"
+          }
+        }
+      }
+    },
+    "Other problem": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer sorun"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklat"
+          }
+        }
+      }
+    },
+    "Paused — take your time. Resume when you're ready.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı — acele etmeyin. Hazır olduğunuzda devam edin."
+          }
+        }
+      }
+    },
+    "Pick the checkpoint you are at. The route start is selected by default.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulunduğunuz kontrol noktasını seçin. Varsayılan olarak rotanın başlangıcı seçilidir."
+          }
+        }
+      }
+    },
+    "Plan a new route from here": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buradan yeni rota planla"
+          }
+        }
+      }
+    },
+    "Plan a route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rota planla"
+          }
+        }
+      }
+    },
+    "Plan an accessible route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilir rota planla"
+          }
+        }
+      }
+    },
+    "Plan route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotayı planla"
+          }
+        }
+      }
+    },
+    "Planning…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planlanıyor…"
+          }
+        }
+      }
+    },
+    "Platform lift": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platform asansörü"
+          }
+        }
+      }
+    },
+    "Possible route — some conditions are not verified": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olası rota — bazı koşullar doğrulanmadı"
+          }
+        }
+      }
+    },
+    "Preview journey": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yolculuğu önizle"
+          }
+        }
+      }
+    },
+    "Previous": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki"
+          }
+        }
+      }
+    },
+    "Prototype guidance from mapped data. Not a safety guarantee — check conditions on site.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haritalanan verilere dayanan prototip yönlendirme. Güvenlik garantisi değildir — koşulları yerinde kontrol edin."
+          }
+        }
+      }
+    },
+    "Ramp": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampa"
+          }
+        }
+      }
+    },
+    "Ramp slope not measured": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampa eğimi ölçülmemiş"
+          }
+        }
+      }
+    },
+    "Ramp slope within your limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampa eğimi sınırınız içinde"
+          }
+        }
+      }
+    },
+    "Ramp steeper than your limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampa sınırınızdan dik"
+          }
+        }
+      }
+    },
+    "Re-check route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotayı yeniden kontrol et"
+          }
+        }
+      }
+    },
+    "Reject": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddet"
+          }
+        }
+      }
+    },
+    "Rejected": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddedildi"
+          }
+        }
+      }
+    },
+    "Report a problem": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorun bildir"
+          }
+        }
+      }
+    },
+    "Report a problem here": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada bir sorun bildir"
+          }
+        }
+      }
+    },
+    "Report confirmed.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim doğrulandı."
+          }
+        }
+      }
+    },
+    "Report marked resolved.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim çözüldü olarak işaretlendi."
+          }
+        }
+      }
+    },
+    "Report rejected.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim reddedildi."
+          }
+        }
+      }
+    },
+    "Reported %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirildi: %@"
+          }
+        }
+      }
+    },
+    "Reports are temporary conditions from visitors. Unconfirmed reports are alerts, not facts.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimler ziyaretçilerden gelen geçici durumlardır. Doğrulanmamış bildirimler gerçek değil, uyarıdır."
+          }
+        }
+      }
+    },
+    "Resolved": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çözüldü"
+          }
+        }
+      }
+    },
+    "Resolved %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çözüldü: %@"
+          }
+        }
+      }
+    },
+    "Resume": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam et"
+          }
+        }
+      }
+    },
+    "Route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rota"
+          }
+        }
+      }
+    },
+    "Route with verified conditions for your needs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyaçlarınız için koşulları doğrulanmış rota"
+          }
+        }
+      }
+    },
+    "Schematic — not to scale": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şematik — ölçekli değil"
+          }
+        }
+      }
+    },
+    "Search checkpoints": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol noktası ara"
+          }
+        }
+      }
+    },
+    "Selected": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili"
+          }
+        }
+      }
+    },
+    "Send report": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimi gönder"
+          }
+        }
+      }
+    },
+    "Sending…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderiliyor…"
+          }
+        }
+      }
+    },
+    "Shortest mapped path — explanation only, not directions": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haritadaki en kısa yol — yalnızca açıklama, yol tarifi değil"
+          }
+        }
+      }
+    },
+    "Show recently closed reports": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakın zamanda kapanan bildirimleri göster"
+          }
+        }
+      }
+    },
+    "Someone already reported this. Your report was added to theirs.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu başka biri zaten bildirdi. Bildiriminiz onunkine eklendi."
+          }
+        }
+      }
+    },
+    "Something blocks the way %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ yolu kapatan bir engel var."
+          }
+        }
+      }
+    },
+    "Something went wrong. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir şeyler ters gitti. Tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Somewhere else in this place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yerde başka bir nokta"
+          }
+        }
+      }
+    },
+    "Stairs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merdiven"
+          }
+        }
+      }
+    },
+    "Stairs %@ — you need step-free access.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ merdiven var — basamaksız erişime ihtiyacınız var."
+          }
+        }
+      }
+    },
+    "Stairs — not step-free": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merdiven — basamaksız değil"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç"
+          }
+        }
+      }
+    },
+    "Start and destination are the same checkpoint": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç ve varış aynı kontrol noktası"
+          }
+        }
+      }
+    },
+    "Start at %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ noktasından başlayın"
+          }
+        }
+      }
+    },
+    "Start navigation": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigasyonu başlat"
+          }
+        }
+      }
+    },
+    "Status unknown": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durum bilinmiyor"
+          }
+        }
+      }
+    },
+    "Step-by-step": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adım adım"
+          }
+        }
+      }
+    },
+    "Step-free entrance recorded": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamaksız giriş kaydedilmiş"
+          }
+        }
+      }
+    },
+    "Steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adımlar"
+          }
+        }
+      }
+    },
+    "Steps %@ — more than your limit.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ basamak var — sınırınızdan fazla."
+          }
+        }
+      }
+    },
+    "Steps within your limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basamaklar sınırınız içinde"
+          }
+        }
+      }
+    },
+    "Stop %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durak %lld"
+          }
+        }
+      }
+    },
+    "Stop %lld of %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durak %1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "Surface hazard": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin tehlikesi"
+          }
+        }
+      }
+    },
+    "Surface not recorded": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin kaydedilmemiş"
+          }
+        }
+      }
+    },
+    "Surface problem recorded": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin sorunu kaydedilmiş"
+          }
+        }
+      }
+    },
+    "Surface recorded as firm and even": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zemin sağlam ve düz olarak kaydedilmiş"
+          }
+        }
+      }
+    },
+    "Swap start and destination": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç ile varışı değiştir"
+          }
+        }
+      }
+    },
+    "Take the elevator to %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asansörle %@ noktasına gidin"
+          }
+        }
+      }
+    },
+    "Take the escalator to %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüyen merdivenle %@ noktasına gidin"
+          }
+        }
+      }
+    },
+    "Take the platform lift to %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platform asansörüyle %@ noktasına gidin"
+          }
+        }
+      }
+    },
+    "Take the ramp to %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rampayı kullanarak %@ noktasına gidin"
+          }
+        }
+      }
+    },
+    "Take the stairs to %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merdivenle %@ noktasına gidin"
+          }
+        }
+      }
+    },
+    "Temporary obstruction": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçici engel"
+          }
+        }
+      }
+    },
+    "Test report": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test bildirimi"
+          }
+        }
+      }
+    },
+    "Test report, not a real condition": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test bildirimi, gerçek bir durum değil"
+          }
+        }
+      }
+    },
+    "Test reports are labelled and never treated as real conditions.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test bildirimleri etiketlenir ve hiçbir zaman gerçek durum sayılmaz."
+          }
+        }
+      }
+    },
+    "Thanks — your report was sent. It stays unconfirmed until a contributor checks it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teşekkürler — bildiriminiz gönderildi. Katkıda bulunan biri kontrol edene kadar doğrulanmamış kalır."
+          }
+        }
+      }
+    },
+    "The elevator %@ is reported out of service.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ asansörün çalışmadığı bildirildi."
+          }
+        }
+      }
+    },
+    "The entrance %@ has steps — you need step-free access.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ girişte basamak var — basamaksız erişime ihtiyacınız var."
+          }
+        }
+      }
+    },
+    "The ramp %@ is steeper than your limit.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ rampa sınırınızdan dik."
+          }
+        }
+      }
+    },
+    "The server can't be reached right now.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucuya şu anda ulaşılamıyor."
+          }
+        }
+      }
+    },
+    "The surface %@ does not match your settings.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ zemin ayarlarınıza uymuyor."
+          }
+        }
+      }
+    },
+    "The way %@ is narrower than the %@ you need.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ yol, ihtiyacınız olan %2$@ değerinden dar."
+          }
+        }
+      }
+    },
+    "The way %@ is narrower than you need.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ yol ihtiyacınızdan dar."
+          }
+        }
+      }
+    },
+    "These points are not connected in the mapped data yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu noktalar haritalanan verilerde henüz birbirine bağlı değil"
+          }
+        }
+      }
+    },
+    "This app version can't show this route result": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamanın bu sürümü bu rota sonucunu gösteremiyor"
+          }
+        }
+      }
+    },
+    "This is a test report": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir test bildirimi"
+          }
+        }
+      }
+    },
+    "This was not found in the mapped data.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, haritalanan verilerde bulunamadı."
+          }
+        }
+      }
+    },
+    "Threshold at the door": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapıda eşik var"
+          }
+        }
+      }
+    },
+    "Too many requests. Wait a moment and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çok fazla istek. Biraz bekleyip tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar dene"
+          }
+        }
+      }
+    },
+    "Unconfirmed report": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrulanmamış bildirim"
+          }
+        }
+      }
+    },
+    "Unconfirmed report — not checked yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrulanmamış bildirim — henüz kontrol edilmedi"
+          }
+        }
+      }
+    },
+    "Updated %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncellendi: %@"
+          }
+        }
+      }
+    },
+    "Using: %@ — your settings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılan: %@ — sizin ayarlarınız"
+          }
+        }
+      }
+    },
+    "Verified": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrulandı"
+          }
+        }
+      }
+    },
+    "Vibrate when I move to the next stop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki durağa geçtiğimde titret"
+          }
+        }
+      }
+    },
+    "View photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğrafı gör"
+          }
+        }
+      }
+    },
+    "Walkway": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüme yolu"
+          }
+        }
+      }
+    },
+    "What": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne"
+          }
+        }
+      }
+    },
+    "What did you see?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne gördünüz?"
+          }
+        }
+      }
+    },
+    "Where": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nerede"
+          }
+        }
+      }
+    },
+    "Where are you now?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu an neredesiniz?"
+          }
+        }
+      }
+    },
+    "Why there is no route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neden rota yok"
+          }
+        }
+      }
+    },
+    "You are at %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulunduğunuz yer: %@"
+          }
+        }
+      }
+    },
+    "You have arrived at %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ noktasına vardınız."
+          }
+        }
+      }
+    },
+    "You're a contributor: check on site before you confirm or resolve.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katkıda bulunansınız: doğrulamadan veya çözüldü demeden önce yerinde kontrol edin."
+          }
+        }
+      }
+    },
+    "You're offline. Check your connection.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevrimdışısınız. Bağlantınızı kontrol edin."
+          }
+        }
+      }
+    },
+    "Your profile has no route settings — only closures and unknown links are checked.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilinizde rota ayarı yok — yalnızca kapanışlar ve bilinmeyen bağlantılar kontrol edilir."
+          }
+        }
+      }
+    },
+    "Your report": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sizin bildiriminiz"
+          }
+        }
+      }
+    },
+    "applies to everyone": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "herkes için geçerli"
+          }
+        }
+      }
+    },
+    "at %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ noktasında"
+          }
+        }
+      }
+    },
+    "at most %lld steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en fazla %lld basamak"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "at most %lld step"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "at most %lld steps"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "between %@ and %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ile %2$@ arasında"
+          }
+        }
+      }
+    },
+    "clear width %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "serbest genişlik %@"
+          }
+        }
+      }
+    },
+    "evidence is old": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kanıt eski"
+          }
+        }
+      }
+    },
+    "firm, even surfaces": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sağlam, düz zemin"
+          }
+        }
+      }
+    },
+    "important to you": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sizin için önemli"
+          }
+        }
+      }
+    },
+    "measurement is borderline": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ölçüm sınırda"
+          }
+        }
+      }
+    },
+    "measurement method not accepted": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ölçüm yöntemi kabul edilmiyor"
+          }
+        }
+      }
+    },
+    "measurements disagree": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ölçümler çelişiyor"
+          }
+        }
+      }
+    },
+    "must have": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "olmazsa olmaz"
+          }
+        }
+      }
+    },
+    "nice to have": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "olsa iyi olur"
+          }
+        }
+      }
+    },
+    "no measurement": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ölçüm yok"
+          }
+        }
+      }
+    },
+    "no obstructions": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "engel yok"
+          }
+        }
+      }
+    },
+    "on this path": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bu yolda"
+          }
+        }
+      }
+    },
+    "ramp slope up to %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rampa eğimi en fazla %@"
+          }
+        }
+      }
+    },
+    "records disagree": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kayıtlar çelişiyor"
+          }
+        }
+      }
+    },
+    "schematic": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "şematik"
+          }
+        }
+      }
+    },
+    "step-free": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "basamaksız"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

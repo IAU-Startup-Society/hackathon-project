@@ -1,0 +1,111 @@
+{
+  "placeId": "53a2e98a-904e-8936-8ce6-27fb669542fa",
+  "graphVersionId": "01a21f5f-ed77-7be5-8663-604f78ab7bf1",
+  "version": 1,
+  "publishedAt": "2026-11-27T23:38:30.127Z",
+  "note": "Snapshot of the checkpoints and the two contributor-recorded stairs connections as of 2026-11-28; other links not yet surveyed",
+  "geometry": "schematic",
+  "nodes": [
+    {
+      "name": "T Blok zemin girişi",
+      "type": "entrance",
+      "floorId": "01a21e46-c5f8-7478-9c12-8d8cb967a4df",
+      "floorLabel": "Zemin kat",
+      "floorLevel": 0,
+      "checkpointId": "01a21e46-c5fa-7d74-b0a3-5cb83ac940fb",
+      "isPrimaryEntrance": false
+    },
+    {
+      "name": "-1. kata inen dış merdiven",
+      "type": "stairs",
+      "floorId": "01a21e46-c5f8-7478-9c12-8d8cb967a4df",
+      "floorLabel": "Zemin kat",
+      "floorLevel": 0,
+      "checkpointId": "01a21e46-c5ff-7dc0-b4ff-189cbb067918",
+      "isPrimaryEntrance": false
+    },
+    {
+      "name": "-1. kat girişi (B1)",
+      "type": "entrance",
+      "floorId": "01a21e46-c602-79fe-a246-076626e65da9",
+      "floorLabel": "-1. kat",
+      "floorLevel": -1,
+      "checkpointId": "01a21e46-c602-72ff-9996-1a69f9cd8a20",
+      "isPrimaryEntrance": false
+    },
+    {
+      "name": "-1. kat asansör koridoru",
+      "type": "corridor",
+      "floorId": "01a21e46-c602-79fe-a246-076626e65da9",
+      "floorLabel": "-1. kat",
+      "floorLevel": -1,
+      "checkpointId": "01a21e46-c606-77ed-a8f1-a57fc08276e1",
+      "isPrimaryEntrance": false
+    },
+    {
+      "name": "-1. kat asansörü",
+      "type": "elevator",
+      "floorId": "01a21e46-c602-79fe-a246-076626e65da9",
+      "floorLabel": "-1. kat",
+      "floorLevel": -1,
+      "checkpointId": "01a21e46-c609-702d-8d78-86a9b6baf232",
+      "isPrimaryEntrance": false
+    },
+    {
+      "name": "İç merdiven (-1 → -2)",
+      "type": "stairs",
+      "floorId": "01a21e46-c602-79fe-a246-076626e65da9",
+      "floorLabel": "-1. kat",
+      "floorLevel": -1,
+      "checkpointId": "01a21e46-c60c-751b-af66-9edc833c0c18",
+      "isPrimaryEntrance": false
+    },
+    {
+      "name": "-2. kat koridoru",
+      "type": "corridor",
+      "floorId": "a889d660-b0a2-8ce2-a689-079652b8019f",
+      "floorLabel": "-2. kat",
+      "floorLevel": -2,
+      "checkpointId": "01a21e46-c60f-71f0-b263-8c4304c86cd0",
+      "isPrimaryEntrance": false
+    },
+    {
+      "name": "Sınıf 19 (-2. kat)",
+      "type": "room",
+      "floorId": "a889d660-b0a2-8ce2-a689-079652b8019f",
+      "floorLabel": "-2. kat",
+      "floorLevel": -2,
+      "checkpointId": "a4f7c950-de7b-82f1-b62e-3b27dc115c54",
+      "isPrimaryEntrance": false
+    }
+  ],
+  "edges": [
+    {
+      "mode": "stairs",
+      "lengthM": null,
+      "connectionId": "01a21e46-d330-7c69-bdb0-857d1a9c21c3",
+      "lengthMethod": null,
+      "toCheckpointId": "01a21e46-c602-72ff-9996-1a69f9cd8a20",
+      "isBidirectional": true,
+      "fromCheckpointId": "01a21e46-c5ff-7dc0-b4ff-189cbb067918"
+    },
+    {
+      "mode": "stairs",
+      "lengthM": null,
+      "connectionId": "01a21e46-d357-7eae-8d32-e7d6d229d29e",
+      "lengthMethod": null,
+      "toCheckpointId": "01a21e46-c60f-71f0-b263-8c4304c86cd0",
+      "isBidirectional": true,
+      "fromCheckpointId": "01a21e46-c60c-751b-af66-9edc833c0c18"
+    }
+  ],
+  "coverage": {
+    "checkpoints": 8,
+    "connections": 2,
+    "isolatedCheckpoints": 4,
+    "unknownModeConnections": 0,
+    "connectionsWithEvidence": 0,
+    "floors": 3
+  },
+  "isFixture": false
+}

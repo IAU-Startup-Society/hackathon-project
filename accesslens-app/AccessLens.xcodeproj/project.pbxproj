@@ -25,6 +25,7 @@
 		A1FFFE3FD896D4FC780270BA /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C6FE6B914F0025160C3452 /* AppDependencies.swift */; };
 		A8E68CB71B53C7C4CC8E98AB /* LensTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0ADA95228CCEC43AA53616 /* LensTab.swift */; };
 		A98AE7F8C0E581F5DB9534DC /* AccessLensUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BAD7A12944DE7DDCEE5A8B1 /* AccessLensUITests.swift */; };
+		B21D60B197AF0537A7A923E5 /* RouteFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 07BFC975F503894A7E6C77CA /* RouteFeature */; };
 		B55ACDB8A34EC48E5E5A32BE /* AppConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 469CA2505D89AFDA1F5D4F7A /* AppConfigurationTests.swift */; };
 		B91BD1ACA8882A4ABA62783B /* FixtureTourLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11CE758F75377400D9F899F6 /* FixtureTourLauncher.swift */; };
 		B9455E193928EF3BA2118C99 /* TourFeature in Frameworks */ = {isa = PBXBuildFile; productRef = E06667E678FB5E26E46C6D54 /* TourFeature */; };
@@ -127,6 +128,7 @@
 				B9455E193928EF3BA2118C99 /* TourFeature in Frameworks */,
 				3F033FECFD7208222B20A504 /* LensFeature in Frameworks */,
 				90200B2162CBBFC44F19B360 /* CaptureFeature in Frameworks */,
+				B21D60B197AF0537A7A923E5 /* RouteFeature in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -263,6 +265,7 @@
 				E06667E678FB5E26E46C6D54 /* TourFeature */,
 				80C04BB1CB55C823118FC500 /* LensFeature */,
 				42AC2876D67C1EDC13AB3327 /* CaptureFeature */,
+				07BFC975F503894A7E6C77CA /* RouteFeature */,
 			);
 			productName = AccessLens;
 			productReference = 84000735C40261AF38C21300 /* AccessLens.app */;
@@ -805,6 +808,10 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		07BFC975F503894A7E6C77CA /* RouteFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RouteFeature;
+		};
 		2C74D195C254793E5F316F72 /* ExploreFeature */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ExploreFeature;

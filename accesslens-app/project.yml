@@ -75,6 +75,8 @@ targets:
         product: LensFeature
       - package: AccessLensKit
         product: CaptureFeature
+      - package: AccessLensKit
+        product: RouteFeature
   AccessLensTests:
     type: bundle.unit-test
     platform: iOS
@@ -122,6 +124,7 @@ schemes:
         - package: AccessLensKit/PlaceFeatureTests
         - package: AccessLensKit/LensFeatureTests
         - package: AccessLensKit/CaptureFeatureTests
+        - package: AccessLensKit/RouteFeatureTests
     profile:
       config: Release
     analyze:

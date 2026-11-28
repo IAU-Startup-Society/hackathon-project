@@ -18,6 +18,7 @@ let package = Package(
         .library(name: "TourFeature", targets: ["TourFeature"]),
         .library(name: "LensFeature", targets: ["LensFeature"]),
         .library(name: "CaptureFeature", targets: ["CaptureFeature"]),
+        .library(name: "RouteFeature", targets: ["RouteFeature"]),
     ],
     dependencies: [
         // Contract v0 client generation (versions verified with Xcode 26.4 / Swift 6.3 on 2026-11-27).
@@ -70,6 +71,12 @@ let package = Package(
             dependencies: ["DesignSystem", "Domain", "APIClient"],
             resources: [.process("Resources")]
         ),
+        // AccessPath: indoor routes, manual navigation and barrier reports (docs/indoor-platform/04).
+        .target(
+            name: "RouteFeature",
+            dependencies: ["DesignSystem", "Domain", "APIClient"],
+            resources: [.process("Resources")]
+        ),
         // Tests
         .testTarget(name: "DomainTests", dependencies: ["Domain"]),
         .testTarget(name: "DesignSystemTests", dependencies: ["DesignSystem", "Domain"]),
@@ -85,5 +92,6 @@ let package = Package(
         .testTarget(name: "SpatialKitTests", dependencies: ["SpatialKit"]),
         .testTarget(name: "LensFeatureTests", dependencies: ["LensFeature", "Domain", "SpatialKit"]),
         .testTarget(name: "CaptureFeatureTests", dependencies: ["CaptureFeature", "Domain"]),
+        .testTarget(name: "RouteFeatureTests", dependencies: ["RouteFeature", "Domain"]),
     ]
 )

@@ -1,0 +1,53 @@
+{
+  "placeId": "0193a1b2-0000-7000-8000-00000000b001",
+  "isFixture": false,
+  "graphVersionId": "0193a1b2-0000-7000-8000-00000000a001",
+  "graphVersion": 4,
+  "reportsRevision": "7",
+  "status": "verified_route",
+  "route": {
+    "kind": "verified",
+    "steps": [
+      {"position": 1, "checkpointId": "0193a1b2-0000-7000-8000-00000000c001", "via": null, "assessments": []},
+      {"position": 2, "checkpointId": "0193a1b2-0000-7000-8000-00000000c002",
+       "via": {"connectionId": "0193a1b2-0000-7000-8000-00000000e001", "fromCheckpointId": "0193a1b2-0000-7000-8000-00000000c001", "mode": "elevator", "reversed": true},
+       "assessments": [
+         {"subject": "connection", "subjectId": "0193a1b2-0000-7000-8000-00000000e001", "factor": "clear_width", "state": "satisfied", "severity": "critical",
+          "requirementId": "R09", "reason": "WIDTH_WITHIN_LIMIT", "detail": null, "value": 92.5, "limit": 80, "unit": "cm",
+          "observationIds": ["0193a1b2-0000-7000-8000-0000000000b1"], "measurementIds": ["0193a1b2-0000-7000-8000-0000000000d1"], "reportIds": []},
+         {"subject": "checkpoint", "subjectId": "0193a1b2-0000-7000-8000-00000000c002", "factor": "report", "state": "caveat", "severity": "info",
+          "requirementId": null, "reason": "REPORT_STALE", "detail": null, "value": "closed_door", "limit": null, "unit": null,
+          "observationIds": [], "measurementIds": [], "reportIds": ["0193a1b2-0000-7000-8000-0000000000f1"]}
+       ]}
+    ],
+    "hops": 1, "floorChanges": 1, "lengthM": 14.2, "unknownCount": 0, "mismatchCount": 0
+  },
+  "alternative": {
+    "kind": "with_unknowns",
+    "steps": [
+      {"position": 1, "checkpointId": "0193a1b2-0000-7000-8000-00000000c001", "via": null, "assessments": []},
+      {"position": 2, "checkpointId": "0193a1b2-0000-7000-8000-00000000c002",
+       "via": {"connectionId": "0193a1b2-0000-7000-8000-00000000e002", "fromCheckpointId": "0193a1b2-0000-7000-8000-00000000c001", "mode": "moving_walkway", "reversed": false},
+       "assessments": [
+         {"subject": "connection", "subjectId": "0193a1b2-0000-7000-8000-00000000e002", "factor": "gradient_v2", "state": "unknown", "severity": "critical",
+          "requirementId": "R03", "reason": "FUTURE_REASON_CODE", "detail": "FUTURE_DETAIL", "value": null, "limit": 8, "unit": "percent",
+          "observationIds": [], "measurementIds": [], "reportIds": []}
+       ]}
+    ],
+    "hops": 1, "floorChanges": 0, "lengthM": null, "unknownCount": 1, "mismatchCount": 0
+  },
+  "blockers": [],
+  "blockedPath": null,
+  "constraints": [
+    {"factor": "clear_width", "requirementId": "R09", "importance": "critical", "limit": 80, "unit": "cm"},
+    {"factor": "obstruction", "requirementId": "R10", "importance": "very_important", "limit": null, "unit": null}
+  ],
+  "checkpoints": [
+    {"checkpointId": "0193a1b2-0000-7000-8000-00000000c001", "name": "Lobby", "type": "lobby", "floorLevel": 0, "floorLabel": "Ground", "tourStop": null},
+    {"checkpointId": "0193a1b2-0000-7000-8000-00000000c002", "name": "Hall B", "type": "future_type", "floorLevel": -1, "floorLabel": "-1",
+     "tourStop": {"tourId": "0193a1b2-0000-7000-8000-0000000004f1", "nodeId": "0193a1b2-0000-7000-8000-0000000004a1"}}
+  ],
+  "routeEngineVersion": "route-1.0.0",
+  "catalogVersion": "2026.11-1",
+  "asOf": "2026-11-28T09:15:00.000Z"
+}

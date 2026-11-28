@@ -18,6 +18,8 @@ final class AppDependencies {
     let observationFactsService: any ObservationFactsService
     let connectionsService: any ConnectionsService
     let checkpointChainService: any CheckpointChainService
+    /// Indoor graph, routes and barrier reports (AccessPath).
+    let indoorService: any IndoorService
     let dataSource: DataSource
     /// Needs profiles, on this phone only (ADR-014).
     let profiles: ProfilesModel
@@ -46,6 +48,8 @@ final class AppDependencies {
             connectionsService = facts?.connections ?? FakeConnectionsService(role: .viewer)
             checkpointChainService = LiveServices.makeCheckpointChainService(environment: APIEnvironment(baseURL: url), sharingSessionOf: live.auth)
                 ?? FakeCheckpointChainService()
+            indoorService = LiveServices.makeIndoorService(environment: APIEnvironment(baseURL: url), sharingSessionOf: live.auth)
+                ?? FakeIndoorService()
             dataSource = .live
         } else {
             // No usable API URL (e.g. the Demo tunnel URL is not set) or UI tests: labelled demo fixtures.
@@ -58,6 +62,7 @@ final class AppDependencies {
             observationFactsService = FakeObservationFactsService()
             connectionsService = FakeConnectionsService(role: .viewer)
             checkpointChainService = FakeCheckpointChainService()
+            indoorService = FakeIndoorService()
             dataSource = .fixtures
         }
     }

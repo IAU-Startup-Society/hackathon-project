@@ -1,0 +1,68 @@
+{
+  "placeId": "53a2e98a-904e-8936-8ce6-27fb669542fa",
+  "isFixture": false,
+  "graphVersionId": "01a21f5f-ed77-7be5-8663-604f78ab7bf1",
+  "graphVersion": 1,
+  "reportsRevision": "0",
+  "constraints": [
+    {
+      "factor": "steps",
+      "requirementId": "R01",
+      "importance": "critical",
+      "limit": 0,
+      "unit": "count"
+    }
+  ],
+  "routeEngineVersion": "route-1.0.0",
+  "asOf": "2026-11-27T23:39:26.471Z",
+  "status": "no_compatible_route",
+  "route": null,
+  "alternative": null,
+  "blockers": [
+    {
+      "subject": "connection",
+      "subjectId": "01a21e46-d330-7c69-bdb0-857d1a9c21c3",
+      "factor": "steps",
+      "state": "conflict",
+      "severity": "critical",
+      "requirementId": "R01",
+      "reason": "STAIRS_NOT_STEP_FREE",
+      "detail": null,
+      "value": null,
+      "limit": 0,
+      "unit": "count",
+      "observationIds": [],
+      "measurementIds": [],
+      "reportIds": []
+    }
+  ],
+  "blockedPath": [
+    "01a21e46-c5ff-7dc0-b4ff-189cbb067918",
+    "01a21e46-c602-72ff-9996-1a69f9cd8a20"
+  ],
+  "checkpoints": [
+    {
+      "checkpointId": "01a21e46-c5ff-7dc0-b4ff-189cbb067918",
+      "name": "-1. kata inen dış merdiven",
+      "type": "stairs",
+      "floorLevel": 0,
+      "floorLabel": "Zemin kat",
+      "tourStop": {
+        "tourId": "01a21e85-2bd6-72a0-866b-173681afd4e1",
+        "nodeId": "01a21e85-2deb-7307-b937-3650c623d135"
+      }
+    },
+    {
+      "checkpointId": "01a21e46-c602-72ff-9996-1a69f9cd8a20",
+      "name": "-1. kat girişi (B1)",
+      "type": "entrance",
+      "floorLevel": -1,
+      "floorLabel": "-1. kat",
+      "tourStop": {
+        "tourId": "01a21e85-2bd6-72a0-866b-173681afd4e1",
+        "nodeId": "01a21e85-2f81-7515-9d73-b538e62e399d"
+      }
+    }
+  ],
+  "catalogVersion": "2026.11-1"
+}
