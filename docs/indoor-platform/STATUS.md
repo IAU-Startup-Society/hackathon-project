@@ -29,8 +29,8 @@
 
 ## 4. Blocked / needs the founder
 
-1. Restart the shared :3310 server (after `pnpm typecheck && pnpm test`) so the phone gets the indoor endpoints.
-2. On site at T Blok with the iPhone 13: survey and record connections + widths, publish v2; run the route, journey preview, navigation and report flows; record device measurements ([09 §3](09-test-and-performance-report.md)).
+1. ~~Restart the shared :3310 server~~ — **done** by the integration session (hackathon-8f) at ~03:35 after a green whole-tree typecheck + 264 backend tests; `GET /v1/places/{T Blok}/graph` returns 200 on :3310 (checked 2026-11-28).
+2. On site at T Blok with the iPhone 13: survey and record connections + widths (checklist: [../final-release/05-t-blok-field-survey.md](../final-release/05-t-blok-field-survey.md)), then publish v2 with `pnpm graph:publish <placeId>` (dry-run diff by default; commit `560ae6b`) — **no iOS screen publishes a graph version or adds connection measurements yet**; run the route, journey preview, navigation and report flows; record device measurements ([09 §3](09-test-and-performance-report.md)).
 3. Approve a push (nothing pushed by this work).
 4. Decide report retention (07 §6).
 

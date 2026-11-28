@@ -11,7 +11,7 @@
 | Report photos | Would capture people; redaction not validated for this flow | Redaction review step before publication |
 | Device performance | Nothing measured on iPhone 13 for viewer/route UI | Phase 06 device run (09 §3 checklist) |
 | Push / deploy | Founder approval required | Founder |
-| Shared :3310 server | Runs an older build without the new endpoints | Founder restarts it after `pnpm typecheck && pnpm test` |
+| In-app graph publication and connection measurements | Publishing a map version and adding evidence on a connection are API/CLI only (`pnpm graph:publish`, `POST …/connections/{id}/evidence`); captured connections reach routing only after a CLI publish | "Publish map version" + "Add measurement" steps in AccessCapture |
 | Edge length editing | Lengths can only be set when a connection is created | PATCH endpoint (small) |
 | Multi-building venues | One place = one building | `place_buildings` |
 | Wheelchair-user evaluation | None done; prototype is not a validated mobility or safety aid | Participatory sessions with consent; no unsupervised trials |
