@@ -30,6 +30,8 @@ Or open the project in Xcode once and click *Trust & Enable* for OpenAPIGenerato
 | UI `testTabsExploreListAndBuildBadge` | failed: "Text clipped" on *Set your needs* (Explore under redesign) | same |
 | RouteFeature / TourFeature / viewer | see [indoor-platform/09 §4](../indoor-platform/09-test-and-performance-report.md); `testTextTourAtAX3` contrast failure attributed to then-uncommitted colour tokens | indoor session |
 | UI `testCreateProfileFromTemplate()` (redesign scheme, 03:34) | failed: "Contrast failed" | `DerivedData/ui` result bundle of `hackathon-fe` |
+| **After the final redesign commits (`50b45eb`)** — unit tests | **195 pass** | `hackathon-fe`, its simulator |
+| same — UI tests with accessibility audits | **4 pass / 4 fail**; all 4 failures are contrast findings on text under the iOS 26 top bars (place → tour, profile editor, text tour AX3, Lens finding detail). Audit policy unchanged — **a founder decision** ([ui-redesign/08 §3](../ui-redesign/08-validation-and-screenshot-review.md)) | `hackathon-fe` |
 
 The contrast and clipping failures are on screens the redesign session is changing right now; its owner asked that audit policies not be loosened. They are listed as open in [08](08-known-limitations-and-blockers.md).
 

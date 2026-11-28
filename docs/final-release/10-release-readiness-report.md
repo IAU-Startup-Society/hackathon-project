@@ -11,7 +11,7 @@
 | AccessPath (routing, preview, manual navigation, reports) | ✅ | ✅ | ✅ engine + integration | other sessions | ⏳ |
 | AccessCapture | ✅ checkpoints, connections, observations | ⚠️ publish via CLI; measurements via API | other sessions | other sessions | ⏳ |
 | Live Lens + Path First | ✅ | ✅ | other sessions (128 + 41) | other sessions | ⏳ |
-| Consumer redesign | in progress | uncommitted | owner's runs, 1+ audit failure | owner | ⏳ |
+| Consumer redesign | ✅ | ✅ committed | owner: 195 unit pass; UI audits 4 pass / 4 contrast fails | owner | ⏳ |
 | T Blok real data | partial | ✅ published v1 | — | — | survey ⏳ |
 | Demo fixture | ✅ labelled | ✅ | ✅ | ✅ | ⏳ |
 
