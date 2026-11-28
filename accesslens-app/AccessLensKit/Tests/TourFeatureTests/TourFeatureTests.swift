@@ -220,7 +220,8 @@ struct FixtureTourTests {
         #expect(tour.nodes.count >= 3)
         #expect(tour.nodes.allSatisfy { $0.image.isSample })
         #expect(tour.nodes.allSatisfy { (1...2).contains($0.hotspots.filter { $0.kind == .observation }.count) })
-        #expect(tour.nodes.flatMap(\.hotspots).filter { $0.kind == .info }.count == 1)
+        let infoHotspots: [Hotspot] = tour.nodes.flatMap(\.hotspots).filter { $0.kind == HotspotKind.info }
+        #expect(infoHotspots.count == 1)
         let observations = tour.nodes.flatMap(\.hotspots).compactMap(\.observation)
         #expect(observations.allSatisfy { $0.isFixture && $0.publicationState == "published" })
         // Every link target exists, and every forward link has a way back.

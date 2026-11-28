@@ -4,6 +4,7 @@ import Domain
 import ExploreFeature
 import PlaceFeature
 import ProfileFeature
+import RouteFeature
 import SwiftUI
 import TourFeature
 
@@ -16,6 +17,8 @@ struct ExploreTab: View {
     /// A place to show from another tab (capture "View place", P05-T02); Explore resets it to `nil`.
     var openPlace: Binding<UUID?> = .constant(nil)
     @Environment(ProfilesModel.self) private var profiles
+    /// A tour stop opened from AccessPath ("View photo"), shown full screen over the Explore stack.
+    @State private var tourStop: RouteTourStopItem?
 
     var body: some View {
         ExploreView(
@@ -26,12 +29,25 @@ struct ExploreTab: View {
             placeDestination: { id in
                 AnyView(PlaceDetailView(placeID: id, profileChip: AnyView(chip)) {
                     TourEntryView(placeID: id)
+                    RouteEntryView(placeID: id, openTourStop: { tourID, nodeID in
+                        tourStop = RouteTourStopItem(tourID: tourID, nodeID: nodeID)
+                    })
                 })
             }
         )
+        .fullScreenCover(item: $tourStop) { stop in
+            TourViewerView(tourID: stop.tourID, initialNodeID: stop.nodeID)
+        }
     }
 
     private var chip: some View {
         ProfileSwitcherChip(model: profiles, onManage: onManageProfiles)
     }
+}
+
+/// A tour stop to present from a route step ("View photo").
+private struct RouteTourStopItem: Identifiable {
+    let tourID: UUID
+    let nodeID: UUID
+    var id: UUID { nodeID }
 }

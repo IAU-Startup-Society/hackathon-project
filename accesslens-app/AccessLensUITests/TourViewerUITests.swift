@@ -31,7 +31,7 @@ final class TourViewerUITests: XCTestCase {
         XCTAssertEqual(title.label, "Stop 1 of 3 · Sample entrance")
         XCTAssertEqual(element(app, "tourKindLabel").label, "Photo walkthrough")
         XCTAssertTrue(element(app, "tourSampleLabel").exists, "drawn images carry the Sample image label")
-        XCTAssertTrue(app.staticTexts["Demo fixture, not real data"].exists, "fixture tours carry the Demo fixture label")
+        XCTAssertTrue(fixtureLabel(app).exists, "fixture tours carry the Demo fixture label")
         attach(app, "viewer-stop-1")
         try audit(app)
         settle() // let the app become interactive again after the audit
@@ -87,7 +87,89 @@ final class TourViewerUITests: XCTestCase {
         try audit(app)
     }
 
+    /// 360° viewer on the labelled TEST PATTERN fixture (`-ALOpenFixturePanorama YES`): honest labels, look controls
+    /// with a spoken heading, a spherical hotspot, and a spherical link that keeps the compass heading.
+    func testPanoramaTestPatternViewer() throws {
+        let app = XCUIApplication()
+        app.launchArguments += [
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "-ALUseFixtureServices", "YES", "-ALOpenFixturePanorama", "YES",
+        ]
+        app.launch()
+        let title = app.staticTexts["tourStopTitle"]
+        XCTAssertTrue(title.waitForExistence(timeout: 15))
+        XCTAssertEqual(title.label, "Stop 1 of 2 · Test pattern A")
+        XCTAssertEqual(element(app, "tourKindLabel").label, "360° tour")
+        XCTAssertEqual(element(app, "tourPanoramaLabel").label, "360° still image · capture date unknown")
+        XCTAssertTrue(element(app, "tourTestPatternLabel").exists, "drawn panoramas carry the Test pattern label")
+        XCTAssertTrue(fixtureLabel(app).exists)
+
+        let stage = element(app, "panoramaStage")
+        XCTAssertTrue(stage.waitForExistence(timeout: 10))
+        XCTAssertEqual(stage.label, "Test pattern: a drawn grid for checking the 360° viewer, not a photo of a real place")
+        expectHeading(stage, "Facing the start view")
+        for control in ["panoramaLookLeft", "panoramaLookRight", "panoramaLookUp", "panoramaLookDown", "panoramaRecenter"] {
+            let button = element(app, control)
+            XCTAssertTrue(button.exists, control)
+            XCTAssertGreaterThanOrEqual(button.frame.width, 43.99)
+            XCTAssertGreaterThanOrEqual(button.frame.height, 43.99)
+        }
+        XCTAssertEqual(element(app, "panoramaLookRight").label, "Look right")
+        let hotspot = element(app, "tourHotspot-\(Self.fixtureID("0008b1"))")
+        XCTAssertTrue(hotspot.waitForExistence(timeout: 10), "spherical hotspot projected into view")
+        settle(seconds: 2) // texture upload
+        attach(app, "panorama-start")
+        try audit(app)
+        settle()
+
+        element(app, "panoramaLookRight").tap()
+        expectHeading(stage, "Facing 30° right of the start view")
+        element(app, "panoramaLookUp").tap()
+        expectHeading(stage, "Facing 30° right of the start view, 15° up")
+        attach(app, "panorama-looked-right-up")
+        element(app, "panoramaRecenter").tap()
+        expectHeading(stage, "Facing the start view")
+
+        // The hotspot opens the same card as on a flat photo.
+        XCTAssertTrue(hotspot.waitForExistence(timeout: 5))
+        hotspot.tap()
+        let cardTitle = element(app, "hotspotCardTitle")
+        if !cardTitle.waitForExistence(timeout: 3) { hotspot.tap() }
+        XCTAssertTrue(cardTitle.waitForExistence(timeout: 5))
+        settle()
+        element(app, "hotspotCardDone").tap()
+        XCTAssertTrue(cardTitle.waitForNonExistence(timeout: 5))
+
+        // A (north at yaw 0) → link at yaw +90 (east) → B (north at yaw 90) opens facing east = yaw 180.
+        tapLink(app, "0008c1", label: "To test pattern B →", expectTitle: "Stop 2 of 2 · Test pattern B")
+        expectHeading(element(app, "panoramaStage"), "Facing away from the start view")
+        settle(seconds: 6) // test pattern drawing + texture upload
+        attach(app, "panorama-b-arrived-facing-east")
+        // Back: B's link at yaw 0 (west) → A at yaw −90.
+        tapLink(app, "0008c2", label: "Back to test pattern A →", expectTitle: "Stop 1 of 2 · Test pattern A")
+        expectHeading(element(app, "panoramaStage"), "Facing 90° left of the start view")
+
+        element(app, "tourTextToggle").tap()
+        XCTAssertTrue(element(app, "textTour").waitForExistence(timeout: 5))
+        element(app, "tourTextToggle").tap()
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        element(app, "tourClose").tap()
+        XCTAssertTrue(app.tabBars.firstMatch.buttons["Explore"].waitForExistence(timeout: 5))
+    }
+
     // MARK: Helpers
+
+    /// The "Demo fixture" tag, whatever element type DesignSystem's `FixtureLabel` renders as (text or combined element).
+    private func fixtureLabel(_ app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Demo fixture, not real data")).firstMatch
+    }
+
+    private func expectHeading(_ stage: XCUIElement, _ expected: String, file: StaticString = #filePath, line: UInt = #line) {
+        let predicate = NSPredicate(format: "value == %@", expected)
+        let reached = XCTNSPredicateExpectation(predicate: predicate, object: stage)
+        XCTAssertEqual(XCTWaiter().wait(for: [reached], timeout: 5), .completed,
+                       "expected heading \(expected), got \(String(describing: stage.value))", file: file, line: line)
+    }
 
     private func element(_ app: XCUIApplication, _ identifier: String) -> XCUIElement {
         app.descendants(matching: .any)[identifier].firstMatch
@@ -111,7 +193,7 @@ final class TourViewerUITests: XCTestCase {
                 hotspot.tap()
             }
             XCTAssertTrue(cardTitle.waitForExistence(timeout: 5), "card for \(id)")
-            XCTAssertTrue(app.staticTexts["Demo fixture, not real data"].exists, "card shows the Demo fixture label")
+            XCTAssertTrue(fixtureLabel(app).exists, "card shows the Demo fixture label")
             if hotspot.label != "Information desk" {
                 XCTAssertTrue(app.staticTexts["Community observation, not an official inspection"].exists)
             }

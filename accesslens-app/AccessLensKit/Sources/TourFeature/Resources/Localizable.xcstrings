@@ -21,6 +21,26 @@
         }
       }
     },
+    "%@, %lld° down": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$lld° aşağı"
+          }
+        }
+      }
+    },
+    "%@, %lld° up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$lld° yukarı"
+          }
+        }
+      }
+    },
     "%lld levels": {
       "localizations": {
         "en": {
@@ -119,6 +139,36 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "360° image: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "360° görüntü: %@"
+          }
+        }
+      }
+    },
+    "360° still image · capture date unknown": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "360° sabit görüntü · çekim tarihi bilinmiyor"
+          }
+        }
+      }
+    },
+    "360° still image · captured %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "360° sabit görüntü · çekim tarihi: %@"
           }
         }
       }
@@ -423,6 +473,46 @@
         }
       }
     },
+    "Facing %lld° left of the start view": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç yönünün %lld° soluna bakıyorsunuz"
+          }
+        }
+      }
+    },
+    "Facing %lld° right of the start view": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç yönünün %lld° sağına bakıyorsunuz"
+          }
+        }
+      }
+    },
+    "Facing away from the start view": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç yönünün tersine bakıyorsunuz"
+          }
+        }
+      }
+    },
+    "Facing the start view": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç yönüne bakıyorsunuz"
+          }
+        }
+      }
+    },
     "Floor surface": {
       "localizations": {
         "tr": {
@@ -499,6 +589,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tur yükleniyor…"
+          }
+        }
+      }
+    },
+    "Look around by moving the phone": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonu hareket ettirerek etrafa bak"
+          }
+        }
+      }
+    },
+    "Look down": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aşağı bak"
+          }
+        }
+      }
+    },
+    "Look left": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sola bak"
+          }
+        }
+      }
+    },
+    "Look right": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağa bak"
+          }
+        }
+      }
+    },
+    "Look up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yukarı bak"
           }
         }
       }
@@ -723,6 +863,16 @@
         }
       }
     },
+    "Off while Reduce Motion is on.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareketi Azalt açıkken kapalı."
+          }
+        }
+      }
+    },
     "On both sides": {
       "localizations": {
         "tr": {
@@ -753,6 +903,16 @@
         }
       }
     },
+    "Open point: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noktayı aç: %@"
+          }
+        }
+      }
+    },
     "Open the text tour": {
       "localizations": {
         "tr": {
@@ -779,6 +939,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gözlem sırasında çalışmıyordu"
+          }
+        }
+      }
+    },
+    "Partial panoramas can't be shown in this version: the angle they cover isn't recorded. Here is this stop as text.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısmi panoramalar bu sürümde gösterilemiyor: kapsadıkları açı kayıtlı değil. Bu durak aşağıda metin olarak var."
           }
         }
       }
@@ -859,6 +1029,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rampa"
+          }
+        }
+      }
+    },
+    "Recenter": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç yönüne dön"
           }
         }
       }
@@ -1103,6 +1283,36 @@
         }
       }
     },
+    "Swipe up or down to look right or left. More directions are in the actions.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağa veya sola bakmak için yukarı ya da aşağı kaydırın. Diğer yönler eylemlerde."
+          }
+        }
+      }
+    },
+    "Test pattern": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test deseni"
+          }
+        }
+      }
+    },
+    "Test pattern: a drawn grid for checking the 360° viewer, not a photo of a real place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test deseni: 360° görüntüleyiciyi denemek için çizilmiş bir ızgara, gerçek bir yerin fotoğrafı değil"
+          }
+        }
+      }
+    },
     "Text tour": {
       "localizations": {
         "tr": {
@@ -1229,6 +1439,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çevrimdışısınız. Bağlantınızı kontrol edip tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Zoom in": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakınlaştır"
+          }
+        }
+      }
+    },
+    "Zoom out": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uzaklaştır"
           }
         }
       }

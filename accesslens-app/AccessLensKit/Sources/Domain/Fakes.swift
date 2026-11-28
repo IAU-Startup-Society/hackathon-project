@@ -94,3 +94,66 @@ public enum FixtureData {
         ),
     ]
 }
+
+/// The labelled FIXTURE 360° tour: two equirectangular **test patterns** drawn on the device (grid, yaw/pitch lines,
+/// "TEST PATTERN" and compass labels), never photos — the project has no real 360° capture. Separate from
+/// `FixtureTours.walkthrough` so the photo walkthrough (and its UI tests) keep their three stops; not listed by
+/// `FakeToursService` by default, so no place shows a 360° tour that was never captured. Opened in Debug with
+/// `-ALOpenFixturePanorama YES`.
+///
+/// Both nodes record a `northOffsetDeg` (A: 0, B: 90) so heading preservation can be seen: following the link at yaw
+/// +90 in A (heading east) opens B at yaw 180, where B's pattern shows "E".
+extension FixtureTours {
+    public static let panoramaTourID = id("0008f1")
+
+    public static let panoramaNodeIDs = [id("0008a1"), id("0008a2")]
+
+    public static let panoramaTestPattern: TourDetail = {
+        let nodeA = TourNode(
+            id: panoramaNodeIDs[0], sortIndex: 0,
+            caption: LocalizedText(en: "Test pattern A", tr: "Test deseni A"),
+            floorLabel: "Ground floor",
+            projection: .equirectangular, initialYawDeg: 0, initialPitchDeg: 0, northOffsetDeg: 0,
+            image: .samplePanorama(index: 0),
+            hotspots: [
+                Hotspot(
+                    id: id("0008b1"), kind: .info, anchor: .spherical(yawDeg: -25, pitchDeg: -10),
+                    label: LocalizedText(en: "Test point", tr: "Test noktası")
+                ),
+            ],
+            links: [
+                TourLink(
+                    id: id("0008c1"), toNodeID: panoramaNodeIDs[1],
+                    label: LocalizedText(en: "To test pattern B", tr: "Test deseni B'ye"),
+                    anchor: .spherical(yawDeg: 90, pitchDeg: -5)
+                ),
+            ],
+            summary: TourNodeSummary(stopNumber: 1, stopCount: 2, observationHotspotCount: 0, infoHotspotCount: 1, exitCount: 1)
+        )
+        let nodeB = TourNode(
+            id: panoramaNodeIDs[1], sortIndex: 1,
+            caption: LocalizedText(en: "Test pattern B", tr: "Test deseni B"),
+            floorLabel: "Ground floor",
+            projection: .equirectangular, initialYawDeg: 0, initialPitchDeg: 0, northOffsetDeg: 90,
+            image: .samplePanorama(index: 1),
+            hotspots: [],
+            links: [
+                TourLink(
+                    id: id("0008c2"), toNodeID: panoramaNodeIDs[0],
+                    label: LocalizedText(en: "Back to test pattern A", tr: "Test deseni A'ya dön"),
+                    anchor: .spherical(yawDeg: 0, pitchDeg: -5)
+                ),
+            ],
+            summary: TourNodeSummary(stopNumber: 2, stopCount: 2, observationHotspotCount: 0, infoHotspotCount: 0, exitCount: 1)
+        )
+        return TourDetail(
+            id: panoramaTourID, placeID: FixtureData.fixturePlaceID, placeName: FixtureData.fixturePlace.name,
+            kind: .panorama360,
+            title: LocalizedText(en: "FX-01 360° viewer test pattern", tr: "FX-01 360° görüntüleyici test deseni"),
+            status: .published, version: 1, startNodeID: panoramaNodeIDs[0],
+            capturePermission: "Demo fixture: drawn test pattern, no capture",
+            publishedAt: observedAt, isFixture: true,
+            nodes: [nodeA, nodeB]
+        )
+    }()
+}

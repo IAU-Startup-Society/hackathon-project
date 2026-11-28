@@ -308,6 +308,77 @@ enum TourStrings {
         bundle: .module,
         comment: "Shown for a panorama stop instead of the image"
     )
+    static let partialPanoramaUnavailable = String(
+        localized: "Partial panoramas can't be shown in this version: the angle they cover isn't recorded. Here is this stop as text.",
+        bundle: .module,
+        comment: "Shown for a partial (cylindrical) panorama stop instead of the image"
+    )
+
+    // MARK: 360° viewer
+
+    /// Persistent label of a 360° stop: a still image, never live imagery.
+    static func panoramaImageLabel(capturedAt: Date?, locale: Locale) -> String {
+        guard let capturedAt else {
+            return String(localized: "360° still image · capture date unknown", bundle: .module, comment: "Label on a 360° tour stop whose capture date is not recorded")
+        }
+        let formatted = capturedAt.formatted(Date.FormatStyle(date: .long, time: .omitted).locale(locale))
+        return String(localized: "360° still image · captured \(formatted)", bundle: .module, comment: "Label on a 360° tour stop, e.g. '360° still image · captured 27 November 2026'")
+    }
+
+    static let testPattern = String(localized: "Test pattern", bundle: .module, comment: "Label on drawn 360° test patterns that are not photos")
+    static let testPatternDescription = String(
+        localized: "Test pattern: a drawn grid for checking the 360° viewer, not a photo of a real place",
+        bundle: .module,
+        comment: "VoiceOver description of a drawn 360° test pattern"
+    )
+
+    static func panoramaImageDescription(_ caption: String) -> String {
+        String(localized: "360° image: \(caption)", bundle: .module, comment: "VoiceOver label of a 360° stop image, with the stop caption")
+    }
+
+    static let panoramaHint = String(
+        localized: "Swipe up or down to look right or left. More directions are in the actions.",
+        bundle: .module,
+        comment: "VoiceOver hint of the adjustable 360° image"
+    )
+    static let lookLeft = String(localized: "Look left", bundle: .module, comment: "360° viewer control")
+    static let lookRight = String(localized: "Look right", bundle: .module, comment: "360° viewer control")
+    static let lookUp = String(localized: "Look up", bundle: .module, comment: "360° viewer control")
+    static let lookDown = String(localized: "Look down", bundle: .module, comment: "360° viewer control")
+    static let zoomIn = String(localized: "Zoom in", bundle: .module, comment: "360° viewer accessibility action")
+    static let zoomOut = String(localized: "Zoom out", bundle: .module, comment: "360° viewer accessibility action")
+    static let recenter = String(localized: "Recenter", bundle: .module, comment: "360° viewer control: back to the stop's start view")
+    static let motionLook = String(localized: "Look around by moving the phone", bundle: .module, comment: "360° viewer toggle, off by default")
+    static let motionLookReduceMotion = String(
+        localized: "Off while Reduce Motion is on.",
+        bundle: .module,
+        comment: "Hint of the disabled move-the-phone toggle"
+    )
+
+    static func openPoint(_ title: String) -> String {
+        String(localized: "Open point: \(title)", bundle: .module, comment: "VoiceOver action on the 360° image that opens a hotspot card")
+    }
+
+    /// Where the 360° view faces, relative to the stop's start view, e.g. "Facing 90° right of the start view".
+    static func panoramaHeading(relativeYawDeg: Double, pitchDeg: Double) -> String {
+        let yaw = Int(relativeYawDeg.rounded())
+        let direction: String
+        switch yaw {
+        case 0: direction = String(localized: "Facing the start view", bundle: .module, comment: "360° viewer heading")
+        case 180, -180: direction = String(localized: "Facing away from the start view", bundle: .module, comment: "360° viewer heading")
+        case 1...: direction = String(localized: "Facing \(yaw)° right of the start view", bundle: .module, comment: "360° viewer heading")
+        default: direction = String(localized: "Facing \(-yaw)° left of the start view", bundle: .module, comment: "360° viewer heading")
+        }
+        let pitch = Int(pitchDeg.rounded())
+        if pitch > 0 {
+            return String(localized: "\(direction), \(pitch)° up", bundle: .module, comment: "360° viewer heading with the view tilted up")
+        }
+        if pitch < 0 {
+            return String(localized: "\(direction), \(-pitch)° down", bundle: .module, comment: "360° viewer heading with the view tilted down")
+        }
+        return direction
+    }
+
     static let noExits = String(localized: "No exits from this stop.", bundle: .module)
     static let noPoints = String(localized: "No points marked at this stop.", bundle: .module)
     static let exitsHeading = String(localized: "Exits", bundle: .module, comment: "Text tour: links from a stop")

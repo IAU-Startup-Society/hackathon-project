@@ -4,29 +4,38 @@ import Domain
 import OSLog
 import SwiftUI
 
-/// AccessView photo walkthrough viewer (04 §5.8, 09 §6.2), presented full screen.
-/// The node image is aspect-fitted; hotspots and link markers sit at normalised image coordinates converted through
-/// the fitted rectangle. Movement always has labelled buttons in the bottom bar. A text tour shows the whole tour as
-/// an accessible list. Links are never coloured or described as usable (09 §6.4).
+/// AccessView tour viewer (04 §5.8, 09 §6.2), presented full screen.
+/// Flat photos are aspect-fitted; hotspots and link markers sit at normalised image coordinates converted through
+/// the fitted rectangle. Equirectangular stops open in the 360° viewer (`PanoramaStage`), with markers projected from
+/// their yaw/pitch anchors. Movement always has labelled buttons in the bottom bar. A text tour shows the whole tour
+/// as an accessible list. Links are never coloured or described as usable (09 §6.4).
 public struct TourViewerView: View {
     @Environment(\.toursService) private var toursService
     private let tourID: UUID
     private let preloaded: TourDetail?
+    private let initialNodeID: UUID?
 
-    public init(tourID: UUID) {
+    /// - Parameter initialNodeID: stop to open first (e.g. a journey preview opening the tour at a checkpoint's stop);
+    ///   nil or unknown = the tour's start stop.
+    public init(tourID: UUID, initialNodeID: UUID? = nil) {
         self.tourID = tourID
         self.preloaded = nil
+        self.initialNodeID = initialNodeID
     }
 
-    /// Shows a tour that is already loaded (previews).
-    public init(tour: TourDetail) {
+    /// Shows a tour that is already loaded (previews, the Debug 360° fixture).
+    public init(tour: TourDetail, initialNodeID: UUID? = nil) {
         self.tourID = tour.id
         self.preloaded = tour
+        self.initialNodeID = initialNodeID
     }
 
     public var body: some View {
-        TourViewerContent(model: preloaded.map { TourViewerModel(tour: $0) } ?? TourViewerModel(tourID: tourID, service: toursService))
-            .id(ObjectIdentifier(toursService as AnyObject))
+        TourViewerContent(
+            model: preloaded.map { TourViewerModel(tour: $0, initialNodeID: initialNodeID) }
+                ?? TourViewerModel(tourID: tourID, service: toursService, initialNodeID: initialNodeID)
+        )
+        .id(ObjectIdentifier(toursService as AnyObject))
     }
 }
 
@@ -203,7 +212,15 @@ struct TourViewerContent: View {
         if tour.isFixture {
             FixtureLabel()
         }
-        if node.image.isSample && !model.showsTextTour {
+        if node.projection == .equirectangular && !model.showsTextTour {
+            // A still picture, never live imagery (09 §6.1).
+            TagLabel(text: TourStrings.panoramaImageLabel(capturedAt: node.capturedAt, locale: locale), systemImage: "pano")
+                .accessibilityIdentifier("tourPanoramaLabel")
+        }
+        if case .samplePanorama = node.image, !model.showsTextTour {
+            TagLabel(text: TourStrings.testPattern, systemImage: "grid")
+                .accessibilityIdentifier("tourTestPatternLabel")
+        } else if node.image.isSample && !model.showsTextTour {
             TagLabel(text: TourStrings.sampleImage, systemImage: "scribble")
                 .accessibilityIdentifier("tourSampleLabel")
         }
@@ -251,7 +268,15 @@ struct TourViewerContent: View {
 
     @ViewBuilder
     private func main(tour: TourDetail, node: TourNode) -> some View {
-        if node.projection != .flat {
+        if node.projection == .equirectangular {
+            ZStack {
+                panoramaStage(node: node)
+                    .id(node.id)
+                    .transition(reduceMotion ? .identity : .opacity)
+            }
+        } else if node.projection != .flat {
+            // Partial (cylindrical) panoramas need their covered yaw/pitch range, which the model does not record yet,
+            // so they keep the text fallback rather than being stretched over a sphere.
             panoramaFallback(tour: tour, node: node)
         } else {
             ZStack {
@@ -262,10 +287,27 @@ struct TourViewerContent: View {
         }
     }
 
+    @ViewBuilder
+    private func panoramaStage(node: TourNode) -> some View {
+        switch model.imagePhase {
+        case .loaded(let image):
+            PanoramaStage(
+                node: node, image: image, camera: $model.panoramaCamera, debugCoordinates: debugCoordinates,
+                onHotspot: { model.selectedHotspot = $0 },
+                onLink: { link in navigate { model.follow(link) } }
+            )
+        case .loading, .failed:
+            imageLayer(node: node)
+        case .sample:
+            // A flat sample drawing on a panorama node is a fixture error: show the stop as text.
+            if let tour = model.tour { panoramaFallback(tour: tour, node: node) }
+        }
+    }
+
     private func panoramaFallback(tour: TourDetail, node: TourNode) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.m) {
-                Label(TourStrings.panoramaUnavailable, systemImage: "pano")
+                Label(node.projection == .cylindricalPartial ? TourStrings.partialPanoramaUnavailable : TourStrings.panoramaUnavailable, systemImage: "pano")
                     .font(.body)
                     .foregroundStyle(Color.al.ink)
                     .fixedSize(horizontal: false, vertical: true)
@@ -593,6 +635,10 @@ struct NeutralButtonStyle: ButtonStyle {
 
 #Preview("Fixture walkthrough") {
     TourViewerView(tour: FixtureTours.walkthrough)
+}
+
+#Preview("360° test pattern") {
+    TourViewerView(tour: FixtureTours.panoramaTestPattern)
 }
 
 #Preview("Load failure") {

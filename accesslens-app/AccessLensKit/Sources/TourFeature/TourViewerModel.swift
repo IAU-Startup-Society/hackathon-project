@@ -49,29 +49,43 @@ public final class TourViewerModel {
     public private(set) var imagePhase: ImagePhase = .loading
     public var showsTextTour = false
     public var selectedHotspot: Hotspot?
+    /// Where the 360° viewer looks on the current node (equirectangular nodes only). Reset to the node's start view on
+    /// every move; following a link between panoramas keeps the compass heading (`PanoramaGeometry.arrivalCamera`).
+    public var panoramaCamera = PanoramaCamera(yawDeg: 0, pitchDeg: 0)
 
     private let tourID: UUID
     private let service: (any ToursService)?
     private let imageLoader: any TourImageLoading
     private var imageCache: [URL: UIImage] = [:]
+    /// Drawn 360° test patterns, by variant and north offset (`testPatternKey`).
+    private var testPatternCache: [String: UIImage] = [:]
+    /// Stop to open first instead of the tour's start (e.g. a journey preview), applied once after the first load.
+    private var initialNodeID: UUID?
     private var inFlightURL: URL?
     /// Nodes whose image already triggered one automatic tour refresh (fresh signed URLs) after a 403/404.
     private var refreshedAfterImageFailure: Set<UUID> = []
 
-    public init(tourID: UUID, service: any ToursService, imageLoader: any TourImageLoading = URLSessionTourImageLoader()) {
+    /// - Parameter initialNodeID: stop to open first; ignored (start node shown) when it is not in the tour.
+    public init(
+        tourID: UUID, service: any ToursService, imageLoader: any TourImageLoading = URLSessionTourImageLoader(),
+        initialNodeID: UUID? = nil
+    ) {
         self.tourID = tourID
         self.service = service
         self.imageLoader = imageLoader
         self.state = .loading
+        self.initialNodeID = initialNodeID
     }
 
     /// A tour that is already loaded (previews, tests).
-    public init(tour: TourDetail, imageLoader: any TourImageLoading = URLSessionTourImageLoader()) {
+    public init(tour: TourDetail, imageLoader: any TourImageLoading = URLSessionTourImageLoader(), initialNodeID: UUID? = nil) {
         self.tourID = tour.id
         self.service = nil
         self.imageLoader = imageLoader
         self.state = .loaded(tour)
-        self.currentNodeID = tour.startNode?.id
+        let first = initialNodeID.flatMap(tour.node(id:)) ?? tour.startNode
+        self.currentNodeID = first?.id
+        if let first { self.panoramaCamera = .initial(for: first) }
     }
 
     public var tour: TourDetail? {
@@ -94,7 +108,13 @@ public final class TourViewerModel {
         do {
             let tour = try await service.tour(id: tourID)
             state = .loaded(tour)
-            if currentNodeID.flatMap(tour.node(id:)) == nil { currentNodeID = tour.startNode?.id }
+            if let requested = initialNodeID, currentNodeID == nil, tour.node(id: requested) != nil {
+                show(nodeID: requested)
+            } else if currentNodeID.flatMap(tour.node(id:)) == nil, let start = tour.startNode {
+                currentNodeID = start.id
+                panoramaCamera = .initial(for: start)
+            }
+            initialNodeID = nil
             await loadCurrentImage()
         } catch is CancellationError {
             return
@@ -106,18 +126,33 @@ public final class TourViewerModel {
     }
 
     /// Moves to the stop a link points to. Returns false if the target is not in the tour.
+    /// Between two panoramas with known north offsets the compass heading is kept (`PanoramaGeometry.arrivalCamera`).
     @discardableResult
     public func follow(_ link: TourLink) -> Bool {
-        show(nodeID: link.toNodeID)
+        let source = currentNode
+        let current = panoramaCamera
+        guard show(nodeID: link.toNodeID) else { return false }
+        if let source, let target = currentNode {
+            panoramaCamera = PanoramaGeometry.arrivalCamera(current: current, link: link, from: source, to: target)
+        }
+        return true
     }
 
+    /// Shows a stop at its start view.
     @discardableResult
     public func show(nodeID: UUID) -> Bool {
         guard let tour, let node = tour.node(id: nodeID) else { return false }
         currentNodeID = node.id
         selectedHotspot = nil
-        imagePhase = Self.immediatePhase(for: node, cache: imageCache)
+        panoramaCamera = .initial(for: node, fieldOfViewDeg: panoramaCamera.fieldOfViewDeg)
+        imagePhase = Self.immediatePhase(for: node, imageCache: imageCache, testPatternCache: testPatternCache)
         return true
+    }
+
+    /// Back to the current stop's start view (keeps the zoom).
+    public func recenterPanorama() {
+        guard let node = currentNode else { return }
+        panoramaCamera = .initial(for: node, fieldOfViewDeg: panoramaCamera.fieldOfViewDeg)
     }
 
     /// Retry after an image failure: fetch the tour again (fresh signed URLs), then the image.
@@ -131,6 +166,17 @@ public final class TourViewerModel {
         switch node.image {
         case .sample(let index):
             imagePhase = .sample(index: index)
+        case .samplePanorama(let index):
+            let key = Self.testPatternKey(node, index: index)
+            if let cached = testPatternCache[key] {
+                imagePhase = .loaded(cached)
+                return
+            }
+            imagePhase = .loading
+            let image = await PanoramaTestPattern.image(index: index, northOffsetDeg: node.northOffsetDeg ?? 0)
+            testPatternCache[key] = image
+            guard currentNodeID == node.id || currentNodeID == nil else { return }
+            imagePhase = .loaded(image)
         case .remote(let url, _, _, _):
             if let cached = imageCache[url] {
                 imagePhase = .loaded(cached)
@@ -143,7 +189,14 @@ public final class TourViewerModel {
             do {
                 let data = try await imageLoader.imageData(at: url)
                 guard currentNodeID == node.id || currentNodeID == nil else { return }
-                guard let image = UIImage(data: data) else {
+                // Panoramas: decoded off the main thread and downsampled to the texture limit (never the full bitmap).
+                let decoded: UIImage? = if node.projection == .equirectangular {
+                    await Task.detached(priority: .userInitiated) { PanoramaTexture.decode(data) }.value
+                } else {
+                    UIImage(data: data)
+                }
+                guard currentNodeID == node.id || currentNodeID == nil else { return }
+                guard let image = decoded else {
                     imagePhase = .failed
                     return
                 }
@@ -163,10 +216,15 @@ public final class TourViewerModel {
         }
     }
 
-    private static func immediatePhase(for node: TourNode, cache: [URL: UIImage]) -> ImagePhase {
+    private static func testPatternKey(_ node: TourNode, index: Int) -> String {
+        "\(index)|\(node.northOffsetDeg ?? 0)"
+    }
+
+    private static func immediatePhase(for node: TourNode, imageCache: [URL: UIImage], testPatternCache: [String: UIImage]) -> ImagePhase {
         switch node.image {
         case .sample(let index): .sample(index: index)
-        case .remote(let url, _, _, _): cache[url].map(ImagePhase.loaded) ?? .loading
+        case .samplePanorama(let index): testPatternCache[testPatternKey(node, index: index)].map(ImagePhase.loaded) ?? .loading
+        case .remote(let url, _, _, _): imageCache[url].map(ImagePhase.loaded) ?? .loading
         }
     }
 }

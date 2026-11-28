@@ -110,18 +110,25 @@ public enum TourImageSource: Hashable, Sendable {
     case remote(url: URL, width: Int, height: Int, expiresAt: Date?)
     /// A neutral drawing made on the device for fixture tours (never a photo). `index` picks the scene.
     case sample(index: Int)
+    /// A 2:1 equirectangular TEST PATTERN drawn on the device for fixture 360° nodes (grid, yaw/pitch lines, burned-in
+    /// "TEST PATTERN" labels) — never a photo and never a realistic panorama. `index` picks the variant.
+    case samplePanorama(index: Int)
 
     /// Pixel size used to fit the image and place anchors. Sample scenes alternate landscape and portrait.
     public var pixelSize: (width: Int, height: Int) {
         switch self {
         case .remote(_, let width, let height, _): (width, height)
         case .sample(let index): index % 3 == 2 ? (1200, 1600) : (1600, 1200)
+        case .samplePanorama: (4096, 2048)
         }
     }
 
+    /// True for every image drawn on the device (fixture data), flat or panorama.
     public var isSample: Bool {
-        if case .sample = self { return true }
-        return false
+        switch self {
+        case .sample, .samplePanorama: true
+        case .remote: false
+        }
     }
 }
 
@@ -335,6 +342,11 @@ public struct TourNode: Hashable, Sendable, Identifiable {
     public var projection: TourNodeProjection
     public var initialYawDeg: Double
     public var initialPitchDeg: Double
+    /// `northOffsetDeg`: yaw of true north in this panorama, if known (06 §4.8). Lets the viewer keep the compass heading
+    /// between panoramas. Nil for flat photos and when not recorded.
+    public var northOffsetDeg: Double?
+    /// When the picture was taken, if known (not in contract v0 yet, so nil for API tours). Shown as "captured <date>".
+    public var capturedAt: Date?
     public var image: TourImageSource
     /// In reading order (server order).
     public var hotspots: [Hotspot]
@@ -345,6 +357,7 @@ public struct TourNode: Hashable, Sendable, Identifiable {
     public init(
         id: UUID, sortIndex: Int, caption: LocalizedText, checkpoint: TourCheckpointRef? = nil, floorLabel: String? = nil,
         projection: TourNodeProjection = .flat, initialYawDeg: Double = 0, initialPitchDeg: Double = 0,
+        northOffsetDeg: Double? = nil, capturedAt: Date? = nil,
         image: TourImageSource, hotspots: [Hotspot], links: [TourLink], summary: TourNodeSummary
     ) {
         self.id = id
@@ -355,6 +368,8 @@ public struct TourNode: Hashable, Sendable, Identifiable {
         self.projection = projection
         self.initialYawDeg = initialYawDeg
         self.initialPitchDeg = initialPitchDeg
+        self.northOffsetDeg = northOffsetDeg
+        self.capturedAt = capturedAt
         self.image = image
         self.hotspots = hotspots
         self.links = links

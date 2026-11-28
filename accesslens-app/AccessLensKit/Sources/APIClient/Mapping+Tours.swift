@@ -48,6 +48,7 @@ extension Mapping {
             projection: .make(rawValue: dto.projection.rawValue),
             initialYawDeg: dto.initialYawDeg,
             initialPitchDeg: dto.initialPitchDeg,
+            northOffsetDeg: dto.northOffsetDeg,
             image: tourImage(dto.media, baseURL: baseURL),
             hotspots: dto.hotspots.map(hotspot),
             links: dto.links.map(tourLink),
