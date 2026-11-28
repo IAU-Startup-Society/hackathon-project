@@ -33,4 +33,4 @@
 
 ## 4. Git
 
-Local commits by this session: `560ae6b` (graph:publish) and the docs commit for this folder. Nothing pushed. Uncommitted redesign files left as they are.
+Local commits by this session: `560ae6b` (graph:publish), `9da42dd` and `4249f79` (this folder). Redesign batch 1 landed as `876dc73`; batch 2 (TourFeature) still uncommitted in `hackathon-fe`. `main` is 18 commits ahead of `origin/main`; nothing pushed. Commits `381077c`…`876dc73^` don't compile alone — build `876dc73` or later.

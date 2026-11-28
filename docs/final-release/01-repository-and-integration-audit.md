@@ -11,6 +11,8 @@
 | Worktrees | one (no extra worktrees, per the founder's no-worktree rule) |
 | Uncommitted | 26 modified + 4 untracked paths, **all owned by the UI-redesign session `hackathon-fe`** (DesignSystem, Explore, Place, Profile, Capture views, LensScreen/CloudConsent chrome, app target Me/Language, UI tests, `docs/ui-redesign/`). It said it would commit them within ~30–45 min of 03:30. Not touched. |
 | Backend tree | no uncommitted changes from anyone (so the backend test run covers exactly HEAD) |
+| **Recheck 03:47** | Redesign batch 1 committed as `876dc73` (46 files). Still uncommitted: redesign batch 2 (TourFeature entry/viewer + strings + tests) and `scripts/live-eval/device-run.sh`. `main` is **18 commits** ahead of `origin/main`. |
+| Bisect warning | Per `hackathon-fe`: commits from `381077c` up to (not including) `876dc73` do not compile on their own — `381077c` picked up then-uncommitted LensScreen chrome that needs DesignSystem additions from `876dc73`. Build `876dc73` or later. Not rewritten (no history rewriting). |
 
 ## 2. Sessions (ListAgents 03:30)
 
