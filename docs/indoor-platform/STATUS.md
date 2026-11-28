@@ -17,7 +17,7 @@
 
 ## 2. Known test issues (not caused by this work, recorded honestly)
 
-- `TourViewerUITests.testTextTourAtAX3` fails "Contrast failed" on "Confirmed by the contributor" while another session's uncommitted `DesignSystem/ColorTokens.swift` redesign is in the working tree; reported to that session. The other two viewer UI tests pass.
+- `TourViewerUITests.testTextTourAtAX3` fails "Contrast failed" on "Confirmed by the contributor" in the text tour. Per the UI-redesign session the colour itself passes (inkSecondary 5.70:1 on canvas, tested); the audit flags the text where it scrolls under the iOS 26 top bar at AX3. Open for the founder in [../ui-redesign/08](../ui-redesign/) §3; audit policies were not loosened. The other two viewer UI tests pass.
 - Another session's builds on the same simulator terminated some UI-test runs; results above are from clean reruns.
 
 ## 3. Data state (dev DB `accesslens` on :5433)

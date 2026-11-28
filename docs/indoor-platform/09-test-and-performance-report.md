@@ -39,7 +39,7 @@ No phone was attached to this session and installing on a phone needs the founde
 | Run | Command | Result |
 |---|---|---|
 | Combined (after both commits' code was in the tree) | `xcodebuild -project AccessLens.xcodeproj -scheme AccessLens -destination 'platform=iOS Simulator,id=<AL Indoor>' -derivedDataPath DerivedData/indoor-route -skipPackagePluginValidation test -only-testing:TourFeatureTests -only-testing:RouteFeatureTests -only-testing:APIClientTests` | APIClient 52/52, TourFeature 53/53, RouteFeature 25/25, `TEST SUCCEEDED` (app target builds incl. `ExploreTab`) |
-| Viewer UI tests | `… -only-testing:AccessLensUITests/TourViewerUITests` (iPhone 17e) | 3 run, 1 failure: `testTextTourAtAX3` contrast — caused by another session's uncommitted colour tokens; walkthrough test and new panorama test pass |
+| Viewer UI tests | `… -only-testing:AccessLensUITests/TourViewerUITests` (iPhone 17e) | 3 run, 1 failure: `testTextTourAtAX3` contrast — text scrolled under the iOS 26 top bar at AX3 (colour itself passes; tracked in docs/ui-redesign/08 §3); walkthrough test and new panorama test pass |
 | Route screens | `RouteSnapshotTests` with `TEST_RUNNER_ROUTE_SNAPSHOT_DIR` | Rendered from fixture data: entry card, planner, verified, alternative, no compatible route, conditions changed, navigation locating, Turkish result, reports. Reviewed manually (M) for wording |
 | 360° orientation | Simulator screenshots of the TEST PATTERN | Text reads left to right; yaw increases to the right; sky on top; link to stop B arrives facing east at ±180° with no seam (M) |
 
