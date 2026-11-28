@@ -4,29 +4,50 @@ import Testing
 
 @Suite("Colour tokens (04 §6–7)")
 struct ColorTokenTests {
-    @Test("Primary text contrast matches the documented 16.40:1")
+    @Test("Primary text contrast matches the documented 17.22:1 (docs/ui-redesign/03 §2)")
     func inkOnCanvas() {
         let ratio = RGBHex.contrastRatio(ColorToken.ink.light, ColorToken.canvas.light)
-        #expect(abs(ratio - 16.40) < 0.01)
+        #expect(abs(ratio - 17.22) < 0.01)
     }
 
-    @Test("Status text is ≥ 4.5:1 on canvas in both appearances", arguments: [
-        ColorToken.statusMeets, .statusGaps, .statusCannotConfirm, .statusConflicting, .statusBarrier, .statusNoData, .inkSecondary,
+    static let backgrounds: [ColorToken] = [.canvas, .surface, .subtle]
+
+    @Test("Text tokens are ≥ 4.5:1 on canvas, surface and subtle in both appearances and in Increase Contrast", arguments: [
+        ColorToken.ink, .statusMeets, .statusGaps, .statusCannotConfirm, .statusConflicting, .statusBarrier, .statusNoData, .inkSecondary,
     ])
     func statusContrast(_ token: ColorToken) {
-        #expect(RGBHex.contrastRatio(token.light, ColorToken.canvas.light) >= 4.5)
-        #expect(RGBHex.contrastRatio(token.dark, ColorToken.canvas.dark) >= 4.5)
+        for background in Self.backgrounds {
+            #expect(RGBHex.contrastRatio(token.light, background.light) >= 4.5, "\(token) on \(background) light")
+            #expect(RGBHex.contrastRatio(token.dark, background.dark) >= 4.5, "\(token) on \(background) dark")
+            #expect(RGBHex.contrastRatio(token.highContrastLight, background.highContrastLight) >= 4.5, "\(token) on \(background) HC light")
+            #expect(RGBHex.contrastRatio(token.highContrastDark, background.highContrastDark) >= 4.5, "\(token) on \(background) HC dark")
+        }
     }
 
-    @Test("Essential borders are ≥ 3:1")
+    @Test("Control borders are ≥ 3:1 on every background")
     func borders() {
-        #expect(RGBHex.contrastRatio(ColorToken.border.light, ColorToken.canvas.light) >= 3)
-        #expect(RGBHex.contrastRatio(ColorToken.border.dark, ColorToken.canvas.dark) >= 3)
+        for background in Self.backgrounds {
+            #expect(RGBHex.contrastRatio(ColorToken.border.light, background.light) >= 3)
+            #expect(RGBHex.contrastRatio(ColorToken.border.dark, background.dark) >= 3)
+        }
     }
 
-    @Test("Fixture label text on lime is ≥ 4.5:1")
-    func fixtureLabel() {
-        #expect(RGBHex.contrastRatio(ColorToken.brand.light, ColorToken.accent.light) >= 4.5)
+    @Test("Primary button label on brand fill is ≥ 4.5:1 in both appearances")
+    func primaryButton() {
+        #expect(RGBHex.contrastRatio(ColorToken.onBrand.light, ColorToken.brand.light) >= 4.5)
+        #expect(RGBHex.contrastRatio(ColorToken.onBrand.dark, ColorToken.brand.dark) >= 4.5)
+    }
+
+    @Test("White map-pin glyphs on status fills are ≥ 4.5:1 (pins always use light values)", arguments: [
+        ColorToken.statusMeets, .statusGaps, .statusCannotConfirm, .statusBarrier, .ink,
+    ])
+    func pinGlyphs(_ token: ColorToken) {
+        #expect(RGBHex.contrastRatio(RGBHex(0xFFFFFF), token.light) >= 4.5)
+    }
+
+    @Test("Ink on the lime accent is ≥ 4.5:1 (selected tiles, accent fills)")
+    func inkOnLime() {
+        #expect(RGBHex.contrastRatio(ColorToken.ink.light, ColorToken.accent.light) >= 4.5)
     }
 }
 

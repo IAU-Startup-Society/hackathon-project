@@ -49,7 +49,7 @@ struct RouteChainTests {
         let facts = ChainText.factLines(Self.chain.steps[1].item)
         #expect(facts.count == ChainText.maxFacts + 1)
         #expect(facts.first == "\(FactText.label("steps.count")): \(FactText.value(Self.fact("steps.count", .number(3))))")
-        #expect(facts.last == Self.text("and \(1) more in What's here"))
+        #expect(facts.last == Self.text("and \(1) more in Access details"))
         #expect(ChainText.factLines(Self.chain.steps[0].item) == [Self.text("No facts recorded here yet")])
         #expect(ChainText.unreachedLine(Self.chain) == Self.text("Not linked yet: \("Store")"))
     }

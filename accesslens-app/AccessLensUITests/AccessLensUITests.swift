@@ -127,3 +127,120 @@ final class AccessLensUITests: XCTestCase {
         }
     }
 }
+
+/// UI redesign evidence (docs/ui-redesign/08): walks the main consumer journey and writes real simulator screenshots
+/// to a folder. Skipped unless the runner gets `TEST_RUNNER_AL_SCREENSHOT_DIR=<folder>` (xcodebuild passes
+/// `TEST_RUNNER_`-prefixed variables to the runner). Optional: `…_AL_SCREENSHOT_LANG` (en|tr),
+/// `…_AL_SCREENSHOT_FIXTURES=YES` (no backend), `…_AL_SCREENSHOT_TEXT=<UIContentSizeCategory>`,
+/// `…_AL_SCREENSHOT_PREFIX`. Screens only — it asserts nothing about content.
+@MainActor
+final class RedesignScreenshotTests: XCTestCase {
+    func testCaptureRedesignScreens() throws {
+        let env = ProcessInfo.processInfo.environment
+        guard let dir = env["AL_SCREENSHOT_DIR"] else { throw XCTSkip("Set TEST_RUNNER_AL_SCREENSHOT_DIR to capture screenshots") }
+        let lang = env["AL_SCREENSHOT_LANG"] ?? "en"
+        let prefix = env["AL_SCREENSHOT_PREFIX"] ?? lang
+        try FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(\(lang))", "-AppleLocale", lang == "tr" ? "tr_TR" : "en_US", "-ALSeedProfiles", "YES"]
+        if env["AL_SCREENSHOT_FIXTURES"] == "YES" { app.launchArguments += ["-ALUseFixtureServices", "YES"] }
+        if let size = env["AL_SCREENSHOT_TEXT"] { app.launchArguments += ["-UIPreferredContentSizeCategoryName", size] }
+        addUIInterruptionMonitor(withDescription: "Location") { alert in
+            for label in ["Allow While Using App", "Uygulamayı Kullanırken İzin Ver", "Allow Once"] where alert.buttons[label].exists {
+                alert.buttons[label].tap()
+                return true
+            }
+            return false
+        }
+        app.launch()
+
+        func shot(_ name: String) {
+            _ = XCTWaiter.wait(for: [XCTestExpectation(description: "settle")], timeout: 1.8)
+            let data = XCUIScreen.main.screenshot().pngRepresentation
+            try? data.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(prefix)-\(name).png"))
+        }
+        let any = app.descendants(matching: .any)
+
+        // Explore — map, then a selected pin's card.
+        XCTAssertTrue(app.segmentedControls["explore.mode"].waitForExistence(timeout: 15))
+        app.tap() // lets the interruption monitor answer a pending location alert
+        _ = XCTWaiter.wait(for: [XCTestExpectation(description: "map tiles")], timeout: 4)
+        shot("01-explore-map")
+        let pin = any.matching(NSPredicate(format: "identifier BEGINSWITH 'pin-'")).firstMatch
+        if pin.waitForExistence(timeout: 5), pin.isHittable {
+            pin.tap()
+            if any["explore.preview.open"].waitForExistence(timeout: 5) { shot("02-explore-place-card") }
+            if any["explore.preview.close"].exists { any["explore.preview.close"].tap() }
+        }
+
+        // List, then the place page (prefer the real pilot place).
+        app.segmentedControls["explore.mode"].buttons.element(boundBy: 1).tap()
+        let rows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'explore.row-'"))
+        XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 10))
+        shot("03-explore-list")
+        let real = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'explore.row-' AND label CONTAINS 'Blok'")).firstMatch
+        (real.exists ? real : rows.firstMatch).tap()
+        XCTAssertTrue(any["place.status"].waitForExistence(timeout: 15) || any["place.allReasons"].waitForExistence(timeout: 5) || true)
+        shot("04-place-top")
+        for index in 5...8 {
+            app.swipeUp()
+            shot(String(format: "%02d-place-scroll", index))
+        }
+        let tour = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tourEntry-'")).firstMatch
+        for _ in 0..<4 where !(tour.exists && tour.isHittable) { app.swipeDown() }
+        if tour.exists, tour.isHittable {
+            tour.tap()
+            if app.staticTexts["tourStopTitle"].waitForExistence(timeout: 15) || any["tourClose"].waitForExistence(timeout: 5) {
+                _ = XCTWaiter.wait(for: [XCTestExpectation(description: "photo")], timeout: 3)
+                shot("09-tour")
+                any["tourClose"].firstMatch.tap()
+            }
+        }
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        // Search.
+        app.segmentedControls["explore.mode"].buttons.element(boundBy: 0).tap()
+        let search = app.textFields["explore.search"].exists ? app.textFields["explore.search"] : app.textViews["explore.search"]
+        if search.waitForExistence(timeout: 5) {
+            search.tap()
+            search.typeText("Blok\n")
+            shot("10-explore-search")
+            if app.buttons["Clear search"].exists { app.buttons["Clear search"].tap() }
+            if app.buttons["Aramayı temizle"].exists { app.buttons["Aramayı temizle"].tap() }
+        }
+
+        // Lens (first open shows the safety card; camera is unavailable on the Simulator → photo mode).
+        app.tabBars.firstMatch.buttons.element(boundBy: 1).tap()
+        shot("17-lens-first-open")
+        if app.buttons["safety.continue"].waitForExistence(timeout: 3) { app.buttons["safety.continue"].tap() }
+        if app.buttons["consent.allow"].waitForExistence(timeout: 3) { shot("18-lens-consent"); app.buttons["consent.allow"].tap() }
+        if app.buttons["lens.analyzePhoto"].waitForExistence(timeout: 10) { shot("19-lens-photo-mode") }
+
+        // Me → profiles → new profile (template picker → review).
+        app.tabBars.firstMatch.buttons.element(boundBy: 2).tap()
+        XCTAssertTrue(app.buttons["me.needsProfiles"].waitForExistence(timeout: 5))
+        shot("11-me")
+        app.buttons["me.needsProfiles"].tap()
+        shot("12-profiles")
+        if app.buttons["profiles.add"].waitForExistence(timeout: 5) {
+            app.buttons["profiles.add"].tap()
+            if app.buttons["template.manual_wheelchair"].waitForExistence(timeout: 5) {
+                shot("13-template-picker")
+                app.buttons["template.manual_wheelchair"].tap()
+                if app.buttons["profileReview.save"].waitForExistence(timeout: 5) {
+                    shot("14-profile-review")
+                    app.swipeUp()
+                    shot("15-profile-review-scroll")
+                    let customize = app.buttons["profileReview.customize"]
+                    for _ in 0..<4 where !customize.isHittable { app.swipeUp() }
+                    if customize.isHittable {
+                        customize.tap()
+                        if app.buttons["profileEditor.save"].waitForExistence(timeout: 5) { shot("16-profile-editor") }
+                        app.buttons["profileEditor.cancel"].tap()
+                    }
+                }
+            }
+        }
+    }
+}

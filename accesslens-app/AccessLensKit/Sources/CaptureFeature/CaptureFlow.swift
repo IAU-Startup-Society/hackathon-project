@@ -64,6 +64,7 @@ struct CaptureFlowContent: View {
                     ToolbarItem(placement: .cancellationAction) { Button(C("Close"), action: onClose) }
                 }
         }
+        .tint(Color.al.brand)
         .task { await model.start() }
         .sheet(isPresented: $invitePresented) { InviteSheet(model: model) }
     }
@@ -96,7 +97,7 @@ struct PlaceStepView: View {
                 Section { HStack { ProgressView(); Text(C("Looking for AccessLens places nearby…")) } }
             }
             if let error = model.placesError {
-                Section { Label(error, systemImage: "exclamationmark.circle").foregroundStyle(.red) }
+                Section { Label(error, systemImage: "exclamationmark.circle").foregroundStyle(ColorToken.statusBarrier.color) }
             }
             if model.fix != nil {
                 Section {
@@ -131,6 +132,8 @@ struct PlaceStepView: View {
         }
         .navigationTitle(C("Save to place"))
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background(Color.al.canvas)
     }
 }
 
@@ -178,7 +181,7 @@ struct MapSpotPicker: View {
                 guard let center else { return }
                 Task { await model.useMapSpot(Coordinate(lat: center.latitude, lon: center.longitude)) }
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.alPrimary)
             .disabled(center == nil)
         }
         .listRowInsets(EdgeInsets(top: Spacing.s, leading: Spacing.s, bottom: Spacing.s, trailing: Spacing.s))
@@ -189,7 +192,7 @@ struct CentrePin: View {
     var body: some View {
         Image(systemName: "mappin")
             .font(.system(size: 34, weight: .bold))
-            .foregroundStyle(.red)
+            .foregroundStyle(ColorToken.statusBarrier.color)
             .shadow(radius: 2)
             .offset(y: -17)
             .allowsHitTesting(false)
@@ -292,7 +295,7 @@ struct AddPlaceView: View {
             }
             if let error = model.formError {
                 Section {
-                    Label(error, systemImage: "exclamationmark.circle").foregroundStyle(.red)
+                    Label(error, systemImage: "exclamationmark.circle").foregroundStyle(ColorToken.statusBarrier.color)
                     if model.needsInvite { Button(C("Have an invite code?"), action: invite) }
                 }
             }
@@ -306,7 +309,7 @@ struct AddPlaceView: View {
                     }
                     .frame(maxWidth: .infinity, minHeight: HitArea.minimum)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.alPrimary)
                 .disabled(!model.canCreatePlace)
                 .listRowBackground(Color.clear)
                 .accessibilityIdentifier("capture.createPlace")
@@ -314,6 +317,8 @@ struct AddPlaceView: View {
         }
         .navigationTitle(C("Add this place"))
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background(Color.al.canvas)
         .sheet(item: Binding(
             get: { model.duplicates.map { DuplicateList(candidates: $0) } },
             set: { if $0 == nil { model.duplicates = nil } }
@@ -372,6 +377,8 @@ struct DuplicateSheet: View {
             }
             .navigationTitle(C("Is it one of these?"))
             .navigationBarTitleDisplayMode(.inline)
+            .scrollContentBackground(.hidden)
+            .background(Color.al.canvas)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(C("Cancel")) { dismiss() } } }
         }
         .presentationDetents([.medium, .large])
@@ -408,6 +415,8 @@ struct ApplePlaceSearch: View {
             .task { await search() }
             .navigationTitle(C("Link Apple Maps place"))
             .navigationBarTitleDisplayMode(.inline)
+            .scrollContentBackground(.hidden)
+            .background(Color.al.canvas)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(C("Cancel")) { dismiss() } } }
         }
     }
@@ -478,6 +487,8 @@ struct CheckpointStepView: View {
         }
         .navigationTitle(C("Where exactly?"))
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background(Color.al.canvas)
         .sheet(isPresented: $newPresented) { NewCheckpointSheet(model: model) }
     }
 }
@@ -538,11 +549,13 @@ struct NewCheckpointSheet: View {
                     Toggle(C("This is the main entrance"), isOn: $primaryEntrance)
                 }
                 if let error = model.formError {
-                    Label(error, systemImage: "exclamationmark.circle").foregroundStyle(.red)
+                    Label(error, systemImage: "exclamationmark.circle").foregroundStyle(ColorToken.statusBarrier.color)
                 }
             }
             .navigationTitle(C("Add a checkpoint"))
             .navigationBarTitleDisplayMode(.inline)
+            .scrollContentBackground(.hidden)
+            .background(Color.al.canvas)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(C("Cancel")) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -589,11 +602,13 @@ struct StepFreeView: View {
                     .accessibilityHint(C("Nothing is saved for this question."))
             }
             if let error = model.formError {
-                Section { Label(error, systemImage: "exclamationmark.circle").foregroundStyle(.red) }
+                Section { Label(error, systemImage: "exclamationmark.circle").foregroundStyle(ColorToken.statusBarrier.color) }
             }
         }
         .navigationTitle(model.checkpoint?.name ?? C("Entrance"))
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background(Color.al.canvas)
     }
 }
 
@@ -659,7 +674,7 @@ struct PublishView: View {
                 Toggle(C("This is not a private or sensitive space"), isOn: $model.attestation.notASensitiveSpace)
             }
             if let error = model.publishError {
-                Section { Label(error, systemImage: "exclamationmark.circle").foregroundStyle(.red) }
+                Section { Label(error, systemImage: "exclamationmark.circle").foregroundStyle(ColorToken.statusBarrier.color) }
             }
             Section {
                 if model.isContributor {
@@ -672,7 +687,7 @@ struct PublishView: View {
                         }
                         .frame(maxWidth: .infinity, minHeight: HitArea.minimum)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.alPrimary)
                     .disabled(!model.canPublish)
                     .accessibilityIdentifier("capture.publish")
                 } else {
@@ -681,7 +696,7 @@ struct PublishView: View {
                     } label: {
                         Text(C("Save privately")).frame(maxWidth: .infinity, minHeight: HitArea.minimum)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.alPrimary)
                     .accessibilityIdentifier("capture.savePrivately")
                     InviteHint(invite: invite)
                 }
@@ -690,6 +705,8 @@ struct PublishView: View {
         }
         .navigationTitle(C("Review and publish"))
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background(Color.al.canvas)
         .task { await model.loadScan() }
     }
 
@@ -702,12 +719,14 @@ struct PublishView: View {
 
 struct DemoResultLabel: View {
     var body: some View {
+        // Neutral like the "Demo fixture" label: a recorded result is labelled, not highlighted (redesign 03 §5).
         Label(C("Recorded demo result"), systemImage: "play.rectangle")
             .font(.caption.weight(.semibold))
             .padding(.horizontal, Spacing.xs)
             .padding(.vertical, Spacing.xxs)
-            .background(.yellow.opacity(0.9), in: Capsule())
-            .foregroundStyle(.black)
+            .background(Color.al.subtle, in: Capsule())
+            .overlay(Capsule().strokeBorder(Color.al.border, style: StrokeStyle(lineWidth: 1, dash: [3, 2])))
+            .foregroundStyle(Color.al.ink)
     }
 }
 
@@ -726,8 +745,10 @@ struct DoneView: View {
                 Section {
                     VStack(alignment: .leading, spacing: Spacing.xs) {
                         Image(systemName: result.published.isEmpty ? "tray" : "checkmark.seal.fill")
-                            .font(.largeTitle)
-                            .foregroundStyle(Color.al.brand)
+                            .font(.title.weight(.semibold))
+                            .foregroundStyle(Color.al.onAccent)
+                            .frame(width: 64, height: 64)
+                            .background(result.published.isEmpty ? Color.al.subtle : Color.al.accent, in: Circle())
                             .accessibilityHidden(true)
                         Text(result.published.isEmpty ? C("Nothing was published") : C("Published to \(destination)"))
                             .font(.title3.weight(.semibold))
@@ -752,7 +773,12 @@ struct DoneView: View {
             case .savedPrivately:
                 Section {
                     VStack(alignment: .leading, spacing: Spacing.xs) {
-                        Image(systemName: "lock.fill").font(.largeTitle).foregroundStyle(Color.al.brand).accessibilityHidden(true)
+                        Image(systemName: "lock.fill")
+                            .font(.title.weight(.semibold))
+                            .foregroundStyle(Color.al.ink)
+                            .frame(width: 64, height: 64)
+                            .background(Color.al.subtle, in: Circle())
+                            .accessibilityHidden(true)
                         Text(C("Saved privately")).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
                         Text(C("Your findings are kept privately for 7 days. Only contributors can publish to a place."))
                     }
@@ -765,18 +791,22 @@ struct DoneView: View {
                 if let placeID = model.publishedPlaceID, let viewPlace {
                     Button { viewPlace(placeID) } label: {
                         Label(C("View place"), systemImage: "map")
-                            .frame(maxWidth: .infinity, minHeight: HitArea.minimum)
                     }
+                    .buttonStyle(.alPrimary)
                     .accessibilityHint(C("Opens the place page in Explore."))
                     .accessibilityIdentifier("capture.viewPlace")
                 }
                 Button(C("Done"), action: close)
-                    .frame(maxWidth: .infinity, minHeight: HitArea.minimum)
+                    .buttonStyle(model.publishedPlaceID != nil && viewPlace != nil ? ALButtonStyle(.secondary) : ALButtonStyle(.primary))
                     .accessibilityIdentifier("capture.done")
             }
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
         }
         .navigationTitle(C("Done"))
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background(Color.al.canvas)
         .navigationBarBackButtonHidden()
     }
 
@@ -812,11 +842,13 @@ struct InviteSheet: View {
                 } footer: {
                     Text(C("Your public name is shown with what you publish. Use 3–32 lowercase letters, digits or dashes."))
                 }
-                if let error { Label(error, systemImage: "exclamationmark.circle").foregroundStyle(.red) }
+                if let error { Label(error, systemImage: "exclamationmark.circle").foregroundStyle(ColorToken.statusBarrier.color) }
                 if model.isContributor { Label(C("You're a contributor now."), systemImage: "checkmark.circle") }
             }
             .navigationTitle(C("Have an invite code?"))
             .navigationBarTitleDisplayMode(.inline)
+            .scrollContentBackground(.hidden)
+            .background(Color.al.canvas)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(C("Cancel")) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {

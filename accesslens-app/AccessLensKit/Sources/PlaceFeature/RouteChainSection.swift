@@ -29,47 +29,62 @@ struct RouteChainCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            Text("Route through the building", bundle: .module)
-                .font(.headline)
-                .foregroundStyle(Color.al.ink)
-                .accessibilityAddTraits(.isHeader)
-            Text("Links only record how spots are connected, not whether a route is usable.", bundle: .module)
-                .font(.footnote)
-                .foregroundStyle(Color.al.inkSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-            ForEach(chain.steps) { step in
-                RouteChainStepRow(step: step, linkLine: ChainText.linkLine(step, in: chain))
-            }
-            if let line = ChainText.unreachedLine(chain) {
-                Text(line)
+            SectionHeader(
+                Text("Route through the building", bundle: .module),
+                subtitle: Text("Links only record how spots are connected, not whether a route is usable.", bundle: .module)
+            )
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(chain.steps.enumerated()), id: \.element.id) { index, step in
+                    RouteChainStepRow(step: step, linkLine: ChainText.linkLine(step, in: chain), isLast: index == chain.steps.count - 1)
+                }
+                if let line = ChainText.unreachedLine(chain) {
+                    Hairline().padding(.vertical, Spacing.s)
+                    Label {
+                        Text(line).fixedSize(horizontal: false, vertical: true)
+                    } icon: {
+                        Image(systemName: "link.badge.plus")
+                    }
                     .font(.footnote)
                     .foregroundStyle(Color.al.inkSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                }
             }
+            .alCard()
         }
-        .alCard()
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("place.routeChain")
     }
 }
 
+/// One checkpoint in the ordered sequence: numbered node on a neutral rail, title, how it is linked, key facts.
 struct RouteChainStepRow: View {
     let step: ChainStep
     let linkLine: String?
+    var isLast = false
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
-            Text(verbatim: "\(step.position)")
-                .font(.body.weight(.bold).monospacedDigit())
-                .foregroundStyle(Color.al.ink)
-                .frame(minWidth: 24)
-                .accessibilityHidden(true)
+        HStack(alignment: .top, spacing: Spacing.s) {
+            VStack(spacing: 0) {
+                Text(verbatim: "\(step.position)")
+                    .font(.footnote.weight(.bold).monospacedDigit())
+                    .foregroundStyle(Color.al.onBrand)
+                    .frame(width: 26, height: 26)
+                    .background(Color.al.brand, in: Circle())
+                if !isLast {
+                    Rectangle()
+                        .fill(Color.al.separator)
+                        .frame(width: 2)
+                        .frame(maxHeight: .infinity)
+                }
+            }
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(ChainText.title(step))
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Color.al.ink)
                 if let linkLine {
                     Text(linkLine)
-                        .font(.footnote)
+                        .font(.subheadline)
                         .foregroundStyle(Color.al.ink)
                 }
                 ForEach(ChainText.factLines(step.item), id: \.self) { line in
@@ -79,6 +94,8 @@ struct RouteChainStepRow: View {
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
+            .padding(.bottom, isLast ? 0 : Spacing.m)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text("Step \(step.position): \(ChainText.title(step))", bundle: .module))
@@ -88,7 +105,7 @@ struct RouteChainStepRow: View {
 
 /// Plain-language text for the chain (04 §2): no result words, never "accessible route".
 enum ChainText {
-    /// Key facts shown per step; the full list stays in "What's here".
+    /// Key facts shown per step; the full list stays in "Access details".
     static let maxFacts = 3
 
     /// "Main entrance · Floor: Ground".
@@ -113,7 +130,7 @@ enum ChainText {
         guard !item.facts.isEmpty else { return [String(localized: "No facts recorded here yet", bundle: .module)] }
         var lines = item.facts.prefix(maxFacts).map { "\(FactText.label($0.key)): \(FactText.value($0))" }
         let rest = item.facts.count - maxFacts
-        if rest > 0 { lines.append(String(localized: "and \(rest) more in What's here", bundle: .module)) }
+        if rest > 0 { lines.append(String(localized: "and \(rest) more in Access details", bundle: .module)) }
         return lines
     }
 

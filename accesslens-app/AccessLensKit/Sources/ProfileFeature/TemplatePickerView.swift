@@ -10,35 +10,53 @@ struct TemplatePickerList: View {
     let onPick: (ProfileTemplate) -> Void
 
     var body: some View {
-        List {
-            Section {
-                ForEach(ProfileTemplate.all) { template in
-                    TemplateCard(template: template) { onPick(template) }
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.l) {
+                VStack(alignment: .leading, spacing: Spacing.s) {
+                    HStack(spacing: Spacing.s) {
+                        StepProgress(current: 1, total: 2)
+                        Text("Step 1 of 2", bundle: .module)
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Color.al.inkSecondary)
+                    }
+                    Text("How do you get around?", bundle: .module)
+                        .font(.alPageTitle)
+                        .foregroundStyle(Color.al.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Pick the starting point closest to how you get around. You'll see and can change every need before saving.", bundle: .module)
+                        .font(.body)
+                        .foregroundStyle(Color.al.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-            } header: {
-                Text("Pick the starting point closest to how you get around. You'll see and can change every need before saving.", bundle: .module)
-                    .font(.body)
-                    .textCase(nil)
-                    .foregroundStyle(Color.al.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.bottom, Spacing.xs)
-            } footer: {
+                VStack(spacing: Spacing.s) {
+                    ForEach(ProfileTemplate.all) { template in
+                        TemplateCard(template: template) { onPick(template) }
+                    }
+                }
                 VStack(alignment: .leading, spacing: Spacing.xs) {
-                    Text("Stored only on this phone. Change it anytime.", bundle: .module)
-                        .font(.footnote.weight(.semibold))
+                    Label {
+                        Text("Stored only on this phone. Change it anytime.", bundle: .module)
+                    } icon: {
+                        Image(systemName: "lock.fill")
+                    }
+                    .font(.footnote.weight(.semibold))
                     Text("Your needs describe your body's access needs. They stay on this phone and are sent only to calculate results, never stored on our server. Templates are starting points, not medical advice.", bundle: .module)
                         .font(.footnote)
                 }
                 .foregroundStyle(Color.al.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, Spacing.xs)
             }
+            .padding(.horizontal, Spacing.page)
+            .padding(.vertical, Spacing.m)
         }
-        .listStyle(.insetGrouped)
+        .alHardScrollEdge(.bottom)
+        .background(Color.al.canvas)
         .accessibilityIdentifier("templatePicker")
     }
 }
 
+/// One starting point: symbol tile, name, its most important needs, chevron. The whole card is one button.
 struct TemplateCard: View {
     let template: ProfileTemplate
     let action: () -> Void
@@ -46,9 +64,10 @@ struct TemplateCard: View {
     var body: some View {
         Button(action: action) {
             HStack(alignment: .center, spacing: Spacing.s) {
-                VStack(alignment: .leading, spacing: Spacing.xs) {
+                IconTile(systemImage: ProfileStrings.templateSymbol(template.key), size: 44)
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(ProfileStrings.template(template.key))
-                        .font(.headline)
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Color.al.ink)
                     let body = template.makeBody()
                     let top = body.topRequirements(limit: 3)
@@ -71,9 +90,10 @@ struct TemplateCard: View {
                     .foregroundStyle(Color.al.inkSecondary)
                     .accessibilityHidden(true)
             }
-            .padding(.vertical, Spacing.xxs)
+            .padding(Spacing.m)
             .frame(minHeight: HitArea.minimum)
-            .contentShape(Rectangle())
+            .alSurface()
+            .contentShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)

@@ -41,6 +41,34 @@
         }
       }
     },
+    "%lld applied": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld filtre uygulandı"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld applied"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld applied"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld observations": {
       "localizations": {
         "en": {
@@ -68,6 +96,62 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld gözlem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld places · nearest first": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld mekân · en yakın önce"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld place · nearest first"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld places · nearest first"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld places · sorted by name": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld mekân · ada göre sıralı"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld place · sorted by name"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld places · sorted by name"
                 }
               }
             }
@@ -125,12 +209,62 @@
         }
       }
     },
+    "Category": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori"
+          }
+        }
+      }
+    },
+    "Check the spelling, or move the map and browse the places there.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazımı kontrol edin ya da haritayı kaydırıp oradaki mekânlara göz atın."
+          }
+        }
+      }
+    },
+    "Clear filters": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtreleri temizle"
+          }
+        }
+      }
+    },
     "Clear search": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Aramayı temizle"
+          }
+        }
+      }
+    },
+    "Clear the filters to see every place in this area.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bölgedeki tüm mekânları görmek için filtreleri temizleyin."
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
           }
         }
       }
@@ -195,6 +329,16 @@
         }
       }
     },
+    "Filters": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtreler"
+          }
+        }
+      }
+    },
     "Firm, even surfaces on the main route": {
       "localizations": {
         "tr": {
@@ -235,12 +379,32 @@
         }
       }
     },
+    "Has an indoor tour": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İç mekân turu olanlar"
+          }
+        }
+      }
+    },
     "Health": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sağlık"
+          }
+        }
+      }
+    },
+    "Indoor tour": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İç mekân turu"
           }
         }
       }
@@ -265,6 +429,16 @@
         }
       }
     },
+    "Location is off — showing the campus": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konum kapalı — kampüs gösteriliyor"
+          }
+        }
+      }
+    },
     "Location off — showing campus": {
       "localizations": {
         "tr": {
@@ -285,12 +459,32 @@
         }
       }
     },
+    "Move the map or search for a place by name.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haritayı kaydırın ya da bir mekânı adıyla arayın."
+          }
+        }
+      }
+    },
     "No observations yet": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Henüz gözlem yok"
+          }
+        }
+      }
+    },
+    "No places match your filters": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtrelerinize uyan mekân yok"
           }
         }
       }
@@ -321,6 +515,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ana güzergâhta bildirilmiş engel yok (yakın zamanda kontrol edildi)"
+          }
+        }
+      }
+    },
+    "None applied": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtre uygulanmadı"
           }
         }
       }
@@ -391,6 +595,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "İbadet yeri"
+          }
+        }
+      }
+    },
+    "Places in this area": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bölgedeki mekânlar"
           }
         }
       }
@@ -581,6 +795,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Görünüm"
+          }
+        }
+      }
+    },
+    "View place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mekânı görüntüle"
+          }
+        }
+      }
+    },
+    "Where are you going?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nereye gitmek istiyorsunuz?"
           }
         }
       }

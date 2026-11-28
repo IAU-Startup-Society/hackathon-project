@@ -111,6 +111,16 @@
         }
       }
     },
+    "Access details": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişim bilgileri"
+          }
+        }
+      }
+    },
     "Accessible restroom": {
       "localizations": {
         "tr": {
@@ -2177,6 +2187,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "türü bilinmeyen bağlantı"
+          }
+        }
+      }
+    },
+    "and %lld more in Access details": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ve %lld bilgi daha \"Erişim bilgileri\" bölümünde"
           }
         }
       }

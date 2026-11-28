@@ -31,6 +31,17 @@ final class ProfilesUITests: XCTestCase {
         waitForExpectations(timeout: 5)
         card.tap()
 
+        // Redesign (docs/ui-redesign/05 §6): step 2 of 2 reviews the template before saving; the full editor is one
+        // tap away ("Customize every need"). Defaults are labelled; the width need is flagged as needing a value.
+        let customize = app.buttons["profileReview.customize"]
+        XCTAssertTrue(customize.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["profileReview.save"].exists)
+        let stepsDefault = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Default: Maximum 0 steps")).firstMatch
+        XCTAssertTrue(stepsDefault.exists, "template default is labelled as a default")
+        try audit(app)
+        for _ in 0..<5 where !customize.isHittable { app.swipeUp() } // actions sit at the end of the review
+        customize.tap()
+
         // Editor: width is empty, so the width needs are flagged; Save is still allowed (they stay inactive).
         let save = app.buttons["profileEditor.save"]
         XCTAssertTrue(save.waitForExistence(timeout: 5))

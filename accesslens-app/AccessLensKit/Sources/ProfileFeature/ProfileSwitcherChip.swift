@@ -66,22 +66,24 @@ public struct ProfileSwitcherChip: View {
         .accessibilityIdentifier("profileSwitcherChip")
     }
 
-    /// `prominent`: the "Set your needs" call to action, forest on lime like other accent fills (9.46:1, 04 §7.1).
+    /// `prominent`: the "Set your needs" call to action in the primary-action colours (white on charcoal 17.69:1;
+    /// lime on charcoal in dark mode), so it reads as an action, not as a lime "selected" state.
     private func chipLabel(_ title: Text, systemImage: String, prominent: Bool = false) -> some View {
         HStack(spacing: Spacing.xxs) {
             Image(systemName: systemImage).accessibilityHidden(true)
-            title.lineLimit(2)
+            title.fixedSize(horizontal: false, vertical: true)
             Image(systemName: "chevron.down")
                 .font(.caption.weight(.semibold))
                 .accessibilityHidden(true)
         }
         .font(.subheadline.weight(.semibold))
-        .foregroundStyle(prominent ? Color.al.onAccent : Color.al.ink)
+        .foregroundStyle(prominent ? Color.al.onBrand : Color.al.ink)
         .padding(.horizontal, Spacing.s)
         .padding(.vertical, Spacing.xs)
         .frame(minHeight: HitArea.minimum)
-        .background(prominent ? Color.al.accent : Color.al.surface, in: Capsule())
-        .overlay(Capsule().strokeBorder(Color.al.border.opacity(0.6), lineWidth: 1).accessibilityHidden(true))
+        .background(prominent ? Color.al.brand : Color.al.surface, in: Capsule())
+        // The lime call to action needs no outline; the neutral chip keeps a hairline.
+        .overlay(Capsule().strokeBorder(prominent ? Color.clear : Color.al.separator, lineWidth: 1).accessibilityHidden(true))
         .contentShape(Capsule())
     }
 }

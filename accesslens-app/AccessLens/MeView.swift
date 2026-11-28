@@ -4,7 +4,7 @@ import Domain
 import ProfileFeature
 import SwiftUI
 
-/// Me tab, Phase 01: session info and the build badge (05 §6). Profiles and settings arrive in Phase 03.
+/// Me tab: the active needs profile, language, account and — last — build details (05 §6, redesign 05 §6).
 struct MeView: View {
     let configuration: AppConfiguration
     let dataSource: AppDependencies.DataSource
@@ -14,26 +14,40 @@ struct MeView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    InfoRow(Text("Session"), value: Text(user.map { roleText($0.role) } ?? String(localized: "Not signed in")))
-                } header: {
-                    Text("Account").foregroundStyle(Color.al.inkSecondary)
-                }
-
-                Section {
-                    BuildBadge(configuration: configuration)
-                    InfoRow(Text("Version"), value: Text(verbatim: Self.versionText))
-                    InfoRow(Text("Data"), value: Text(dataSource == .live ? String(localized: "AccessLens service") : String(localized: "Demo fixtures")))
-                } header: {
-                    Text("This build").foregroundStyle(Color.al.inkSecondary)
-                }
-
-                // Phase 03. Placed last for now: see the hand-off note on the Me-tab audit tolerance.
+                // Redesign (docs/ui-redesign/05 §6): who I am and what I need first; settings next; the build and
+                // backend details (presenter/developer information) last.
                 NeedsProfilesSection()
+                    .listRowBackground(Color.al.surface)
 
                 // In-app language override (ADR-017, 2026-11-27).
                 LanguageSection()
+                    .listRowBackground(Color.al.surface)
+
+                Section {
+                    InfoRow(Text("Session"), value: Text(user.map { roleText($0.role) } ?? String(localized: "Not signed in")))
+                        .frame(minHeight: HitArea.minimum)
+                } header: {
+                    Text("Account").font(.subheadline.weight(.semibold)).foregroundStyle(Color.al.inkSecondary).textCase(nil)
+                }
+                .listRowBackground(Color.al.surface)
+
+                Section {
+                    // One compact row: presenter information, not a settings list.
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
+                        BuildBadge(configuration: configuration)
+                        (Text("Version") + Text(verbatim: " \(Self.versionText) · ")
+                            + Text(dataSource == .live ? String(localized: "AccessLens service") : String(localized: "Demo fixtures")))
+                            .font(.footnote)
+                            .foregroundStyle(Color.al.inkSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(.vertical, Spacing.xxs)
+                } header: {
+                    Text("This build").font(.subheadline.weight(.semibold)).foregroundStyle(Color.al.inkSecondary).textCase(nil)
+                }
+                .listRowBackground(Color.al.surface)
             }
+            .listSectionSpacing(Spacing.l)
             .navigationTitle("Me")
             .scrollContentBackground(.hidden)
             .background(Color.al.canvas)

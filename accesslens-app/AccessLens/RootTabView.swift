@@ -28,6 +28,8 @@ struct RootTabView: View {
                 .tabItem { Label("Me", systemImage: "person.crop.circle") }
                 .tag(Tab.me)
         }
-        .tint(Color.al.brand)
+        // Charcoal (light) / lime (dark) everywhere; lime on Lens, where the tab bar floats over the dark camera and a
+        // charcoal selected item would disappear (screenshot review, en-19).
+        .tint(selection == .lens ? Color.al.accent : Color.al.brand)
     }
 }

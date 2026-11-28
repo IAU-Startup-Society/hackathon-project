@@ -177,8 +177,10 @@ struct RecordedDemoBadge: View {
             .font(.caption.weight(.semibold))
             .padding(.horizontal, Spacing.xs)
             .padding(.vertical, Spacing.xxs)
-            .background(.yellow.opacity(0.9), in: Capsule())
-            .foregroundStyle(.black)
+            // Neutral, like "Demo fixture": a recorded result is labelled, not highlighted (redesign 03 §5).
+            .background(Color.al.surface, in: Capsule())
+            .overlay(Capsule().strokeBorder(Color.al.border, style: StrokeStyle(lineWidth: 1, dash: [3, 2])))
+            .foregroundStyle(Color.al.ink)
             .accessibilityElement(children: .combine)
     }
 }
@@ -193,7 +195,8 @@ struct ReviewChip: View {
             .font(.caption.weight(.semibold))
             .padding(.horizontal, Spacing.xs)
             .padding(.vertical, Spacing.xxs)
-            .background((confirmed ? Color.green : Color.al.accent).opacity(0.18), in: Capsule())
+            // Confirmed = verified status tint; a suggestion stays neutral (lime is not a data label).
+            .background(confirmed ? ColorToken.statusMeets.color.opacity(0.16) : Color.al.subtle, in: Capsule())
             .foregroundStyle(Color.al.ink)
             .accessibilityElement(children: .combine)
     }

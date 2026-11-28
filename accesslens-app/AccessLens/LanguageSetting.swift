@@ -56,8 +56,6 @@ struct LanguageSection: View {
             .frame(minHeight: HitArea.minimum)
             .accessibilityIdentifier("languagePicker")
             .onChange(of: choice) { _, new in AppLanguage.store(new) }
-        } header: {
-            Text("Language").foregroundStyle(Color.al.inkSecondary)
         } footer: {
             Group {
                 if choice.needsRelaunch() {

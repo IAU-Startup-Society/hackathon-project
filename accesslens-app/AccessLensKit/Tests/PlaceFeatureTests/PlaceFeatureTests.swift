@@ -87,7 +87,7 @@ struct ReasonCopyTests {
         }
         let trKeys = keys(trPath)
         #expect(trKeys.count > 150)
-        for key in ["Must-haves", "See all reasons", "What's here", "Visitor experiences", "%@ not measured yet.", "Use this entrance: %@"] {
+        for key in ["Must-haves", "See all reasons", "Access details", "Visitor experiences", "%@ not measured yet.", "Use this entrance: %@"] {
             #expect(trKeys.contains(key), "missing tr: \(key)")
         }
     }

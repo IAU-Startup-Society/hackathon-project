@@ -84,13 +84,16 @@ struct PlaceDetailContent<Extra: View>: View {
         }
     }
 
+    @State private var titleVisible = false
+
     private func loaded(_ detail: PlaceDetail) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.m) {
+            VStack(alignment: .leading, spacing: Spacing.l) {
                 PlaceHeader(detail: detail)
                 PersonalResultCard(model: model, detail: detail, profileChip: profileChip)
+                // Other features' sections (tours, routes) style themselves: no card around them (no card-in-card).
                 if Extra.self != EmptyView.self {
-                    extraSections.alCard()
+                    extraSections
                 }
                 FactsSection(detail: detail, verification: verification) {
                     // Tiers and states may change after a verdict: reload the facts and the personal result.
@@ -101,41 +104,53 @@ struct PlaceDetailContent<Extra: View>: View {
                 ReviewsSection(reviews: model.reviews)
                 SourcesLine(sources: detail.sources)
             }
-            .padding(Spacing.m)
+            .padding(.horizontal, Spacing.page)
+            .padding(.top, Spacing.xs)
+            .padding(.bottom, Spacing.xl)
         }
-        .navigationTitle(Text(verbatim: detail.name))
+        .alHardScrollEdge([.top, .bottom])
+        // The name shows in the bar only once the header has scrolled away (no duplicate title on arrival).
+        .onScrollGeometryChange(for: Bool.self) { geometry in
+            geometry.contentOffset.y + geometry.contentInsets.top > 90
+        } action: { _, visible in
+            titleVisible = visible
+        }
+        // System title (Dynamic Type, Large Content Viewer), set only after the header has scrolled away.
+        .navigationTitle(Text(verbatim: titleVisible ? detail.name : ""))
     }
 }
 
 // MARK: - Header
 
+/// Identity: category tile, large name, category and freshness, fixture labels. No photo exists in the place model
+/// (docs/ui-redesign/01 §3), so the header is an intentional no-image layout rather than a placeholder picture.
 struct PlaceHeader: View {
     let detail: PlaceDetail
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            IconTile(systemImage: CategorySymbol.name(for: detail.category), tint: Color.al.onAccent, fill: Color.al.accent, size: 52)
             Text(detail.name)
-                .font(.title2.weight(.bold))
+                .font(.alPageTitle)
                 .foregroundStyle(Color.al.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Text(PlaceText.category(detail.category))
-                .font(.subheadline)
-                .foregroundStyle(Color.al.inkSecondary)
-            if let updated = detail.evidence?.lastObservedAt ?? detail.lastUpdatedAt {
-                Text("Updated \(updated.formatted(.relative(presentation: .named)))", bundle: .module)
-                    .font(.footnote)
-                    .foregroundStyle(Color.al.inkSecondary)
-            }
-            if detail.isFixture { FixtureLabel() }
-            if detail.sources?.fromFixture == true {
-                Label {
-                    Text("Facts from a demo fixture", bundle: .module)
-                } icon: {
-                    Image(systemName: "flask")
+            HStack(spacing: Spacing.xs) {
+                Text(PlaceText.category(detail.category))
+                if let updated = detail.evidence?.lastObservedAt ?? detail.lastUpdatedAt {
+                    Text(verbatim: "·").accessibilityHidden(true)
+                    Text("Updated \(updated.formatted(.relative(presentation: .named)))", bundle: .module)
                 }
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Color.al.ink)
+            }
+            .font(.subheadline)
+            .foregroundStyle(Color.al.inkSecondary)
+            if detail.isFixture || detail.sources?.fromFixture == true {
+                HStack(spacing: Spacing.xs) {
+                    if detail.isFixture { FixtureLabel() }
+                    if detail.sources?.fromFixture == true {
+                        Tag(Text("Facts from a demo fixture", bundle: .module), systemImage: "flask")
+                    }
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -144,6 +159,9 @@ struct PlaceHeader: View {
 
 // MARK: - Personal result
 
+/// "For your needs": the consumer conclusion first (status + the one reason that matters + which entrance), then
+/// how much is known, then every reason on demand. A barrier for a must-have is never averaged away: the engine's
+/// status is shown as is (08 §1), with the status colour as a top stripe *and* glyph + words.
 struct PersonalResultCard: View {
     let model: PlaceDetailModel
     let detail: PlaceDetail
@@ -158,15 +176,34 @@ struct PersonalResultCard: View {
                 : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.s))
             layout {
                 Text("For your needs", bundle: .module)
-                    .font(.headline)
-                    .foregroundStyle(Color.al.ink)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.al.inkSecondary)
                     .accessibilityAddTraits(.isHeader)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if let profileChip { profileChip }
             }
             content
         }
-        .alCard()
+        .padding(Spacing.m)
+        .padding(.top, Spacing.xxs)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .alSurface()
+        .overlay(alignment: .top) {
+            stripe
+        }
+        .clipShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+    }
+
+    /// Status colour as a 4 pt top stripe (decorative; the glyph and words carry the meaning).
+    @ViewBuilder
+    private var stripe: some View {
+        if case .loaded(let result) = model.result {
+            let style = StatusStyle(status: result.status)
+            Rectangle()
+                .fill(style.token.color)
+                .frame(height: 4)
+                .accessibilityHidden(true)
+        }
     }
 
     @ViewBuilder
@@ -174,6 +211,7 @@ struct PersonalResultCard: View {
         switch model.result {
         case .noProfile:
             Text("Set up your needs to see whether this place meets them.", bundle: .module)
+                .font(.body)
                 .foregroundStyle(Color.al.ink)
                 .fixedSize(horizontal: false, vertical: true)
         case .loading:
@@ -184,9 +222,9 @@ struct PersonalResultCard: View {
                 .foregroundStyle(Color.al.ink)
                 .fixedSize(horizontal: false, vertical: true)
             Button { Task { await model.retryEvaluation() } } label: {
-                Text("Retry", bundle: .module).frame(minHeight: HitArea.minimum)
+                Text("Retry", bundle: .module)
             }
-            .tint(Color.al.brand)
+            .buttonStyle(.alSecondary)
         case .loaded(let result):
             loaded(result)
         }
@@ -195,21 +233,22 @@ struct PersonalResultCard: View {
     @ViewBuilder
     private func loaded(_ result: SuitabilityResult) -> some View {
         let style = StatusStyle(status: result.status)
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
+        HStack(alignment: .center, spacing: Spacing.s) {
             Image(systemName: style.systemImage)
+                .font(.title2.weight(.semibold))
                 .foregroundStyle(style.showsGapDot ? ColorToken.statusMeets.color : style.token.color)
                 .overlay(alignment: .topTrailing) {
                     if style.showsGapDot {
-                        Circle().fill(ColorToken.statusGaps.color).frame(width: 7, height: 7).offset(x: 2, y: -2)
+                        Circle().fill(ColorToken.statusGaps.color).frame(width: 9, height: 9).offset(x: 2, y: -2)
                     }
                 }
                 .accessibilityHidden(true)
             Text(style.label)
+                .font(.title3.weight(.bold))
                 .foregroundStyle(style.token.color)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("place.status")
         }
-        .font(.title3.weight(.semibold))
         switch result.status {
         case .noData:
             Text("No accessibility info yet — be the first to add some.", bundle: .module)
@@ -224,28 +263,30 @@ struct PersonalResultCard: View {
         }
         if let lead = result.lead {
             Text(SuitabilityText.sentence(lead))
-                .font(.body.weight(.semibold))
+                .font(.body)
                 .foregroundStyle(Color.al.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("place.leadReason")
         }
         if let entrance = result.chosenEntrance {
-            Label {
-                Text("Use this entrance: \(entrance.name)", bundle: .module)
-            } icon: {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
                 Image(systemName: "door.left.hand.open")
+                    .foregroundStyle(Color.al.ink)
+                    .accessibilityHidden(true)
+                Text("Use this entrance: \(entrance.name)", bundle: .module)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.al.ink)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .foregroundStyle(Color.al.ink)
+            .padding(.horizontal, Spacing.s)
+            .padding(.vertical, Spacing.xs)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.al.subtle, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+            .accessibilityElement(children: .combine)
         }
         if result.coverage.applicable > 0 {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("Evidence answers \(result.coverage.known) of your \(result.coverage.applicable) needs", bundle: .module)
-                    .font(.subheadline)
-                    .foregroundStyle(Color.al.ink)
-                ProgressView(value: Double(result.coverage.known), total: Double(max(result.coverage.applicable, 1)))
-                    .tint(Color.al.brand)
-                    .accessibilityHidden(true)
-            }
+            CoverageMeter(known: result.coverage.known, applicable: result.coverage.applicable)
+                .padding(.top, Spacing.xxs)
         }
         if result.isFixture {
             Text("Result computed from demo fixture data.", bundle: .module)
@@ -253,15 +294,41 @@ struct PersonalResultCard: View {
                 .foregroundStyle(Color.al.inkSecondary)
         }
         if !result.results.isEmpty || !result.inactiveRequirements.isEmpty {
+            Hairline().padding(.top, Spacing.xxs)
             DisclosureGroup(isExpanded: $showAllReasons) {
                 AllReasonsList(result: result, detail: detail)
             } label: {
                 Text("See all reasons", bundle: .module)
                     .font(.body.weight(.semibold))
+                    .foregroundStyle(Color.al.ink)
                     .frame(minHeight: HitArea.minimum)
                     .accessibilityIdentifier("place.allReasons")
             }
-            .tint(Color.al.brand)
+            .tint(Color.al.ink)
+        }
+    }
+}
+
+/// "Evidence answers 3 of your 7 needs" with one segment per need (known = ink, unknown = hairline). Data
+/// completeness is shown separately from the result, never folded into it.
+struct CoverageMeter: View {
+    let known: Int
+    let applicable: Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Text("Evidence answers \(known) of your \(applicable) needs", bundle: .module)
+                .font(.subheadline)
+                .foregroundStyle(Color.al.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 3) {
+                ForEach(0..<max(applicable, 1), id: \.self) { index in
+                    Capsule()
+                        .fill(index < known ? Color.al.ink : Color.al.separator)
+                        .frame(height: 6)
+                }
+            }
+            .accessibilityHidden(true)
         }
     }
 }
@@ -371,7 +438,9 @@ struct InactiveRow: View {
 
 // MARK: - Facts
 
-/// "What's here" (04 §5.4): general facts grouped by checkpoint, not personalised.
+/// "Access details" (was "What's here", 04 §5.4): general facts grouped by checkpoint, not personalised. Each
+/// checkpoint is one grouped surface with hairline-separated rows; provenance (tier · checked) stays under each
+/// value because it is the evidence, not decoration.
 struct FactsSection: View {
     let detail: PlaceDetail
     var verification: FactVerificationModel?
@@ -379,43 +448,66 @@ struct FactsSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            Text("What's here", bundle: .module)
-                .font(.headline)
-                .foregroundStyle(Color.al.ink)
-                .accessibilityAddTraits(.isHeader)
-            Text("The same for everyone — not personalised.", bundle: .module)
-                .font(.footnote)
-                .foregroundStyle(Color.al.inkSecondary)
+            SectionHeader(
+                Text("Access details", bundle: .module),
+                subtitle: Text("The same for everyone — not personalised.", bundle: .module)
+            )
             let groups = Self.groups(detail)
             if groups.isEmpty {
                 Text("No accessibility info yet — be the first to add some.", bundle: .module)
                     .foregroundStyle(Color.al.ink)
                     .fixedSize(horizontal: false, vertical: true)
+                    .alCard()
             }
             ForEach(groups, id: \.title) { group in
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    Text(group.title)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.al.inkSecondary)
-                        .accessibilityAddTraits(.isHeader)
-                    ForEach(Array(group.facts.enumerated()), id: \.offset) { _, fact in
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack(spacing: Spacing.xs) {
+                        Image(systemName: group.systemImage)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.al.ink)
+                            .accessibilityHidden(true)
+                        Text(group.title)
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(Color.al.ink)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                    .padding(.bottom, group.sharedMeta == nil ? Spacing.xs : 0)
+                    // Same tier and date for every fact here: say it once under the title instead of on each row.
+                    if let shared = group.sharedMeta {
+                        Text(shared)
+                            .font(.footnote)
+                            .foregroundStyle(Color.al.inkSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.top, Spacing.xxs)
+                            .padding(.bottom, Spacing.s)
+                    }
+                    ForEach(Array(group.facts.enumerated()), id: \.offset) { index, fact in
+                        if index > 0 { Hairline().padding(.vertical, Spacing.xs) }
                         VStack(alignment: .leading, spacing: Spacing.xs) {
-                            FactRow(fact: fact)
+                            FactRow(fact: fact, showsMeta: group.sharedMeta == nil)
                             if let verification, verification.canVerify(fact, in: detail) {
                                 FactVerifyBar(fact: fact, model: verification, onRecorded: onRecorded)
                             }
                         }
                     }
                 }
+                .alCard()
             }
             if let verification { VerificationNote(access: verification.access, detail: detail) }
         }
-        .alCard()
     }
 
     struct FactGroup {
         let title: String
+        let systemImage: String
         let facts: [PlaceFact]
+
+        /// The provenance line when every fact in the group has the same one (and there is more than one fact).
+        var sharedMeta: String? {
+            let metas = facts.map { FactRow.meta($0) }
+            guard metas.count > 1, let first = metas.first, let line = first, metas.allSatisfy({ $0 == line }) else { return nil }
+            return line
+        }
     }
 
     /// Checkpoints in page order, then place-level facts.
@@ -423,17 +515,36 @@ struct FactsSection: View {
         let facts = detail.facts ?? []
         var groups: [FactGroup] = detail.checkpoints.compactMap { checkpoint in
             let own = facts.filter { $0.checkpointID == checkpoint.id }
-            return own.isEmpty ? nil : FactGroup(title: checkpoint.name, facts: own)
+            return own.isEmpty ? nil : FactGroup(title: checkpoint.name, systemImage: symbol(checkpoint.type), facts: own)
         }
         let known = Set(detail.checkpoints.map(\.id))
         let rest = facts.filter { $0.checkpointID == nil || !known.contains($0.checkpointID!) }
-        if !rest.isEmpty { groups.append(FactGroup(title: String(localized: "Whole place", bundle: .module), facts: rest)) }
+        if !rest.isEmpty { groups.append(FactGroup(title: String(localized: "Whole place", bundle: .module), systemImage: "building.2", facts: rest)) }
         return groups
+    }
+
+    static func symbol(_ type: CheckpointType) -> String {
+        switch type {
+        case .entrance: "door.left.hand.open"
+        case .elevator: "arrow.up.arrow.down.square"
+        case .restroom: "toilet"
+        case .ramp: "arrow.up.right"
+        case .stairs: "stairs"
+        case .corridor: "arrow.left.and.right"
+        case .lobby: "building.2"
+        case .room: "door.left.hand.closed"
+        case .seatingArea: "chair"
+        case .parking: "parkingsign"
+        case .outdoorPath: "figure.walk"
+        default: "mappin.and.ellipse"
+        }
     }
 }
 
 struct FactRow: View {
     let fact: PlaceFact
+    /// False when the group already states this provenance once (same tier and date for every fact).
+    var showsMeta = true
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -456,7 +567,7 @@ struct FactRow: View {
                     .font(.footnote)
                     .foregroundStyle(Color.al.ink)
             }
-            if let meta = metaLine {
+            if showsMeta, let meta = metaLine {
                 Text(meta)
                     .font(.footnote)
                     .foregroundStyle(Color.al.inkSecondary)
@@ -475,7 +586,10 @@ struct FactRow: View {
         }
     }
 
-    private var metaLine: String? {
+    private var metaLine: String? { Self.meta(fact) }
+
+    /// "Confirmed by a contributor · Checked 5 hours ago".
+    nonisolated static func meta(_ fact: PlaceFact) -> String? {
         var parts: [String] = []
         if let tier = fact.tier { parts.append(SuitabilityText.tier(tier, venueDeclared: fact.notes.contains("VENUE_DECLARED_ONLY"))) }
         if fact.state != .stale, let date = fact.lastObservedAt {
@@ -493,34 +607,35 @@ struct ReviewsSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            Text("Visitor experiences", bundle: .module)
-                .font(.headline)
-                .foregroundStyle(Color.al.ink)
-                .accessibilityAddTraits(.isHeader)
-            if let reviews, reviews.summary.count > 0 {
-                let s = reviews.summary
-                Text("Step-free entry: \(s.stepFreeYes) yes · \(s.stepFreePartly) partly · \(s.stepFreeNo) no", bundle: .module)
-                    .foregroundStyle(Color.al.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                ForEach(reviews.items.prefix(3)) { review in
-                    VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        if let body = review.body {
-                            Text(verbatim: body)
-                                .foregroundStyle(Color.al.ink)
-                                .fixedSize(horizontal: false, vertical: true)
+            SectionHeader(Text("Visitor experiences", bundle: .module))
+            VStack(alignment: .leading, spacing: Spacing.s) {
+                if let reviews, reviews.summary.count > 0 {
+                    let s = reviews.summary
+                    Text("Step-free entry: \(s.stepFreeYes) yes · \(s.stepFreePartly) partly · \(s.stepFreeNo) no", bundle: .module)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.al.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                    ForEach(Array(reviews.items.prefix(3).enumerated()), id: \.element.id) { _, review in
+                        Hairline()
+                        VStack(alignment: .leading, spacing: Spacing.xxs) {
+                            if let body = review.body {
+                                Text(verbatim: body)
+                                    .foregroundStyle(Color.al.ink)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            Text(byline(review))
+                                .font(.footnote)
+                                .foregroundStyle(Color.al.inkSecondary)
                         }
-                        Text(byline(review))
-                            .font(.footnote)
-                            .foregroundStyle(Color.al.inkSecondary)
+                        .accessibilityElement(children: .combine)
                     }
-                    .accessibilityElement(children: .combine)
+                } else {
+                    Text("No visitor experiences yet.", bundle: .module)
+                        .foregroundStyle(Color.al.inkSecondary)
                 }
-            } else {
-                Text("No visitor experiences yet.", bundle: .module)
-                    .foregroundStyle(Color.al.inkSecondary)
             }
+            .alCard()
         }
-        .alCard()
     }
 
     private func byline(_ review: Review) -> String {
@@ -536,10 +651,14 @@ struct SourcesLine: View {
 
     var body: some View {
         if let sources {
-            Text("Sources: AccessLens contributors (\(sources.communityObservations)) · Venue-declared (\(sources.venueDeclaredObservations))", bundle: .module)
-                .font(.footnote)
-                .foregroundStyle(Color.al.inkSecondary)
-                .fixedSize(horizontal: false, vertical: true)
+            Label {
+                Text("Sources: AccessLens contributors (\(sources.communityObservations)) · Venue-declared (\(sources.venueDeclaredObservations))", bundle: .module)
+                    .fixedSize(horizontal: false, vertical: true)
+            } icon: {
+                Image(systemName: "info.circle")
+            }
+            .font(.footnote)
+            .foregroundStyle(Color.al.inkSecondary)
         }
     }
 }

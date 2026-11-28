@@ -45,6 +45,30 @@ enum ProfileStrings {
         }
     }
 
+    /// Decorative symbol for a starting point (the template name is always written next to it).
+    static func templateSymbol(_ key: ProfileTemplateKey) -> String {
+        switch key {
+        case .manualWheelchair: "figure.roll"
+        case .poweredWheelchair: "figure.roll.runningpace"
+        case .walkerRollator: "figure.walk.motion"
+        case .cane: "figure.walk"
+        case .crutches: "figure.walk.diamond"
+        case .limitedStaminaBalance: "chair.lounge"
+        case .stroller: "stroller"
+        case .custom: "slider.horizontal.3"
+        }
+    }
+
+    /// Plural group heading for the review step: "Must-haves", "Important", "Nice to have".
+    static func importanceGroup(_ importance: Importance) -> String {
+        switch importance {
+        case .critical: String(localized: "Must-haves", bundle: .module)
+        case .important: String(localized: "Important", bundle: .module)
+        case .preferred: String(localized: "Nice to have", bundle: .module)
+        case .off: String(localized: "Not needed", bundle: .module)
+        }
+    }
+
     static func group(_ group: RequirementGroup) -> String {
         switch group {
         case .gettingIn: String(localized: "Getting in", bundle: .module)

@@ -160,12 +160,13 @@ struct LensContent<CaptureFlow: View>: View {
                 Chip(text: TrackingText.text(ar.controller.trackingState), systemImage: ar.controller.trackingState.isNormal ? "checkmark.circle" : "move.3d")
                     .accessibilityIdentifier("lens.trackingChip")
             } else {
-                Chip(text: L("Photo mode"), systemImage: "photo")
+                // Two short status lines stacked, so neither clips next to Close and the options button.
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Chip(text: L("Photo mode"), systemImage: "photo")
+                    Chip(text: L("Place: chosen when you save"), systemImage: "mappin")
+                }
             }
-            if model.mode != .ar {
-                Chip(text: L("Place: chosen when you save"), systemImage: "mappin")
-            }
-            Spacer()
+            Spacer(minLength: 0)
             Menu {
                 Button { Task { await model.reviewConsent() } } label: {
                     Label(model.consent == .allowed ? L("Cloud analysis: on") : L("Cloud analysis: off"), systemImage: "icloud")
@@ -436,9 +437,11 @@ struct PhotoStage: View {
                     Image(systemName: "photo.on.rectangle.angled").font(.system(size: 48)).accessibilityHidden(true)
                     Text(L("Take or choose a photo of an entrance, ramp or stairs."))
                         .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(L("Photo mode shows suggestions on the photo. It doesn't place markers in the room."))
                         .font(.footnote)
                         .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                         .opacity(0.8)
                 }
                 .foregroundStyle(.white)
@@ -600,11 +603,11 @@ struct Chip: View {
         HStack(spacing: Spacing.xxs) {
             if showsProgress { ProgressView().tint(.white) }
             if let systemImage { Image(systemName: systemImage).accessibilityHidden(true) }
-            Text(text).font(.caption.weight(.semibold)).lineLimit(2)
+            Text(text).font(.caption.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, Spacing.s)
         .padding(.vertical, Spacing.xs)
-        .background(.black.opacity(0.6), in: Capsule())
+        .background(Color.al.cameraScrim, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
         .foregroundStyle(.white)
         .accessibilityElement(children: .combine)
     }

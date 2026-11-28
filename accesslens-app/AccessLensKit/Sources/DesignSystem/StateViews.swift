@@ -12,11 +12,13 @@ struct StateLayout<Actions: View>: View {
         ScrollView {
             VStack(spacing: Spacing.m) {
                 Image(systemName: systemImage)
-                    .font(.largeTitle)
+                    .font(.title.weight(.semibold))
                     .foregroundStyle(Color.al.ink)
+                    .frame(width: 72, height: 72)
+                    .background(Color.al.subtle, in: Circle())
                     .accessibilityHidden(true)
                 Text(title)
-                    .font(.title3.weight(.semibold))
+                    .font(.title3.weight(.bold))
                     .foregroundStyle(Color.al.ink)
                     .accessibilityAddTraits(.isHeader)
                 if let message {
@@ -70,28 +72,33 @@ public struct ErrorStateView: View {
             if let retry {
                 Button(action: retry) {
                     Text("Retry", bundle: .module)
-                        .frame(minWidth: HitArea.minimum, minHeight: HitArea.minimum)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Color.al.brand)
-                .foregroundStyle(Color.al.onBrand)
+                .buttonStyle(ALButtonStyle(.primary, fullWidth: false))
+                .padding(.top, Spacing.xs)
             }
         }
     }
 }
 
-/// "Demo fixture" label — mandatory on every fixture item (README rule 3, 04 §4).
+/// "Demo fixture" label — mandatory on every fixture item (README rule 3, 04 §4). Redesign: a neutral tag with a
+/// flask glyph (lime is reserved for brand and selection, never a data claim); it stays visible on every fixture.
 public struct FixtureLabel: View {
     public init() {}
 
     public var body: some View {
-        Text("Demo fixture", bundle: .module)
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(Color.al.onAccent)
-            .padding(.horizontal, Spacing.xs)
-            .padding(.vertical, Spacing.xxs)
-            .background(Color.al.accent, in: Capsule())
-            .accessibilityLabel(Text("Demo fixture, not real data", bundle: .module))
+        HStack(spacing: Spacing.xxs) {
+            Image(systemName: "flask")
+                .accessibilityHidden(true)
+            Text("Demo fixture", bundle: .module)
+        }
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(Color.al.ink)
+        .padding(.horizontal, Spacing.xs)
+        .padding(.vertical, Spacing.xxs)
+        .background(Color.al.subtle, in: Capsule())
+        .overlay(Capsule().strokeBorder(Color.al.border, style: StrokeStyle(lineWidth: 1, dash: [3, 2])))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Demo fixture, not real data", bundle: .module))
     }
 }
 

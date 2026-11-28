@@ -62,6 +62,7 @@ public struct ProfileEditorView: View {
             }
         }
         .scrollContentBackground(.hidden)
+        .alHardScrollEdge(.top)
         .background(Color.al.canvas)
         .navigationTitle(model.isNew ? Text("New profile", bundle: .module) : Text("Edit profile", bundle: .module))
         .navigationBarTitleDisplayMode(.inline)

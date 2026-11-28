@@ -9,6 +9,8 @@ public struct ProfilesView: View {
     @Environment(ProfilesModel.self) private var profiles
     @State private var editing: EditorRequest?
     @State private var addingNew = false
+    /// First profile: template → review (step 2 of 2), presented over the picker.
+    @State private var firstDraft: StoredProfile?
 
     public init() {}
 
@@ -18,7 +20,7 @@ public struct ProfilesView: View {
                 list
             } else {
                 TemplatePickerList { template in
-                    editing = EditorRequest(profile: profiles.draft(from: template, name: defaultName), isNew: true)
+                    firstDraft = profiles.draft(from: template, name: defaultName)
                 }
             }
         }
@@ -50,6 +52,17 @@ public struct ProfilesView: View {
         .sheet(isPresented: $addingNew) {
             NewProfileFlow(defaultName: defaultName)
                 .environment(profiles)
+        }
+        .sheet(item: $firstDraft) { draft in
+            NavigationStack {
+                ProfileQuickSetupView(draft: draft) { firstDraft = nil }
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button { firstDraft = nil } label: { Text("Cancel", bundle: .module) }
+                        }
+                    }
+            }
+            .environment(profiles)
         }
     }
 
@@ -100,16 +113,18 @@ struct ProfileRow: View {
             : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.s))
         layout {
             Button(action: onActivate) {
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
-                    Image(systemName: isActive ? "checkmark.circle.fill" : "circle")
-                        .foregroundStyle(isActive ? Color.al.brand : Color.al.ink)
-                        .accessibilityHidden(true)
+                HStack(alignment: .center, spacing: Spacing.s) {
+                    IconTile(
+                        systemImage: profile.body.template.map(ProfileStrings.templateSymbol) ?? "person.fill",
+                        tint: isActive ? Color.al.onAccent : Color.al.ink,
+                        fill: isActive ? Color.al.accent : Color.al.subtle, size: 44
+                    )
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(profile.name)
                             .font(.headline)
                             .foregroundStyle(Color.al.ink)
                         if isActive {
-                            Text("Active", bundle: .module)
+                            Label { Text("Active", bundle: .module) } icon: { Image(systemName: "checkmark.circle.fill") }
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(Color.al.ink)
                         }
@@ -158,7 +173,7 @@ struct NewProfileFlow: View {
             }
             .scrollContentBackground(.hidden)
             .background(Color.al.canvas)
-            .navigationTitle(Text("Choose a starting point", bundle: .module))
+            .navigationTitle(Text("New profile", bundle: .module))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -166,7 +181,7 @@ struct NewProfileFlow: View {
                 }
             }
             .navigationDestination(item: $draft) { draft in
-                ProfileEditorView(profile: draft, isNew: true, onFinish: { dismiss() })
+                ProfileQuickSetupView(draft: draft) { dismiss() }
             }
         }
     }
@@ -184,8 +199,9 @@ struct NewProfileFlow: View {
         .environment(ProfilesModel(store: InMemoryProfileStore(profiles: [me, dad], activeProfileID: me.id)))
 }
 
-/// Me-tab section linking to `ProfilesView` (04 §2 "Me → needs profiles"). Lives here so its strings stay in this
-/// module's catalog; the app target only places it inside its `List`.
+/// Me-tab section linking to `ProfilesView` (04 §2 "Me → needs profiles"): the active profile is the first thing on
+/// Me, as an identity card. Lives here so its strings stay in this module's catalog; the app target only places it
+/// inside its `List`.
 public struct NeedsProfilesSection: View {
     @Environment(ProfilesModel.self) private var profiles
 
@@ -196,15 +212,45 @@ public struct NeedsProfilesSection: View {
             NavigationLink {
                 ProfilesView()
             } label: {
-                InfoRow(
-                    Text("Needs profiles", bundle: .module),
-                    value: profiles.activeProfile.map { Text("For: \($0.name)", bundle: .module) } ?? Text("Not set up", bundle: .module)
-                )
+                HStack(spacing: Spacing.m) {
+                    if let active = profiles.activeProfile {
+                        IconTile(
+                            systemImage: active.body.template.map(ProfileStrings.templateSymbol) ?? "person.fill",
+                            tint: Color.al.onAccent, fill: Color.al.accent, size: 52
+                        )
+                        VStack(alignment: .leading, spacing: Spacing.xxs) {
+                            Text("Needs profiles", bundle: .module)
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(Color.al.inkSecondary)
+                            Text("For: \(active.name)", bundle: .module)
+                                .font(.title3.weight(.bold))
+                                .foregroundStyle(Color.al.ink)
+                            if let template = active.body.template {
+                                Text("Based on: \(ProfileStrings.template(template)) template", bundle: .module)
+                                    .font(.footnote)
+                                    .foregroundStyle(Color.al.inkSecondary)
+                            }
+                        }
+                    } else {
+                        IconTile(systemImage: "person.crop.circle.badge.plus", size: 52)
+                        VStack(alignment: .leading, spacing: Spacing.xxs) {
+                            Text("Needs profiles", bundle: .module)
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(Color.al.inkSecondary)
+                            Text("Not set up", bundle: .module)
+                                .font(.title3.weight(.bold))
+                                .foregroundStyle(Color.al.ink)
+                            Text("Get personal results on the map and on place pages.", bundle: .module)
+                                .font(.footnote)
+                                .foregroundStyle(Color.al.inkSecondary)
+                        }
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.vertical, Spacing.xs)
                 .frame(minHeight: HitArea.minimum)
             }
             .accessibilityIdentifier("me.needsProfiles")
-        } header: {
-            Text("Your needs", bundle: .module).foregroundStyle(Color.al.inkSecondary)
         } footer: {
             Text("Stored only on this phone. Change it anytime.", bundle: .module)
                 .foregroundStyle(Color.al.inkSecondary)

@@ -154,7 +154,7 @@ struct ConnectStepView: View {
                 .accessibilityIdentifier("capture.addConnection")
             }
             if let error = model.connectError {
-                Section { Label(error, systemImage: "exclamationmark.circle").foregroundStyle(.red) }
+                Section { Label(error, systemImage: "exclamationmark.circle").foregroundStyle(ColorToken.statusBarrier.color) }
             }
             Section {
                 Button {
@@ -163,13 +163,15 @@ struct ConnectStepView: View {
                     Text(model.addedConnections.isEmpty ? C("Skip") : C("Continue"))
                         .frame(maxWidth: .infinity, minHeight: HitArea.minimum)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.alPrimary)
                 .accessibilityIdentifier("capture.connectContinue")
             }
             .listRowBackground(Color.clear)
         }
         .navigationTitle(C("Links"))
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background(Color.al.canvas)
         .task { await model.loadConnections() }
     }
 }
