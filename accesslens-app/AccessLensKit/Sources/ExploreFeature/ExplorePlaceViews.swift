@@ -185,6 +185,7 @@ struct PlaceCard: View {
     let distanceMeters: Double?
     let onOpen: () -> Void
     let onClose: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         let presentation = PlaceStatusPresentation(place: place)
@@ -219,7 +220,9 @@ struct PlaceCard: View {
             }
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 StatusLine(style: presentation.style)
-                if let lead = place.suitability?.lead {
+                // At accessibility sizes the card keeps only name, status and the action, so it never pushes the
+                // bottom controls under the tab bar (screenshot review, en-ax-01); the rest is on the place page.
+                if !dynamicTypeSize.isAccessibilitySize, let lead = place.suitability?.lead {
                     Text(ExploreText.lead(lead))
                         .font(.subheadline)
                         .foregroundStyle(Color.al.ink)
@@ -227,7 +230,9 @@ struct PlaceCard: View {
                 }
             }
             .accessibilityElement(children: .combine)
-            PlaceRowFootnotes(place: place)
+            if !dynamicTypeSize.isAccessibilitySize {
+                PlaceRowFootnotes(place: place)
+            }
             Button(action: onOpen) {
                 Text("View place", bundle: .module)
             }

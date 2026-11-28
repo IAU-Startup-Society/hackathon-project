@@ -175,8 +175,14 @@ final class RedesignScreenshotTests: XCTestCase {
         }
 
         // List, then the place page (prefer the real pilot place).
-        app.segmentedControls["explore.mode"].buttons.element(boundBy: 1).tap()
+        let modeControl = app.segmentedControls["explore.mode"]
+        modeControl.buttons.element(boundBy: 1).tap()
         let rows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'explore.row-'"))
+        if !rows.firstMatch.waitForExistence(timeout: 5) {
+            print("REDESIGN-DEBUG mode control: \(modeControl.debugDescription)")
+            shot("03-debug-before-retry")
+            modeControl.buttons.element(boundBy: 1).tap()
+        }
         XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 10))
         shot("03-explore-list")
         let real = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'explore.row-' AND label CONTAINS 'Blok'")).firstMatch
