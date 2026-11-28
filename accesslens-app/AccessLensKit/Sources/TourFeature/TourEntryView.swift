@@ -25,33 +25,29 @@ public struct TourEntryView: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            Text(TourStrings.toursHeading)
-                .font(.headline)
-                .foregroundStyle(Color.al.ink)
-                .accessibilityAddTraits(.isHeader)
+            // Redesign (05 §2): the tour is the place page's main action — one card per tour with a single
+            // "Explore inside" button, no card inside a card.
+            SectionHeader(Text(TourStrings.exploreInsideHeading), subtitle: Text(TourStrings.recordedImagery))
             switch state {
             case .loading:
-                ProgressView().frame(maxWidth: .infinity, minHeight: HitArea.minimum)
+                ProgressView().frame(maxWidth: .infinity, minHeight: HitArea.primary).alCard()
             case .failed:
                 HStack(spacing: Spacing.s) {
                     Text(TourStrings.toursFailed)
-                        .foregroundStyle(Color.al.inkSecondary)
+                        .foregroundStyle(Color.al.ink)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0)
                     Button(TourStrings.retry) { Task { await load() } }
-                        .buttonStyle(NeutralButtonStyle())
-                        .frame(minHeight: HitArea.minimum)
+                        .buttonStyle(ALButtonStyle(.secondary, fullWidth: false))
                 }
+                .alCard()
             case .loaded(let tours) where tours.isEmpty:
                 Text(TourStrings.noTours)
                     .foregroundStyle(Color.al.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
+                    .alCard()
             case .loaded(let tours):
-                ForEach(tours) { tour in
-                    Button { presented = tour } label: { row(tour) }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("tourEntry-\(tour.id.uuidString.lowercased())")
-                }
+                ForEach(tours) { tour in card(tour) }
             }
         }
         .task(id: placeID) { await load() }
@@ -60,31 +56,33 @@ public struct TourEntryView: View {
         }
     }
 
-    private func row(_ tour: TourSummary) -> some View {
-        HStack(alignment: .center, spacing: Spacing.s) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                TagLabel(text: TourStrings.kindLabel(tour.kind), systemImage: TourStrings.kindSymbol(tour.kind))
-                Text(tour.title.resolved(for: locale))
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Color.al.ink)
-                Text(TourStrings.stopCount(tour.stopCount))
-                    .font(.subheadline)
-                    .foregroundStyle(Color.al.inkSecondary)
-                if tour.isFixture {
-                    FixtureLabel()
+    private func card(_ tour: TourSummary) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            HStack(alignment: .center, spacing: Spacing.s) {
+                IconTile(systemImage: TourStrings.kindSymbol(tour.kind), tint: Color.al.onAccent, fill: Color.al.accent, size: 48)
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text(tour.title.resolved(for: locale))
+                        .font(.headline)
+                        .foregroundStyle(Color.al.ink)
+                    Text(verbatim: "\(TourStrings.kindLabel(tour.kind)) · \(TourStrings.stopCount(tour.stopCount))")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.al.inkSecondary)
                 }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-            Image(systemName: "chevron.forward")
-                .foregroundStyle(Color.al.inkSecondary)
-                .accessibilityHidden(true)
+            .accessibilityElement(children: .combine)
+            if tour.isFixture {
+                FixtureLabel()
+            }
+            Button { presented = tour } label: {
+                Label(TourStrings.exploreInside, systemImage: "arrow.up.left.and.arrow.down.right")
+            }
+            .buttonStyle(.alPrimary)
+            .accessibilityLabel(Text(verbatim: "\(TourStrings.exploreInside), \(tour.title.resolved(for: locale))"))
+            .accessibilityIdentifier("tourEntry-\(tour.id.uuidString.lowercased())")
         }
-        .frame(minHeight: HitArea.minimum)
         .alCard()
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
     }
 
     private func load() async {

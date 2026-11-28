@@ -1,6 +1,8 @@
 # STATUS — UI redesign
 
 > **Last updated:** 2026-11-28 ~04:00 (+03) · session `hackathon-fe` · branch `main` (shared checkout; commits local, **not pushed**)
+>
+> Commits: `876dc73` (design system, Explore, place page, profiles, Me, capture, Lens chrome follow-ups, docs). Most of the Lens chrome itself landed inside `hackathon-11`'s `381077c`, which committed the whole `LensScreen.swift` including this session's then-uncommitted hunks (recorded by them in `docs/path-first/STATUS.md`); `HEAD` compiled again from `876dc73`.
 
 Levels: **P** proposed · **I** implemented (builds) · **S** simulator-verified (rendered and reviewed in screenshots, tests run) · **D** physical-device-verified.
 

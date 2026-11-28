@@ -37,3 +37,4 @@ Observed in this pass (screenshot `en-09-tour`): the photo is letterboxed betwee
 - Server-side category filter without a profile.
 - Hide the tab bar while Lens is scanning (`LensScreen(onExit:)` from `hackathon-11`, `LensTab` wiring here).
 - Marker clustering when a city-scale dataset exists (one real place today).
+- AccessCapture has no UI yet for "publish map version" or "add measurement" during capture, although the API exists (found by the integration session `hackathon-8f`, `docs/final-release/`). Measurement entry exists in the Lens finding detail only.

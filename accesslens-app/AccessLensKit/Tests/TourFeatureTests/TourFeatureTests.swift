@@ -373,3 +373,26 @@ struct TourStringsTests {
         #expect(TourStrings.stopCount(3) == L("3 stops", "3 durak"))
     }
 }
+
+@Suite("Marker overlap (redesign)")
+struct MarkerOverlapTests {
+    @Test("A marker that would cover an already placed one moves clear of it and stays on the stage")
+    func movesClear() {
+        let bounds = CGRect(x: 0, y: 0, width: 390, height: 600)
+        let placed = [CGRect(x: 150, y: 280, width: 200, height: 44)]
+        let size = CGSize(width: 120, height: 44)
+        let center = AnchoredLayout.avoidingOverlap(CGPoint(x: 200, y: 300), size: size, placed: placed, in: bounds)
+        let frame = CGRect(x: center.x - size.width / 2, y: center.y - size.height / 2, width: size.width, height: size.height)
+        #expect(!frame.intersects(placed[0].insetBy(dx: 2, dy: 2)))
+        #expect(bounds.contains(frame))
+    }
+
+    @Test("A marker with room keeps its position")
+    func keepsPosition() {
+        let center = AnchoredLayout.avoidingOverlap(
+            CGPoint(x: 100, y: 100), size: CGSize(width: 80, height: 44),
+            placed: [CGRect(x: 250, y: 400, width: 80, height: 44)], in: CGRect(x: 0, y: 0, width: 390, height: 600)
+        )
+        #expect(center == CGPoint(x: 100, y: 100))
+    }
+}

@@ -473,6 +473,16 @@
         }
       }
     },
+    "Explore inside": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçeriyi keşfedin"
+          }
+        }
+      }
+    },
     "Facing %lld° left of the start view": {
       "localizations": {
         "tr": {
@@ -1043,6 +1053,16 @@
         }
       }
     },
+    "Recorded photos, not a live view.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilmiş fotoğraflar, canlı görüntü değil."
+          }
+        }
+      }
+    },
     "Retry": {
       "localizations": {
         "tr": {
@@ -1109,6 +1129,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oturma yeri"
+          }
+        }
+      }
+    },
+    "See inside": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçeriye göz atın"
           }
         }
       }

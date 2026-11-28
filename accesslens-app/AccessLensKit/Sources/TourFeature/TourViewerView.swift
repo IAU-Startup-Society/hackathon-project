@@ -117,12 +117,17 @@ struct TourViewerContent: View {
                         model.showsTextTour = false
                     }
                 } else {
+                    // Immersive (redesign 05 §5): the picture is the hero on black; the bars use the dark palette so
+                    // they blend into the stage instead of framing a small photo with white bands. The hotspot card
+                    // (a sheet on `content`) keeps the system appearance.
                     VStack(spacing: 0) {
                         topBar(tour: tour, node: node)
                         main(tour: tour, node: node)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                         bottomBar(tour: tour, node: node)
                     }
+                    .background(Color.black.ignoresSafeArea())
+                    .environment(\.colorScheme, .dark)
                 }
             } else {
                 VStack(spacing: 0) {
@@ -186,7 +191,7 @@ struct TourViewerContent: View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             controlsRow
             Text(TourStrings.stopTitle(node, locale: locale))
-                .font(.headline)
+                .font(.title3.weight(.semibold))
                 .foregroundStyle(Color.al.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
@@ -202,7 +207,7 @@ struct TourViewerContent: View {
         .padding(.horizontal, Spacing.m)
         .padding(.vertical, Spacing.xs)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.al.surface)
+        .background(Color.black)
     }
 
     @ViewBuilder
@@ -253,7 +258,7 @@ struct TourViewerContent: View {
         }
         .padding(.horizontal, Spacing.m)
         .padding(.vertical, Spacing.xs)
-        .background(Color.al.surface)
+        .background(Color.black)
     }
 
     private func navigate(_ change: () -> Void) {
@@ -476,14 +481,33 @@ struct AnchoredLayout: Layout {
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         let image = fitted.offsetBy(dx: bounds.minX, dy: bounds.minY)
+        var placed: [CGRect] = []
         for subview in subviews {
             let maxWidth = max(HitArea.minimum, min(bounds.width * 0.6, 280))
             let size = subview.sizeThatFits(ProposedViewSize(width: maxWidth, height: nil))
             let anchor = subview[AnchorPointKey.self] ?? CGPoint(x: 0.5, y: 0.5)
             let point = TourImageGeometry.viewPoint(normalized: anchor, in: image)
-            let center = TourImageGeometry.clampedCenter(point, elementSize: size, in: bounds)
+            var center = TourImageGeometry.clampedCenter(point, elementSize: size, in: bounds)
+            center = Self.avoidingOverlap(center, size: size, placed: placed, in: bounds)
+            placed.append(CGRect(x: center.x - size.width / 2, y: center.y - size.height / 2, width: size.width, height: size.height))
             subview.place(at: center, anchor: .center, proposal: ProposedViewSize(size))
         }
+    }
+
+    /// Redesign (screenshot en-09-tour: a hotspot covered a link label): when a marker would overlap one already
+    /// placed, move it just below (or, if that leaves the stage, just above) the marker it hits, up to a few times.
+    /// Markers stay near their anchor; they are labels for a spot, not the spot itself, so a small offset is honest.
+    static func avoidingOverlap(_ center: CGPoint, size: CGSize, placed: [CGRect], in bounds: CGRect) -> CGPoint {
+        var center = center
+        for _ in 0..<4 {
+            let frame = CGRect(x: center.x - size.width / 2, y: center.y - size.height / 2, width: size.width, height: size.height)
+            guard let hit = placed.first(where: { $0.insetBy(dx: 2, dy: 2).intersects(frame) }) else { break }
+            let below = hit.maxY + 6 + size.height / 2
+            let above = hit.minY - 6 - size.height / 2
+            center.y = below + size.height / 2 <= bounds.maxY ? below : above
+            center = TourImageGeometry.clampedCenter(center, elementSize: size, in: bounds)
+        }
+        return center
     }
 }
 
