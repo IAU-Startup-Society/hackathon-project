@@ -34,6 +34,8 @@ Live API (`test/unit/live.test.ts`, `gemini.provider.test.ts`): prompt `live-202
 | `GET /places/{random uuid}/graph` | 404 |
 | `GET /places/{T Blok}` | 200, `hasTour:true`, facts + sources + `factsAsOf` |
 | `POST /places/{T Blok}/graph/publish` as guest | **403** |
+| `GET /places/search?q=Fixture` / `q=T Blok` / `q=t blok` / `q=zzzznomatch` / `q=` | fixture · T Blok · T Blok (case-insensitive) · `[]` · 400 |
+| `GET /places?bbox=<campus>` / `bbox=<empty sea area>` / inverted bbox | T Blok only · `[]` · 400 |
 | `POST /live/frames` without token | 401 |
 
 No paid Gemini request was made by this session. The smoke test created one guest session row (`clientLabel: final-release-smoke`), like any app launch.

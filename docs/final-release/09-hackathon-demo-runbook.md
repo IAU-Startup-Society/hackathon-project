@@ -18,7 +18,7 @@
 | S9 | Battery / thermal | phone > 80 %, case off, Low Power off, brightness high | — |
 | S10 | Backup video | screen recording of the full flow on the simulator **labelled "Simulator"** and, if possible, on the phone | file on the laptop desktop |
 
-Data you need: T Blok (real, 10-photo walkthrough, incomplete map), Demo fixture · Fixture Hall FX-01 (complete fixture graph, verified routes, 360° test pattern). Physical props for Lens: a chair, a clear corridor, ideally stairs with a ramp next to them.
+Data you need: T Blok (real, 10-photo walkthrough, incomplete map), Demo fixture · Fixture Hall FX-01 (complete fixture graph, verified routes, 360° test pattern). **Open both through Explore search** — type "T Blok" or "Fixture" (checked on :3310). The fixture pin is ~17 km from T Blok (40.85, 28.85), so it is not on the map around the campus. Physical props for Lens: a chair, a clear corridor, ideally stairs with a ramp next to them.
 
 ## 2. Short demo (5 min)
 
