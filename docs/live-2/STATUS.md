@@ -1,5 +1,7 @@
 # Live 2.0 — STATUS (source of truth)
 
+> **Superseded for the live Lens by AccessLens 3.0 path first (2026-11-28): see [docs/path-first/STATUS.md](../path-first/STATUS.md).** The Live 2.0 pipeline, consent, cloud endpoint and metrics recorder below are reused; the object-painting overlay, heading-band relevance and HUD were replaced.
+>
 > **Last updated:** 2026-11-28 (stabilisation pass) · **Physical-device verification: NONE yet.** The iPhone 13 has shown as "unavailable" in `devicectl` all day; every device item below is prepared and waiting for it.
 
 ## 1. Implemented (code exists, automated tests pass)
