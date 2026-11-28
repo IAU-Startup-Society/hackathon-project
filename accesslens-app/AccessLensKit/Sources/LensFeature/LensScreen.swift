@@ -15,18 +15,23 @@ public struct LensScreen<CaptureFlow: View>: View {
     @State private var model: LensModel?
     private let makeCamera: @MainActor () -> any LensCamera
     private let captureFlow: (CaptureDraft, @escaping () -> Void) -> CaptureFlow
+    private let onExit: (() -> Void)?
 
+    /// - Parameter onExit: when given, Lens shows a Close button (top-left) that calls it — for hosts that hide the
+    ///   tab bar while the camera is full screen (docs/path-first/03 §2).
     public init(
         camera: @escaping @MainActor () -> any LensCamera = { ARLensCamera() },
+        onExit: (() -> Void)? = nil,
         @ViewBuilder captureFlow: @escaping (_ draft: CaptureDraft, _ dismiss: @escaping () -> Void) -> CaptureFlow
     ) {
         makeCamera = camera
+        self.onExit = onExit
         self.captureFlow = captureFlow
     }
 
     public var body: some View {
         if let model {
-            LensContent(model: model, captureFlow: captureFlow)
+            LensContent(model: model, captureFlow: captureFlow, onExit: onExit)
         } else {
             Color.black.ignoresSafeArea().onAppear {
                 model = LensModel(lens: lens, facts: facts, camera: makeCamera(), announce: { text in
@@ -40,6 +45,7 @@ public struct LensScreen<CaptureFlow: View>: View {
 struct LensContent<CaptureFlow: View>: View {
     @Bindable var model: LensModel
     let captureFlow: (CaptureDraft, @escaping () -> Void) -> CaptureFlow
+    var onExit: (() -> Void)?
     @State private var trayPresented = false
     @State private var addPresented = false
     @State private var cameraDenied = false
@@ -61,13 +67,20 @@ struct LensContent<CaptureFlow: View>: View {
             VStack(spacing: Spacing.s) {
                 // Path first (docs/path-first/03 §2): one top bar, one bottom card, details on demand.
                 if let live, model.mode == .ar, let ar = model.camera as? ARLensCamera {
-                    PathTopBar(live: live, model: model, restartTracking: { ar.controller.reset() }, showDetails: { detailsPresented = true })
+                    PathTopBar(live: live, model: model, restartTracking: { ar.controller.reset() }, showDetails: { detailsPresented = true }, onExit: onExit)
                 } else {
                     topBar
                 }
                 Spacer()
                 if let live, model.mode == .ar, model.placingFindingID == nil {
                     PassageCard(live: live, showDetails: { detailsPresented = true })
+                        // Attached to the card, not to the root: the root already presents the tray, add and
+                        // onboarding sheets.
+                        .sheet(isPresented: $detailsPresented) {
+                            PassageDetailsSheet(live: live)
+                                .presentationDetents([.medium, .large])
+                                .presentationBackground(Color(uiColor: .systemGroupedBackground))
+                        }
                 }
                 statusArea
                 bottomBar
@@ -118,13 +131,7 @@ struct LensContent<CaptureFlow: View>: View {
                 .presentationBackground(Color(uiColor: .systemGroupedBackground))
         }
         .sheet(isPresented: $addPresented) { AddFeatureSheet(model: model) }
-        .sheet(isPresented: $detailsPresented) {
-            if let live {
-                PassageDetailsSheet(live: live)
-                    .presentationDetents([.medium, .large])
-                    .presentationBackground(Color(uiColor: .systemGroupedBackground))
-            }
-        }
+
     }
 
     // MARK: Live 2.0
@@ -148,6 +155,7 @@ struct LensContent<CaptureFlow: View>: View {
 
     private var topBar: some View {
         HStack(alignment: .top, spacing: Spacing.xs) {
+            if let onExit { LensCloseButton(action: onExit) }
             if model.mode == .ar, let ar = model.camera as? ARLensCamera {
                 Chip(text: TrackingText.text(ar.controller.trackingState), systemImage: ar.controller.trackingState.isNormal ? "checkmark.circle" : "move.3d")
                     .accessibilityIdentifier("lens.trackingChip")
@@ -245,7 +253,8 @@ struct LensContent<CaptureFlow: View>: View {
                         Text(L("Review (\(model.findingCount))")).font(.caption.weight(.semibold))
                     }
                     .frame(minWidth: 76, minHeight: 56)
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Radius.card))
+                    // Solid scrim, not material: white text stays ≥ 7:1 over any camera image (redesign 03 §1).
+                    .background(Color.al.cameraScrim, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lens.trayButton")
@@ -258,7 +267,8 @@ struct LensContent<CaptureFlow: View>: View {
                         Text(L("Add")).font(.caption.weight(.semibold))
                     }
                     .frame(minWidth: 76, minHeight: 56)
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Radius.card))
+                    // Solid scrim, not material: white text stays ≥ 7:1 over any camera image (redesign 03 §1).
+                    .background(Color.al.cameraScrim, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(L("Add feature"))
@@ -277,18 +287,15 @@ struct LensContent<CaptureFlow: View>: View {
                     Text(L("Manual mode")).font(.caption2.weight(.semibold))
                 }
                 .frame(width: 64, height: 64)
-                .background(Color.gray.opacity(0.6), in: Circle())
+                .background(Color.al.cameraScrim, in: Circle())
+                .overlay(Circle().strokeBorder(Color.white.opacity(0.5), lineWidth: 2))
             }
             .accessibilityLabel(L("Manual mode"))
             .accessibilityHint(L("Cloud analysis is off. Double-tap to change."))
             .accessibilityIdentifier("lens.manualMode")
         } else if model.mode == .ar {
             Button { model.analyze() } label: {
-                Image(systemName: "camera.viewfinder")
-                    .font(.title)
-                    .frame(width: 64, height: 64)
-                    .background(model.canAnalyze ? Color.al.brand : Color.gray.opacity(0.6), in: Circle())
-                    .foregroundStyle(Color.al.onBrand)
+                ShutterLabel(systemImage: "camera.viewfinder", enabled: model.canAnalyze)
             }
             .disabled(!model.canAnalyze)
             // Live 2.0: scanning is continuous; this is the deliberate "capture this view for review / saving" action.
@@ -484,11 +491,7 @@ struct PhotoSourceButton: View {
             }
             #endif
         } label: {
-            Image(systemName: "camera.aperture")
-                .font(.title)
-                .frame(width: 64, height: 64)
-                .background(model.canAnalyze ? Color.al.brand : Color.gray.opacity(0.6), in: Circle())
-                .foregroundStyle(Color.al.onBrand)
+            ShutterLabel(systemImage: "camera.aperture", enabled: model.canAnalyze)
         }
         .disabled(!model.canAnalyze)
         .accessibilityLabel(L("Analyze a photo"))
@@ -571,6 +574,23 @@ enum TrackingText {
     }
 }
 
+/// Camera shutter (redesign 05 §6): white ring around a lime disc — the one brand moment on the camera screen.
+/// Lime here means "AccessLens action", not a verdict about what the camera sees.
+struct ShutterLabel: View {
+    let systemImage: String
+    let enabled: Bool
+
+    var body: some View {
+        Image(systemName: systemImage)
+            .font(.title2.weight(.semibold))
+            .foregroundStyle(enabled ? Color.al.onAccent : Color.white.opacity(0.7))
+            .frame(width: 60, height: 60)
+            .background(enabled ? Color.al.accent : Color.al.cameraScrim, in: Circle())
+            .padding(5)
+            .overlay(Circle().strokeBorder(Color.white.opacity(enabled ? 0.95 : 0.5), lineWidth: 3))
+    }
+}
+
 struct Chip: View {
     let text: String
     let systemImage: String?
@@ -601,8 +621,9 @@ struct Banner: View {
             .padding(Spacing.s)
             .frame(maxWidth: .infinity, alignment: .leading)
             // Solid surface, not thin material: ink on material over the camera view is below 4.5:1 (P05-T09).
-            .background(prominent ? AnyShapeStyle(Color.orange) : AnyShapeStyle(Color.al.surface), in: RoundedRectangle(cornerRadius: Radius.card))
-            .foregroundStyle(prominent ? Color.black : Color.al.ink)
+            // Caution uses the uncertain status colour (white on it 5.0:1), not a raw orange.
+            .background(prominent ? AnyShapeStyle(Color(ColorToken.statusGaps.light)) : AnyShapeStyle(Color.al.surface), in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
+            .foregroundStyle(prominent ? Color.white : Color.al.ink)
             .accessibilityElement(children: .combine)
     }
 }

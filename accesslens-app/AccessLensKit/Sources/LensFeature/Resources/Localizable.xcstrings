@@ -1021,6 +1021,22 @@
         }
       }
     },
+    "Close Lens": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close Lens"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lens'i kapat"
+          }
+        }
+      }
+    },
     "Clothing rack": {
       "localizations": {
         "en": {

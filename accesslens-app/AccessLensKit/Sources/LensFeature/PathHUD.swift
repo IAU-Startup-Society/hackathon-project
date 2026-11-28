@@ -17,11 +17,13 @@ struct PathTopBar: View {
     let model: LensModel
     let restartTracking: () -> Void
     let showDetails: () -> Void
+    var onExit: (() -> Void)?
     @State private var aboutPresented = false
 
     var body: some View {
         VStack(spacing: Spacing.xs) {
             HStack(spacing: Spacing.xs) {
+                if let onExit { LensCloseButton(action: onExit) }
                 LiveStatusChip(live: live)
                 profileMenu
                 Spacer(minLength: 0)
@@ -391,5 +393,22 @@ private struct InfoLine: View {
             Text(value)
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Leaves the full-screen camera (host-provided; e.g. back to Explore when the tab bar is hidden).
+struct LensCloseButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "xmark")
+                .font(.headline)
+                .frame(width: HitArea.minimum, height: HitArea.minimum)
+                .background(.black.opacity(0.6), in: Circle())
+                .foregroundStyle(.white)
+        }
+        .accessibilityLabel(L("Close Lens"))
+        .accessibilityIdentifier("lens.close")
     }
 }
